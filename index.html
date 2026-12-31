@@ -1,571 +1,686 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
+<html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>北伐 1926｜國民革命軍統一兵推</title>
+<title>北伐 1926｜統一兵推</title>
 <style>
-:root{--bg:#0a101c;--panel:#131d30;--panel2:#1a2942;--line:#2c4064;--text:#eef2f8;--muted:#9aabc2;--gold:#ecbd55;--serif:"Songti TC","Noto Serif TC","PMingLiU",serif}
+:root{--bg:#081020;--panel:#111c31;--panel2:#182741;--line:#2b4066;--text:#eef2f8;--muted:#9db0ca;--gold:#ecbd55;--serif:"Songti TC","Noto Serif TC","PMingLiU",serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,#203456,var(--bg)) fixed;color:var(--text);font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,#1d3358,var(--bg)) fixed;color:var(--text);font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 header{max-width:1180px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 12px 0}
-h1{margin:0;font-family:var(--serif);font-size:22px;letter-spacing:.1em}h1 .yr{color:var(--gold)}
+h1{margin:0;font-family:var(--serif);font-size:22px;letter-spacing:.08em}h1 .yr{color:var(--gold)}
 .sub{color:var(--muted);font-size:12px;line-height:1.6;margin-top:4px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
 @media(min-width:700px){.stats{grid-template-columns:repeat(6,1fr)}}
 .stat{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-size:11px;color:var(--muted)}
-.stat b{display:block;color:var(--gold);font-size:16px;white-space:nowrap}
-.stat.pop{animation:pop .5s}
-@keyframes pop{40%{transform:scale(1.07);border-color:var(--gold)}}
-.bar{height:6px;background:#070d18;border-radius:99px;overflow:hidden;margin-top:8px}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2f6fd0,#ecbd55);transition:width .7s ease}
+.stat b{display:block;color:var(--gold);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:6px;background:#060d1a;border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2f6fd0,var(--gold));transition:width .7s}
 main{max-width:1180px;margin:0 auto;padding:10px 12px;display:grid;gap:12px}
-#mapwrap{position:relative;background:radial-gradient(circle at 55% 55%,#172848,#0a1222);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.4)}
-svg{width:100%;height:auto;display:block;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-svg.zoomed{touch-action:none;cursor:grab}
-.prov{stroke:#0a101c;stroke-width:2;cursor:pointer}
-.ready .prov{transition:fill .8s ease,filter .2s,stroke .2s}
-.prov:hover{filter:brightness(1.2)}
-.prov.sel{stroke:#fff;stroke-width:4}
-.prov.atk{stroke:var(--gold);stroke-width:3;stroke-dasharray:7 4;animation:march 1.2s linear infinite}
-.prov.flash{animation:flash 1.1s ease}
-@keyframes march{to{stroke-dashoffset:-22}}
-@keyframes flash{25%,60%{filter:brightness(2.1)}}
-text{pointer-events:none;text-anchor:middle;paint-order:stroke;stroke:rgba(5,10,20,.55);stroke-width:3px}
-.plabel{fill:#fff;font-size:17px;font-weight:700;font-family:var(--serif)}
-.pnum{fill:#fff;font-size:13px}
-.pgen{fill:#ffe9b0;font-size:11px;font-weight:700}
-.zoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
-.zoom button{width:38px;min-height:38px;padding:0;background:rgba(19,29,48,.85)}
-.legend{display:flex;gap:6px 12px;flex-wrap:wrap;font-size:11px;color:var(--muted);padding:8px 10px}
-.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px}
-.card h2{margin:0 0 8px;font-size:17px;font-family:var(--serif)}
-.muted{color:var(--muted);font-size:13.5px;line-height:1.65}
-.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.btns button{flex:1 1 130px}
-button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 12px;font-size:14.5px;font-weight:700;cursor:pointer;min-height:46px;font-family:inherit;transition:transform .12s,filter .2s,opacity .2s;touch-action:manipulation}
-button:hover{filter:brightness(1.15)}
-button:active{transform:scale(.96)}
-button:disabled{opacity:.38;cursor:default;transform:none;filter:none}
-button.primary{background:linear-gradient(180deg,#d99a2b,#b1761a);border-color:#8a5f14}
-button.danger{background:linear-gradient(180deg,#c94a4a,#993030);border-color:#732626}
-#side{display:grid;gap:12px;align-content:start;min-width:0}
-#detail{position:relative}
-#close{display:none}
-.odds{margin-top:10px;font-size:13px}
-.odds .bar i{background:linear-gradient(90deg,#c94a4a,#ecbd55,#4cbd79);background-size:var(--full) 100%}
-#log{max-height:320px;overflow:auto;font-size:13.5px;line-height:1.65}
-#log div{padding:6px 0;border-bottom:1px dashed rgba(147,165,189,.18);animation:in .35s ease}
-#log .ev{color:var(--gold)}#log .bad{color:#ff9e9e}
-@keyframes in{from{opacity:0;transform:translateY(-6px)}}
-#dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(10,16,28,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;justify-content:center}
-#dock button{flex:1;max-width:240px}
-.orders{font-size:11px;color:var(--muted);text-align:center;min-width:58px}
-.orders b{display:block;color:var(--gold);font-size:17px;letter-spacing:3px}
-#toast{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));max-width:520px;margin:auto;z-index:40;background:#1d2d49;border:1px solid var(--gold);border-radius:14px;padding:11px 14px;font-size:13.5px;line-height:1.55;box-shadow:0 12px 30px rgba(0,0,0,.5);opacity:0;transform:translateY(-14px);pointer-events:none;transition:opacity .3s,transform .3s}
-#toast.show{opacity:1;transform:none}
-#modal{position:fixed;inset:0;background:rgba(4,8,16,.76);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
-#modal.open{opacity:1;visibility:visible}
-.sheet{background:linear-gradient(180deg,#1b2a45,var(--panel));border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:18px;max-width:520px;width:100%;max-height:100%;overflow:auto;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.6);transform:translateY(18px) scale(.97);transition:transform .25s}
-#modal.open .sheet{transform:none}
-.sheet h2{margin:0 0 10px;color:var(--gold);font-family:var(--serif)}
-.sheet p{line-height:1.75;color:#dbe4f1;white-space:pre-line}
-footer{color:var(--muted);font-size:12px;text-align:center;padding:8px}
-#reset{min-height:0;font-size:12px;padding:6px 12px;margin-top:8px}
-@media(min-width:900px){main{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}}
-@media(max-width:899px){
- #detail{position:fixed;left:8px;right:8px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:25;max-height:46vh;overflow:auto;box-shadow:0 -10px 40px rgba(0,0,0,.55);transform:translateY(130%);visibility:hidden;transition:transform .3s ease,visibility .3s}
- #detail.open{transform:none;visibility:visible}
- #close{display:block;position:absolute;right:8px;top:8px;min-height:34px;width:34px;padding:0}
- #detail h2{padding-right:40px}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
+@media(min-width:900px){main{grid-template-columns:1.65fr 1fr;align-items:start}}
+#mapwrap{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.45);background:linear-gradient(160deg,#0d2138,#081426 60%,#0a1c30)}
+svg{width:100%;height:auto;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+.prov{stroke:#0a1424;stroke-width:1.4;cursor:pointer;transition:fill .7s,filter .2s}
+.prov:hover{filter:brightness(1.25)}
+.prov.sel{stroke:#fff;stroke-width:3}
+.prov.atk{stroke:var(--gold);stroke-width:2.6;stroke-dasharray:8 5;animation:march 1.1s linear infinite}
+.prov.battle{stroke:#ff5d5d;stroke-width:3.4;animation:pulse 1.2s ease-in-out infinite}
+@keyframes march{to{stroke-dashoffset:-26}}
+@keyframes pulse{50%{filter:brightness(1.7)}}
+text{pointer-events:none;text-anchor:middle;paint-order:stroke;stroke:rgba(4,10,20,.75);stroke-width:3.4px;stroke-linejoin:round}
+.plabel{fill:#fff;font-size:16px;font-weight:700;font-family:var(--serif)}
+.pgen{fill:#ffe9b0;font-size:11.5px;font-weight:700}
+.pnum{fill:#dbe7f7;font-size:12px}
+.sealabel{fill:#5f87b3;font-size:17px;font-family:var(--serif);letter-spacing:.5em;stroke:none}
+.zoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px;z-index:3}
+button{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:44px}
+button:active{transform:scale(.98)}button:disabled{opacity:.45}
+button.primary{background:linear-gradient(180deg,#b98a2e,#8f671c);border-color:#d9ab4a;font-weight:700}
+.zoom button{width:40px;min-height:40px;padding:0;background:rgba(17,28,49,.88);font-size:17px}
+.legend{display:flex;gap:5px 12px;flex-wrap:wrap;font-size:11px;color:var(--muted);padding:8px 12px;background:rgba(8,16,32,.72)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 8px;font-family:var(--serif);font-size:18px}
+.muted{color:var(--muted);font-size:13px;line-height:1.65}
+.btns{display:grid;gap:8px;margin-top:10px}
+.odds{height:10px;background:#060d1a;border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.odds i{display:block;height:100%;background:linear-gradient(90deg,#3f9e5f,#ecbd55);transition:width .5s}
+#log{max-height:300px;overflow:auto;font-size:13px;line-height:1.65}
+#log div{padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.08)}
+#log b{color:var(--gold)}#log .good{color:#9fe6b0}#log .bad{color:#ffb0a6}
+#dock{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:8px;align-items:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(8,16,32,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+#dock .orders{font-size:12px;color:var(--muted);white-space:nowrap}#dock .orders b{display:block;color:var(--gold);font-size:16px}
+#dock button{flex:1}
+#toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(16px);background:#1d2f4f;border:1px solid var(--gold);color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:40;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(4,9,18,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
+.overlay.show{display:flex}
+.sheet{background:linear-gradient(180deg,#1a2a47,#111c31);border:1px solid var(--line);border-radius:20px;padding:22px;max-width:560px;width:100%;max-height:88vh;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.sheet h2{font-family:var(--serif);margin:0 0 10px;font-size:22px}
+.sheet p{line-height:1.75;color:#d7e2f1;font-size:15px;white-space:pre-line}
+.modecards{display:grid;gap:12px;margin-top:14px}
+.modecard{text-align:left;padding:18px;border-radius:16px;background:linear-gradient(160deg,#22365a,#141f36);border:1px solid #3a568a}
+.modecard h3{margin:0 0 6px;font-family:var(--serif);font-size:20px;color:var(--gold)}
+.modecard p{margin:0;font-size:13px;color:var(--muted)}
+.rel{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13px;margin-top:8px}
+.rel div{background:rgba(255,255,255,.05);border-radius:10px;padding:7px 10px}
+.rel b{color:var(--gold);float:right}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:6px 12px 18px}
+.topbtns{display:flex;gap:8px;margin-top:8px}.topbtns button{min-height:36px;padding:6px 12px;font-size:13px}
+</style></head><body>
 <header>
-  <h1>北伐 <span class="yr">1926</span>｜國民革命軍統一兵推</h1>
-  <div class="sub">你是總司令蔣中正，參謀長白崇禧。敵軍總兵力數倍於你，但各懷鬼胎、互不救援。逐個擊破，1928 年底前統一全國。</div>
-  <div class="stats">
-    <div class="stat">📅 日期<b id="s-date"></b></div>
-    <div class="stat">🪖 總兵力<b id="s-troops"></b></div>
-    <div class="stat">🏛 政治點<b id="s-pol"></b></div>
-    <div class="stat">❤️ 民心<b id="s-morale"></b></div>
-    <div class="stat">🗺 已統一<b id="s-prov"></b></div>
-    <div class="stat">🤝 蘇聯援助<b id="s-soviet"></b></div>
-  </div>
-  <div class="bar"><i id="progress"></i></div>
+<h1>北伐 <span class="yr">1926</span>｜統一兵推</h1>
+<div class="sub" id="subtitle"></div>
+<div class="topbtns"><button id="btn-mode">⇄ 切換模式</button><button id="btn-reset">↺ 重新開局</button></div>
+<div class="stats" id="stats"></div>
+<div class="bar"><i id="progress"></i></div>
 </header>
 <main>
-  <div>
-    <div id="mapwrap">
-      <svg id="map" viewBox="0 0 1000 760" role="img" aria-label="中國省份地圖"></svg>
-      <div class="zoom"><button id="z-in" aria-label="放大">＋</button><button id="z-out" aria-label="縮小">－</button><button id="z-fit" aria-label="全圖">⤢</button></div>
-      <div class="legend" id="legend"></div>
-    </div>
-  </div>
-  <div id="side">
-    <section class="card" id="detail">
-      <button id="close" aria-label="關閉">✕</button>
-      <h2 id="sel-title">點一省看詳情</h2>
-      <div class="muted" id="sel-body">金色流動虛線＝與我軍接壤、可進攻的省份。先打湖南的唐生智，他是可以談的。</div>
-      <div id="sel-odds"></div>
-      <div class="btns" id="sel-btns"></div>
-    </section>
-    <section class="card">
-      <h2>📜 戰報日誌</h2>
-      <div id="log"></div>
-      <div class="muted" style="margin-top:8px">每月 3 道軍令，進攻、策反、宣傳、休整各用 1 道。進度會自動存在這個瀏覽器。</div>
-      <button id="reset">↺ 重新開局</button>
-    </section>
-  </div>
+<div id="mapwrap">
+<svg id="map" viewBox="0 0 1000 760" role="img" aria-label="中國地圖"></svg>
+<div class="zoom"><button id="z-in">＋</button><button id="z-out">－</button><button id="z-fit">⤢</button></div>
+<div class="legend" id="legend"></div>
+</div>
+<div id="side">
+<section class="card" id="detail"></section>
+<section class="card"><h2>📜 戰報日誌</h2><div id="log"></div>
+<div class="muted" style="margin-top:8px">進度自動存在這個瀏覽器。地圖為真實省份邊界，依 1926 年省制標示（直隸、綏遠、察哈爾、熱河）。</div></section>
+</div>
 </main>
-<footer>歷史兵推遊戲 · 1926 年 7 月廣州誓師北伐 — 1928 年東北易幟</footer>
-<nav id="dock">
-  <div class="orders">軍令<b id="s-orders"></b></div>
-  <button id="btn-rest">🛌 休整補給</button>
-  <button id="btn-end" class="primary">⏭ 結束本月</button>
-</nav>
-<div id="toast" role="status"></div>
-<div id="modal"><div class="sheet" role="dialog" aria-modal="true">
-  <h2 id="m-title"></h2><p id="m-body"></p>
-  <div class="btns" id="m-btns"></div>
-</div></div>
+<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟</footer>
+<nav id="dock"></nav>
+<div id="toast"></div>
+<div class="overlay" id="modal"><div class="sheet"><h2 id="m-title"></h2><p id="m-body"></p><div class="btns" id="m-btns"></div></div></div>
+<div class="overlay show" id="home"><div class="sheet">
+<h2>北伐 1926</h2>
+<p>1926 年 7 月，國民革命軍自廣州誓師北伐。敵軍總兵力數倍於我，卻各懷鬼胎、互不救援。選你的身分：</p>
+<div class="modecards">
+<button class="modecard" id="pick-cmd"><h3>🎖 總司令</h3><p>你是蔣中正，參謀長白崇禧。逐個擊破吳佩孚、孫傳芳、張作霖，策反易幟，1928 年底前統一全國。</p></button>
+<button class="modecard" id="pick-lt"><h3>⭐ 少尉從軍</h3><p>你是黃埔軍官，從少尉排長打起。汀泗橋、賀勝橋、龍潭、濟南——靠戰功一路升到上將軍長。</p></button>
+</div></div></div>
 <script>
 "use strict";
-/* ===== 勢力 ===== */
-const FACTIONS={
-  nra:{name:"國民革命軍",color:"#2f6fd0",leader:"蔣中正",skill:88},
-  wu:{name:"吳佩孚・直系",color:"#8a4b2d",leader:"吳佩孚",skill:80},
-  sun:{name:"孫傳芳・五省聯軍",color:"#7a3b69",leader:"孫傳芳",skill:74},
-  zhang:{name:"張作霖・奉系",color:"#5b5f6e",leader:"張作霖",skill:78},
-  feng:{name:"馮玉祥・國民軍",color:"#3f7a5c",leader:"馮玉祥",skill:82},
-  yan:{name:"閻錫山・晉系",color:"#96762e",leader:"閻錫山",skill:76},
-  tang:{name:"唐生智・湘軍",color:"#a05a3a",leader:"唐生智",skill:72},
-  li:{name:"李宗仁・桂系",color:"#2e7f86",leader:"李宗仁",skill:84},
-  local:{name:"地方勢力",color:"#4a5568",leader:"地方軍閥",skill:62}
-};
-/* ===== 歷史將領 ===== */
-const DEFENDERS={
- xinjiang:"楊增新",xizang:"達賴喇嘛政權",qinghai:"馬麒",gansu:"劉郁芬",ningxia:"門致中",
- suiyuan:"張之江",chahaer:"高維嶽",rehe:"湯玉麟",heilongjiang:"吳俊陞",jilin:"張作相",
- liaoning:"張學良",hebei:"褚玉璞",shanxi:"商震",shaanxi:"楊虎城",shandong:"張宗昌",
- henan:"靳雲鶚",sichuan:"劉湘",hubei:"陳嘉謨",anhui:"陳調元",jiangsu:"盧香亭",
- hunan:"唐生智",jiangxi:"謝鴻勳",zhejiang:"周鳳岐",guizhou:"周西成",yunnan:"唐繼堯",
- guangxi:"黃紹竑",guangdong:"何應欽",fujian:"周蔭人"
-};
-const DEF_NOTE={hubei:"劉玉春死守武昌",sichuan:"楊森據川東",yunnan:"龍雲為滇軍將領",guangxi:"李宗仁、白崇禧桂系",shanxi:"傅作義守涿州一線",liaoning:"張作霖坐鎮瀋陽"};
-/* 出擊將領：依目標省份配歷史主攻部隊 */
-const ATTACKERS={
- hunan:"葉挺獨立團",hubei:"葉挺獨立團",jiangxi:"李宗仁第七軍",fujian:"何應欽第一軍",
- zhejiang:"白崇禧東路軍",anhui:"李宗仁第七軍",jiangsu:"白崇禧東路軍",henan:"唐生智第八軍",
- shandong:"蔣中正第一集團軍",hebei:"閻錫山晉軍",shanxi:"傅作義部",shaanxi:"馮玉祥國民軍",
- guangxi:"李濟深第四軍",guizhou:"朱培德第三軍",yunnan:"龍雲滇軍",sichuan:"劉湘川軍",
- liaoning:"張學良東北軍",jilin:"張學良東北軍",heilongjiang:"張學良東北軍",rehe:"湯玉麟熱河軍",
- gansu:"馮玉祥國民軍",ningxia:"馮玉祥國民軍",suiyuan:"馮玉祥國民軍",chahaer:"商震晉軍",
- qinghai:"馮玉祥國民軍",xinjiang:"楊增新部",xizang:"地方部隊"
-};
-const NRA_GENERALS=["何應欽第一軍","譚延闓第二軍","朱培德第三軍","李濟深第四軍","李福林第五軍","程潛第六軍","李宗仁第七軍","唐生智第八軍","葉挺獨立團"];
-const FLAVOR={hubei:"汀泗橋、賀勝橋血戰",hunan:"醴陵、平江一線激戰",jiangxi:"南昌城下攻防",jiangsu:"龍潭大戰",shandong:"津浦線北上",henan:"京漢線鏖戰",fujian:"何應欽入閩",zhejiang:"杭州灣側擊"};
-const PERSUADE_NAMES={tang:"唐生智率第八軍",yan:"閻錫山、商震、傅作義晉軍",feng:"馮玉祥、鹿鍾麟、張之江國民軍",li:"李宗仁、白崇禧、黃紹竑桂系",local:"地方將領"};
-/* ===== 省份：x,y 為地圖中心，w,h 為版塊大小 ===== */
-const P=[
- ["xinjiang","新疆",120,215,190,150,"local",3,["xizang","qinghai","gansu"]],
- ["xizang","西藏",150,420,210,150,"local",2,["xinjiang","qinghai","sichuan","yunnan"]],
- ["qinghai","青海",315,330,130,95,"local",2,["xinjiang","xizang","gansu","sichuan"]],
- ["gansu","甘肅",405,300,110,120,"feng",5,["xinjiang","qinghai","ningxia","shaanxi","sichuan"]],
- ["ningxia","寧夏",470,255,70,70,"feng",3,["gansu","suiyuan","shaanxi"]],
- ["suiyuan","綏遠",545,215,110,70,"feng",4,["ningxia","chahaer","shanxi","shaanxi"]],
- ["chahaer","察哈爾",640,195,80,65,"zhang",4,["suiyuan","rehe","hebei","shanxi"]],
- ["rehe","熱河",725,180,85,80,"zhang",4,["chahaer","liaoning","hebei"]],
- ["heilongjiang","黑龍江",845,95,150,95,"zhang",6,["jilin"]],
- ["jilin","吉林",850,185,115,80,"zhang",6,["heilongjiang","liaoning"]],
- ["liaoning","遼寧",800,260,95,80,"zhang",9,["jilin","rehe","hebei"]],
- ["hebei","直隸（河北）",680,285,95,95,"zhang",10,["chahaer","rehe","liaoning","shandong","henan","shanxi"]],
- ["shanxi","山西",585,320,80,110,"yan",7,["suiyuan","chahaer","hebei","henan","shaanxi"]],
- ["shaanxi","陝西",500,365,85,115,"feng",6,["gansu","ningxia","suiyuan","shanxi","henan","hubei","sichuan"]],
- ["shandong","山東",745,360,105,80,"zhang",8,["hebei","henan","jiangsu","anhui"]],
- ["henan","河南",625,405,105,85,"wu",8,["hebei","shanxi","shaanxi","hubei","anhui","shandong"]],
- ["sichuan","四川",405,465,140,115,"local",7,["xizang","qinghai","gansu","shaanxi","hubei","hunan","guizhou","yunnan"]],
- ["hubei","湖北（武漢）",545,480,105,85,"wu",10,["henan","shaanxi","sichuan","hunan","jiangxi","anhui"]],
- ["anhui","安徽",660,465,85,95,"sun",6,["henan","shandong","jiangsu","zhejiang","jiangxi","hubei"]],
- ["jiangsu","江蘇（南京・上海）",760,455,95,90,"sun",10,["shandong","anhui","zhejiang"]],
- ["hunan","湖南",535,565,100,95,"tang",7,["hubei","sichuan","guizhou","guangxi","guangdong","jiangxi"]],
- ["jiangxi","江西",640,560,90,105,"sun",6,["hubei","anhui","zhejiang","fujian","guangdong","hunan"]],
- ["zhejiang","浙江",745,545,85,85,"sun",6,["jiangsu","anhui","jiangxi","fujian"]],
- ["guizhou","貴州",430,575,105,85,"local",4,["sichuan","hunan","guangxi","yunnan"]],
- ["yunnan","雲南",330,600,125,105,"local",5,["xizang","sichuan","guizhou","guangxi"]],
- ["guangxi","廣西",475,660,110,80,"li",6,["guizhou","hunan","guangdong","yunnan"]],
- ["guangdong","廣東（廣州）",590,665,115,85,"nra",12,["hunan","jiangxi","fujian","guangxi"]],
- ["fujian","福建",715,630,85,95,"sun",5,["zhejiang","jiangxi","guangdong"]]
-];
-const prov={};
-P.forEach(a=>{prov[a[0]]={id:a[0],name:a[1],x:a[2],y:a[3],w:a[4],h:a[5],fac:a[6],troops:a[7],adj:a[8],resist:50,defender:DEFENDERS[a[0]]||FACTIONS[a[6]].leader}});
-let S;
-function newGame(){
-  P.forEach(a=>{prov[a[0]].fac=a[6];prov[a[0]].troops=a[7];prov[a[0]].resist=50;prov[a[0]].defender=DEFENDERS[a[0]]||FACTIONS[a[6]].leader});
-  S={y:1926,m:7,pol:6,morale:55,soviet:true,orders:3,sel:null,over:false,
-     stats:{battles:0,won:0,persuade:0,captured:0,loss:0},
-     flags:{wuhan:false,nanjing:false,purge:false,jinan:false,huanggutun:false,negotiate:false}};
-}
 const $=id=>document.getElementById(id);
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+/* ===== 勢力與將領 ===== */
+const FACTIONS={
+ nra:{name:"國民革命軍",color:"#2f6fd0",leader:"蔣中正",skill:88},
+ wu:{name:"吳佩孚・直系",color:"#9a5636",leader:"吳佩孚",skill:80},
+ sun:{name:"孫傳芳・五省聯軍",color:"#8a4478",leader:"孫傳芳",skill:74},
+ zhang:{name:"張作霖・奉系",color:"#626a7d",leader:"張作霖",skill:78},
+ feng:{name:"馮玉祥・國民軍",color:"#3f8262",leader:"馮玉祥",skill:82},
+ yan:{name:"閻錫山・晉系",color:"#a37f33",leader:"閻錫山",skill:76},
+ tang:{name:"唐生智・湘軍",color:"#b0663f",leader:"唐生智",skill:72},
+ li:{name:"李宗仁・桂系",color:"#2e8a91",leader:"李宗仁",skill:84},
+ local:{name:"地方勢力",color:"#4c5a6e",leader:"地方軍閥",skill:62},
+ japan:{name:"日治台灣",color:"#7d4a4a",leader:"日本台灣總督",skill:85}
+};
+const DEFENDERS={xinjiang:"楊增新",xizang:"達賴喇嘛政權",qinghai:"馬麒",gansu:"劉郁芬",ningxia:"門致中",suiyuan:"張之江",chahaer:"高維嶽",rehe:"湯玉麟",heilongjiang:"吳俊陞",jilin:"張作相",liaoning:"張學良",hebei:"褚玉璞",shanxi:"商震",shaanxi:"楊虎城",shandong:"張宗昌",henan:"靳雲鶚",sichuan:"劉湘",hubei:"陳嘉謨",anhui:"陳調元",jiangsu:"盧香亭",hunan:"唐生智",jiangxi:"謝鴻勳",zhejiang:"周鳳岐",guizhou:"周西成",yunnan:"唐繼堯",guangxi:"黃紹竑",guangdong:"何應欽",fujian:"周蔭人",taiwan:"上山滿之進總督"};
+const DEF_NOTE={hubei:"劉玉春死守武昌",sichuan:"楊森據川東",yunnan:"龍雲為滇軍將領",guangxi:"李宗仁、白崇禧桂系",shanxi:"傅作義守涿州一線",liaoning:"張作霖坐鎮瀋陽",taiwan:"1895 年馬關條約割讓日本，非北伐目標"};
+const ATTACKERS={hunan:"葉挺獨立團",hubei:"葉挺獨立團",jiangxi:"李宗仁第七軍",fujian:"何應欽第一軍",zhejiang:"白崇禧東路軍",anhui:"李宗仁第七軍",jiangsu:"白崇禧東路軍",henan:"唐生智第八軍",shandong:"蔣中正第一集團軍",hebei:"閻錫山晉軍",shanxi:"傅作義部",shaanxi:"馮玉祥國民軍",guangxi:"李濟深第四軍",guizhou:"朱培德第三軍",yunnan:"龍雲滇軍",sichuan:"劉湘川軍",liaoning:"張學良東北軍",jilin:"張學良東北軍",heilongjiang:"張學良東北軍",rehe:"湯玉麟熱河軍",gansu:"馮玉祥國民軍",ningxia:"馮玉祥國民軍",suiyuan:"馮玉祥國民軍",chahaer:"商震晉軍",qinghai:"馮玉祥國民軍",xinjiang:"楊增新部",xizang:"地方部隊",taiwan:"—"};
+const FLAVOR={hubei:"汀泗橋、賀勝橋血戰",hunan:"醴陵、平江一線激戰",jiangxi:"南昌城下攻防",jiangsu:"龍潭大戰",shandong:"津浦線北上",henan:"京漢線鏖戰",fujian:"何應欽入閩",zhejiang:"杭州灣側擊"};
+const PERSUADE_NAMES={tang:"唐生智率第八軍",yan:"閻錫山、商震、傅作義晉軍",feng:"馮玉祥、鹿鍾麟、張之江國民軍",li:"李宗仁、白崇禧、黃紹竑桂系",local:"地方將領"};
+/* id, 名, 勢力, 兵力(萬), 相鄰 */
+const PDATA=[
+["xinjiang","新疆","local",3,["xizang","qinghai","gansu"]],
+["xizang","西藏","local",2,["xinjiang","qinghai","sichuan","yunnan"]],
+["qinghai","青海","local",2,["xinjiang","xizang","gansu","sichuan"]],
+["gansu","甘肅","feng",5,["xinjiang","qinghai","ningxia","shaanxi","sichuan","suiyuan"]],
+["ningxia","寧夏","feng",3,["gansu","suiyuan","shaanxi"]],
+["suiyuan","綏遠","feng",4,["gansu","ningxia","chahaer","shanxi","shaanxi"]],
+["chahaer","察哈爾","zhang",4,["suiyuan","rehe","hebei","shanxi"]],
+["rehe","熱河","zhang",4,["chahaer","liaoning","hebei","jilin","heilongjiang"]],
+["heilongjiang","黑龍江","zhang",6,["jilin","rehe"]],
+["jilin","吉林","zhang",6,["heilongjiang","liaoning","rehe"]],
+["liaoning","遼寧","zhang",9,["jilin","rehe","hebei"]],
+["hebei","直隸","zhang",10,["chahaer","rehe","liaoning","shandong","henan","shanxi"]],
+["shanxi","山西","yan",7,["suiyuan","chahaer","hebei","henan","shaanxi"]],
+["shaanxi","陝西","feng",6,["gansu","ningxia","suiyuan","shanxi","henan","hubei","sichuan"]],
+["shandong","山東","zhang",8,["hebei","henan","jiangsu","anhui"]],
+["henan","河南","wu",8,["hebei","shanxi","shaanxi","hubei","anhui","shandong"]],
+["sichuan","四川","local",7,["xizang","qinghai","gansu","shaanxi","hubei","hunan","guizhou","yunnan"]],
+["hubei","湖北","wu",10,["henan","shaanxi","sichuan","hunan","jiangxi","anhui"]],
+["anhui","安徽","sun",6,["henan","shandong","jiangsu","zhejiang","jiangxi","hubei","henan"]],
+["jiangsu","江蘇","sun",10,["shandong","anhui","zhejiang"]],
+["hunan","湖南","tang",7,["hubei","sichuan","guizhou","guangxi","guangdong","jiangxi"]],
+["jiangxi","江西","sun",6,["hubei","anhui","zhejiang","fujian","guangdong","hunan"]],
+["zhejiang","浙江","sun",6,["jiangsu","anhui","jiangxi","fujian"]],
+["guizhou","貴州","local",4,["sichuan","hunan","guangxi","yunnan"]],
+["yunnan","雲南","local",5,["xizang","sichuan","guizhou","guangxi"]],
+["guangxi","廣西","li",6,["guizhou","hunan","guangdong","yunnan"]],
+["guangdong","廣東","nra",12,["hunan","jiangxi","fujian","guangxi"]],
+["fujian","福建","sun",5,["zhejiang","jiangxi","guangdong","taiwan"]],
+["taiwan","台灣","japan",3,["fujian"]]
+];
+const LABEL_OFF={rehe:[762,222],chahaer:[652,252],suiyuan:[512,288],hebei:[688,312],jiangsu:[734,428],taiwan:[766,628],ningxia:[530,352],liaoning:[786,268],gansu:[462,352],shaanxi:[566,398],anhui:[700,462],zhejiang:[750,522],fujian:[722,584],guangdong:[626,656],hainan:[0,0]};
+const PATHS={"xinjiang": "M371,239L371,235L363,227L358,213L354,212L356,207L349,208L345,206L326,193L284,189L281,181L286,172L284,166L287,161L287,158L279,148L276,139L272,137L271,134L266,135L263,131L255,132L248,128L246,124L238,120L240,117L234,114L237,112L235,108L229,110L220,109L218,112L219,117L216,121L203,123L200,128L199,131L202,146L199,151L195,151L190,155L186,152L174,153L159,148L147,180L152,184L152,188L142,188L139,185L125,190L113,191L109,194L111,197L114,196L117,200L117,210L123,223L122,226L124,229L117,232L121,235L115,237L114,241L116,248L113,253L110,252L108,256L100,257L90,264L82,266L81,269L77,270L76,273L62,273L56,284L53,287L52,285L43,288L43,284L41,280L36,285L29,283L28,285L30,287L27,287L22,292L16,292L13,297L15,302L14,304L8,306L13,314L11,317L13,322L16,324L18,321L23,321L30,325L29,331L32,339L30,341L34,347L30,350L24,350L24,353L29,354L30,356L32,354L38,356L39,360L42,359L46,361L49,370L47,374L49,374L50,378L56,376L60,382L67,385L82,385L80,391L83,398L83,401L94,408L108,406L112,395L117,391L115,389L118,386L126,389L129,387L138,390L143,389L143,386L150,381L158,382L161,387L177,388L191,380L195,379L200,382L207,378L209,372L228,366L231,368L246,365L250,369L253,368L266,373L269,374L271,369L283,375L288,373L286,364L282,363L281,358L291,354L290,351L287,345L278,340L278,328L274,330L272,325L308,314L307,309L312,304L316,282L330,280L334,271L342,263L351,258L354,262L358,257L366,255L368,249L365,244Z", "xizang": "M265,373L253,368L250,369L246,365L231,368L229,366L211,371L207,378L200,382L195,379L191,380L177,388L161,387L158,382L150,381L143,386L143,389L138,390L129,387L126,389L118,386L115,389L117,391L112,395L108,406L96,407L94,412L90,414L92,421L90,422L98,432L100,441L99,446L95,449L92,446L91,442L86,445L87,453L91,457L90,460L93,464L91,465L91,469L95,475L99,477L102,475L105,478L106,477L112,484L128,492L129,496L131,496L131,493L133,492L134,488L145,490L146,495L152,497L156,503L163,505L168,513L173,510L176,511L178,519L182,522L188,526L192,523L194,524L192,530L200,532L202,530L206,539L208,539L208,535L209,534L210,538L213,539L215,535L217,535L226,541L234,541L235,539L240,540L248,535L250,536L252,540L251,548L254,553L257,550L255,548L258,541L267,532L279,537L281,536L286,540L291,536L293,537L295,539L295,546L303,549L303,560L312,558L319,560L330,557L338,546L347,542L354,538L356,534L362,531L365,533L369,532L383,542L387,539L387,532L389,530L390,526L399,534L402,529L403,535L408,532L407,518L409,517L410,521L412,520L412,513L415,512L413,503L414,498L412,481L406,472L407,469L409,471L411,469L403,459L404,456L400,449L387,445L388,449L386,450L386,454L377,456L377,463L373,461L371,458L368,458L369,462L368,464L365,460L362,462L357,461L355,457L356,453L354,453L353,450L350,450L353,448L348,448L343,442L336,447L329,444L326,446L321,443L319,443L318,441L306,441L305,438L301,439L294,434L284,434L276,430L270,425L269,419L264,414L268,409L265,402L268,399L266,397L263,397L263,393L261,391L262,388L266,385L265,384L267,378L263,378L260,375Z", "qinghai": "M473,368L470,361L472,359L467,355L471,353L470,351L462,345L460,340L457,341L454,338L448,337L443,334L443,331L435,329L430,324L429,325L431,328L431,330L423,325L410,312L406,316L401,314L398,318L386,311L380,310L382,322L378,322L376,325L376,330L371,329L369,331L360,326L356,328L349,326L342,327L339,319L332,320L329,318L331,317L329,316L320,316L319,310L272,324L272,327L274,330L278,328L278,340L287,345L290,351L291,354L283,356L281,362L286,364L288,373L283,375L270,369L269,374L260,375L263,378L267,378L265,384L266,385L262,388L261,391L263,393L263,397L266,397L268,399L265,402L268,409L264,414L276,430L284,434L294,434L301,439L305,438L306,441L318,441L319,443L321,443L326,446L329,444L336,447L343,442L348,448L353,448L350,450L353,450L354,453L356,453L355,457L357,461L362,462L365,460L368,464L368,458L371,458L373,461L377,463L377,456L386,454L386,450L388,449L386,445L393,445L388,442L386,438L389,436L389,432L393,427L388,423L387,419L391,417L392,413L394,411L403,414L403,418L407,423L409,430L416,435L417,438L424,441L427,435L431,439L430,442L432,444L433,441L435,441L439,445L440,442L447,443L448,439L446,438L446,431L449,430L451,433L452,431L455,434L457,425L454,426L452,421L447,422L447,419L441,412L442,409L448,409L456,414L460,413L461,410L464,408L459,404L459,398L467,392L465,387L467,386L468,383L472,385L473,384L471,380L475,378L476,374L474,373L477,371Z", "gansu": "M532,380L531,381L532,388L530,390L527,386L526,388L525,386L522,387L525,385L521,385L519,381L520,381L514,379L513,374L516,372L512,364L511,361L513,359L511,355L507,354L504,350L502,351L503,346L495,346L483,337L482,333L485,331L483,326L490,321L495,314L493,308L493,306L482,307L476,312L468,309L459,312L462,316L457,321L450,319L448,314L444,315L442,314L442,306L436,306L433,300L420,296L426,294L431,288L432,279L430,276L415,276L414,280L412,278L409,280L410,282L407,278L402,282L402,275L396,272L391,265L394,260L384,237L371,239L367,241L365,244L368,249L366,255L358,257L354,262L351,258L342,263L334,271L330,280L316,282L312,304L307,309L308,313L319,310L320,316L329,316L331,317L329,318L332,320L339,319L342,327L349,326L356,328L360,326L369,331L371,329L376,330L376,325L378,322L382,322L380,310L386,311L398,318L401,314L406,316L410,312L423,325L431,330L431,328L429,325L430,324L435,329L443,331L443,334L448,337L454,338L457,341L460,340L462,345L471,353L467,355L472,359L470,361L474,368L477,371L474,373L476,374L475,378L471,380L473,384L472,385L468,383L467,386L465,387L467,392L459,398L459,404L464,408L461,410L460,413L456,414L444,408L441,412L447,419L447,422L454,422L454,426L458,424L459,427L457,430L458,434L468,427L462,416L471,414L470,412L475,409L479,414L479,419L484,419L484,422L493,422L495,424L496,428L499,429L497,430L497,435L499,436L497,439L502,443L510,444L515,441L515,437L522,437L523,432L519,428L521,428L522,424L533,424L530,417L533,412L532,410L534,411L535,408L529,404L533,400L532,393L538,393L544,398L548,397L553,395L550,390L552,389L555,390L565,389L563,378L566,375L565,366L545,356L543,352L533,352L534,355L532,355L534,360L530,364L532,365L532,370L537,370L539,373L538,380Z", "ningxia": "M544,353L545,342L550,338L543,331L539,332L531,328L539,315L536,306L528,309L528,311L526,311L523,316L520,338L497,346L503,346L502,351L504,350L507,354L511,355L513,359L511,361L512,364L516,372L513,374L514,379L520,381L519,381L521,385L525,385L526,388L528,387L530,390L532,388L531,381L536,381L539,379L537,377L539,376L539,372L532,370L532,365L530,363L534,360L532,355L534,355L533,352Z", "heilongjiang": "M803,168L809,166L810,172L809,174L811,176L810,177L816,184L824,184L824,182L827,185L831,185L836,182L836,185L841,189L850,187L857,190L859,194L857,196L858,201L860,200L866,201L865,204L870,211L874,210L874,206L879,202L881,210L885,216L885,218L887,222L893,221L893,216L901,215L904,212L906,216L911,212L911,220L918,224L921,223L923,224L925,223L924,222L926,212L922,198L920,196L929,193L935,186L952,192L955,190L955,184L960,180L960,176L963,173L964,169L967,167L967,164L966,163L968,159L969,152L972,150L971,145L977,142L981,137L977,132L979,127L986,123L971,124L961,129L954,129L947,133L945,137L921,138L915,130L918,126L917,121L915,122L913,119L916,114L909,114L900,106L898,105L897,103L890,104L885,102L885,99L870,99L866,95L867,86L862,84L862,76L856,70L857,64L854,65L856,63L854,62L855,60L852,59L853,57L849,52L850,48L846,47L848,45L841,38L843,35L836,33L837,31L835,29L828,26L823,28L802,19L773,22L770,24L775,29L765,39L775,45L780,40L785,45L790,46L788,49L794,65L801,65L805,63L816,65L817,63L823,63L827,58L831,58L842,70L841,74L837,76L839,80L834,83L830,89L831,90L828,92L829,98L827,98L830,102L829,108L822,109L818,120L818,129L816,130L817,128L814,121L796,136L787,141L784,145L788,149L791,151L790,153L792,153L794,158L800,155L798,152L802,153L802,156L803,154L803,158L794,161L796,167Z", "jilin": "M898,245L901,244L903,233L909,235L909,239L912,242L913,241L915,245L914,240L911,239L923,234L926,223L918,224L911,220L911,212L906,216L904,212L901,215L893,216L893,221L887,222L885,218L885,216L881,210L879,202L874,206L874,210L870,211L865,204L866,201L860,200L858,201L857,196L859,194L857,190L850,187L841,189L836,185L836,182L831,185L827,185L824,182L824,184L816,184L810,177L810,172L808,166L798,167L794,170L790,171L790,178L786,177L785,174L782,176L775,172L772,177L777,178L778,182L782,187L779,194L780,197L780,201L782,203L782,208L788,207L796,202L796,205L800,210L799,212L802,219L801,222L798,222L800,225L805,226L807,224L810,227L814,228L816,232L815,235L817,236L824,230L823,237L825,237L827,241L826,243L830,247L830,250L833,251L830,254L830,260L832,260L834,265L838,270L835,276L842,275L850,266L851,260L856,257L861,264L875,266L878,262L874,253L888,253L895,244Z", "liaoning": "M802,298L811,297L812,299L815,292L821,286L836,278L835,275L838,270L834,265L832,260L830,260L830,257L830,254L833,251L830,250L830,247L826,243L827,241L825,237L823,237L824,230L817,236L815,235L816,232L814,228L810,227L806,223L803,233L798,233L797,236L791,239L785,236L783,237L785,238L784,239L777,239L773,244L768,244L763,248L753,251L748,259L744,249L738,245L734,249L736,252L735,258L737,264L729,273L730,274L728,277L733,280L734,283L739,283L740,289L744,294L754,290L756,285L764,276L775,276L777,280L780,280L782,283L777,289L778,291L771,296L769,301L766,303L766,307L770,308L773,307L771,309L772,313L771,311L770,313L763,316L764,320L773,317L773,314L777,315L775,313L779,313L784,306Z", "hebei": "M706,281L702,284L702,286L711,293L711,295L707,295L709,302L713,302L711,307L722,316L724,315L723,311L729,312L734,307L736,299L739,296L744,295L740,289L739,283L734,283L733,280L728,277L730,274L729,273L734,267L720,267L716,259L720,256L719,252L716,253L716,250L714,249L715,246L711,241L697,245L695,254L687,253L684,258L680,255L672,259L673,261L664,261L666,256L663,250L659,251L659,254L654,258L654,263L650,264L649,267L651,269L648,272L652,275L656,286L659,287L649,294L657,297L657,301L660,303L656,313L649,313L647,315L648,319L644,323L644,329L648,331L651,340L653,341L647,352L647,358L642,361L644,366L660,373L665,372L665,374L670,371L672,373L674,370L671,365L674,360L678,359L682,348L686,347L688,343L689,345L695,337L705,337L708,333L711,332L714,327L711,327L709,322L702,323L694,319L695,313L697,312L695,302L691,302L689,303L689,305L686,302L679,304L675,302L674,299L676,298L674,293L682,289L679,283L685,280L686,278L690,278L688,275L690,276L690,274L692,273L698,279ZM704,282L706,280L698,279L693,272L690,274L690,276L688,275L690,278L686,278L685,280L679,283L682,289L674,293L676,298L674,298L674,301L679,304L686,302L689,305L689,303L691,302L695,302L698,298L695,296L695,293L704,291L705,289L702,284ZM711,306L713,302L709,302L706,296L707,294L711,295L711,293L705,289L701,293L701,301L697,300L695,302L697,312L695,313L694,319L702,323L710,321L709,318L712,317L712,312L715,309L711,307L707,307ZM702,292L695,293L695,296L698,298L697,300L701,301Z", "shanxi": "M593,403L600,403L606,399L612,398L616,394L620,394L620,390L631,391L645,382L647,368L642,361L647,358L647,352L653,341L651,340L648,331L644,329L644,323L648,319L647,315L649,313L656,313L660,303L657,301L657,297L649,294L659,287L656,286L653,279L652,283L648,283L644,287L635,286L631,290L626,288L624,289L618,302L611,301L609,305L605,306L607,308L603,315L601,325L595,331L596,335L599,339L600,343L598,346L598,349L593,354L594,361L595,363L594,372L597,382L591,398L591,401Z", "shaanxi": "M593,403L591,401L591,398L597,382L594,372L595,363L594,361L593,354L598,349L598,346L600,343L599,339L596,335L595,331L601,325L603,315L607,308L604,306L605,302L601,304L598,309L590,305L591,308L586,309L586,312L572,326L570,330L573,334L570,336L568,333L568,341L558,342L551,337L545,342L545,356L554,360L557,363L559,362L566,367L566,375L563,378L565,389L555,390L552,389L550,390L553,395L548,397L544,398L538,393L532,393L533,400L529,404L535,408L534,411L532,410L533,412L530,417L533,424L523,423L521,428L519,428L523,432L522,436L516,438L517,442L525,438L526,441L530,444L535,441L541,442L541,445L544,448L547,445L547,448L550,448L555,453L563,451L576,462L581,462L581,454L579,450L581,444L588,445L591,443L589,439L584,438L584,434L578,433L580,431L593,432L596,431L598,434L604,429L603,424L597,418L597,412L594,411L595,409Z", "shandong": "M688,402L690,397L695,396L700,401L701,407L704,404L707,406L711,405L711,402L714,402L717,404L717,408L720,407L722,402L727,401L728,395L736,394L741,383L745,382L745,380L746,381L747,377L751,376L748,373L749,371L752,371L751,374L757,372L757,367L759,365L760,367L761,365L759,362L762,363L771,358L770,359L772,360L772,359L778,355L781,358L786,357L787,354L785,354L785,352L789,347L780,346L780,343L771,346L768,342L765,343L764,340L758,338L750,341L750,343L744,347L744,349L742,352L735,352L733,349L731,350L729,344L731,342L734,341L735,337L733,338L729,332L723,333L713,328L705,337L695,337L689,345L688,343L686,347L682,348L678,359L672,362L671,365L674,372L672,379L684,373L683,376L667,388L664,394L670,396L675,404L686,404Z", "henan": "M630,449L638,447L642,451L647,448L646,454L648,459L651,461L654,459L655,461L660,461L660,465L664,467L669,464L671,468L675,463L681,461L681,445L677,448L670,444L670,439L665,436L665,433L671,433L672,426L677,424L676,420L677,418L675,418L676,415L682,415L684,420L687,421L693,418L691,413L692,410L688,410L684,403L675,404L670,396L664,394L667,388L683,376L684,373L672,379L674,371L672,373L669,371L665,374L665,372L660,373L647,368L645,382L637,388L635,388L631,391L620,390L620,394L616,394L612,398L606,399L600,403L593,403L595,409L594,411L597,412L597,418L603,424L603,431L607,436L607,438L612,444L622,448Z", "sichuan": "M447,553L447,557L450,560L451,563L453,562L451,566L455,570L454,573L458,577L462,576L469,570L472,573L476,570L477,566L475,559L474,551L484,541L485,538L483,536L485,532L490,531L489,526L490,524L499,524L496,526L497,530L499,532L499,535L497,536L501,540L506,539L509,535L512,537L513,543L516,542L518,544L529,541L527,534L522,535L521,531L518,530L518,527L522,525L523,522L530,527L527,519L521,518L519,511L515,511L513,508L513,505L520,499L520,496L516,493L521,488L528,493L533,490L535,496L541,496L548,483L546,482L547,480L551,479L553,480L555,478L555,476L557,475L556,471L559,469L559,466L564,463L560,457L564,451L559,450L555,453L550,448L547,448L547,445L543,447L541,442L535,441L530,444L526,441L525,438L517,442L515,437L514,438L515,441L511,443L502,443L497,439L499,436L497,435L497,430L499,429L496,428L495,424L493,422L484,422L484,419L479,419L479,414L475,409L470,412L471,414L462,416L468,425L463,429L464,431L462,430L458,433L457,430L459,427L458,424L455,428L456,430L455,434L452,431L451,433L449,430L446,431L446,438L448,439L447,443L440,442L439,445L435,441L430,443L431,439L427,435L424,441L417,438L416,435L409,430L407,423L403,418L403,414L395,411L392,413L391,417L387,419L388,423L393,427L389,432L389,436L386,438L389,443L400,449L404,456L403,459L411,469L409,471L407,469L406,472L412,481L415,528L419,533L419,526L424,520L431,530L429,534L433,540L434,543L439,539L445,553ZM530,526L532,526L531,520L534,524L533,527L535,528L538,524L537,522L540,521L540,519L543,519L544,522L546,520L546,513L552,513L553,518L560,515L561,523L566,524L565,530L566,530L567,527L567,532L573,533L577,525L574,524L576,522L575,519L577,516L574,513L572,509L570,510L570,505L567,503L566,499L564,502L561,500L564,499L565,491L562,489L562,487L565,487L566,485L568,487L572,483L574,486L576,484L577,487L586,478L589,480L590,473L589,468L583,465L583,462L576,462L573,457L562,452L563,454L560,457L564,463L559,466L559,469L556,471L557,475L555,476L555,478L553,480L551,479L547,480L546,482L548,483L541,496L535,496L533,490L528,493L526,490L521,488L516,493L520,496L520,499L513,506L515,510L519,511L521,518L527,519Z", "hubei": "M604,432L603,431L598,434L596,431L591,432L581,430L578,433L584,434L584,438L590,440L591,443L588,445L581,444L579,450L581,454L581,462L583,462L583,465L589,468L590,473L589,480L586,478L577,487L576,484L574,486L572,483L568,487L566,485L565,487L562,487L562,489L565,491L564,499L561,500L564,502L566,499L567,503L570,505L570,510L572,509L574,513L576,514L578,506L583,504L584,501L589,501L593,504L596,502L598,501L595,495L601,494L609,498L616,499L623,503L624,506L626,504L630,505L633,501L634,503L635,501L634,507L637,508L644,500L644,503L645,503L647,505L645,506L647,508L645,512L646,515L649,516L656,509L665,509L666,507L664,507L667,505L669,506L668,503L671,504L675,500L681,502L685,500L684,492L681,490L681,486L679,483L684,477L680,473L676,473L673,468L671,468L669,464L664,467L660,465L660,461L655,461L654,459L651,461L647,456L647,448L642,451L638,447L624,449L612,444Z", "anhui": "M692,415L693,418L685,421L682,415L677,414L675,418L677,418L676,420L677,424L672,426L671,433L665,433L665,436L670,439L670,444L677,448L681,445L681,460L675,463L673,469L676,473L678,472L683,476L679,483L681,486L681,490L684,492L685,500L691,498L693,495L697,498L693,502L694,505L700,502L700,500L702,498L702,500L705,500L707,505L714,505L716,508L719,508L728,498L728,490L737,489L734,484L737,483L740,476L740,474L736,473L736,470L727,472L726,470L728,468L728,464L724,463L725,462L720,457L721,454L725,449L723,444L729,444L732,447L734,444L733,439L728,437L726,441L720,441L718,439L718,432L715,433L713,431L717,421L710,421L708,415L701,414L699,412L698,408L692,405L689,402L686,404L685,406L688,410L692,410Z", "jiangsu": "M703,404L701,407L700,401L695,396L690,397L688,402L698,408L699,412L701,414L708,415L710,421L717,421L713,431L715,433L718,432L719,440L726,441L728,437L733,439L734,444L732,447L729,444L723,444L725,449L721,454L720,457L722,460L728,464L728,468L726,470L727,472L736,470L736,473L740,474L745,473L748,477L753,478L754,481L757,477L760,476L760,474L763,473L764,469L768,465L764,461L765,459L777,464L775,457L769,452L769,447L761,444L759,430L751,409L740,404L737,400L734,399L735,393L728,395L727,401L722,402L720,407L717,408L717,404L714,402L708,406ZM760,476L762,476L762,480L766,483L773,480L777,481L778,479L773,470L767,466L764,469L763,473L760,474ZM777,464L767,459L764,461L768,465L775,467L777,467Z", "hunan": "M619,603L622,601L622,594L630,595L633,600L635,599L635,594L633,591L639,587L644,592L650,589L651,577L655,575L650,575L653,566L649,564L650,558L647,555L649,550L645,550L644,546L647,538L651,536L651,534L655,531L652,526L653,520L650,516L646,515L645,512L647,508L645,506L647,505L644,503L644,500L636,508L634,504L635,501L624,506L623,503L615,498L609,498L601,494L595,495L598,501L596,502L593,504L589,501L585,501L578,506L576,512L576,522L574,524L577,525L576,530L578,532L576,538L579,546L576,549L574,548L568,556L571,557L579,555L580,558L578,560L581,562L576,563L578,567L576,571L579,571L579,576L583,578L582,580L584,580L584,578L587,574L591,578L597,571L601,572L603,570L608,572L606,579L611,580L608,583L608,587L603,595L603,598L605,599L608,595L611,597L610,605L612,605L614,602Z", "jiangxi": "M717,509L714,505L707,505L705,500L702,500L702,498L700,500L700,502L694,505L693,503L697,498L693,495L687,501L681,502L675,500L671,504L668,503L669,506L667,505L664,507L666,507L665,509L656,509L655,512L650,515L650,518L653,520L652,526L655,531L651,534L651,536L647,538L644,546L645,550L649,550L647,555L650,558L649,564L653,566L650,575L655,575L651,577L650,589L651,593L659,589L663,592L662,595L657,599L654,605L658,608L673,602L678,607L680,607L679,603L681,599L680,594L683,591L685,580L688,578L690,575L689,572L693,568L691,566L691,561L699,555L701,551L698,545L707,537L710,541L712,538L720,535L719,533L722,530L720,521L715,515Z", "zhejiang": "M721,531L727,532L726,538L729,548L734,549L740,544L742,551L750,549L755,554L758,542L761,539L765,541L762,538L763,535L766,536L770,531L772,532L773,529L770,524L774,520L772,513L777,516L778,505L775,504L780,499L773,497L763,486L766,482L762,480L762,476L757,477L754,481L753,478L748,477L745,473L741,473L737,483L734,484L737,489L728,490L728,498L726,502L715,513L716,517L721,523ZM780,497L783,498L782,494L777,493L778,497Z", "guizhou": "M576,527L573,533L568,533L567,527L566,530L565,530L566,524L561,523L560,515L553,518L552,513L547,513L546,520L544,522L543,519L540,519L540,521L537,522L538,524L535,528L533,527L534,524L531,520L532,526L530,527L523,522L522,525L518,527L518,530L521,531L522,535L526,534L528,536L529,540L528,542L518,544L514,542L511,550L509,549L506,551L501,551L498,548L495,552L491,548L486,556L488,558L488,566L493,567L494,565L499,563L503,570L497,585L505,593L502,597L503,598L500,603L504,606L511,598L524,605L527,603L526,599L539,593L539,589L543,586L547,594L550,591L553,596L557,594L558,589L560,587L565,592L566,585L572,587L573,583L570,583L573,582L577,583L580,575L579,571L576,571L578,567L576,563L579,562L580,556L578,554L571,557L568,556L574,548L576,549L579,546L577,541L578,532L576,531Z", "yunnan": "M513,543L512,537L509,535L506,539L500,540L497,536L499,535L499,532L496,529L496,526L499,524L490,524L489,526L490,531L485,532L483,536L485,538L484,541L474,551L475,559L477,566L476,571L472,573L469,570L462,576L458,577L451,566L453,562L451,563L450,560L447,557L447,553L445,553L439,539L434,543L433,540L429,534L431,530L424,520L419,526L419,531L419,533L418,532L415,528L415,512L412,513L412,520L410,521L409,517L407,518L408,532L403,535L402,529L399,534L402,547L404,544L408,546L409,565L408,575L406,575L408,581L405,581L402,587L400,585L399,590L396,594L394,592L392,596L394,601L390,603L389,609L392,609L393,615L389,620L391,621L398,616L411,615L408,619L407,622L411,626L410,627L411,630L411,634L414,637L421,637L422,640L420,640L418,644L419,649L415,655L428,658L428,665L431,665L431,669L432,669L436,668L438,670L446,663L448,674L457,676L458,666L453,654L455,649L465,650L468,643L477,650L481,642L485,647L486,643L492,648L494,642L496,642L498,645L504,642L506,635L512,633L513,630L517,635L519,632L518,630L521,628L524,629L526,627L527,621L524,616L521,618L517,615L516,618L512,617L510,610L504,609L503,612L501,610L500,605L503,598L502,597L505,593L497,585L503,569L499,563L494,565L493,567L489,567L487,561L488,558L486,556L491,548L495,552L498,548L502,551L511,550Z", "guangxi": "M579,577L577,583L573,582L570,583L573,583L572,587L566,585L565,592L561,587L558,589L557,594L552,595L550,591L547,594L543,586L539,589L539,593L526,599L527,603L524,605L511,598L504,606L500,603L500,607L503,612L504,609L510,610L512,617L525,616L527,621L526,627L524,629L521,628L518,630L519,632L516,634L517,637L522,640L526,639L530,641L532,639L537,642L533,649L535,653L535,659L540,660L540,662L545,664L546,667L553,666L557,669L559,667L559,669L565,665L574,667L572,670L574,671L580,670L581,668L584,670L583,666L586,665L586,662L594,661L593,655L598,655L600,653L598,649L599,647L609,641L610,629L613,625L614,622L616,622L618,619L617,614L620,610L618,605L619,603L614,602L612,605L610,604L611,597L609,595L608,595L605,599L603,598L603,595L608,587L608,583L611,580L606,579L608,572L603,570L601,572L597,571L591,578L587,574L584,580L582,577Z", "guangdong": "M644,654L646,650L644,650L647,648L646,644L649,650L657,646L659,650L661,648L659,645L662,643L663,647L665,648L670,642L676,645L677,641L680,644L687,639L691,640L692,636L695,634L697,628L701,627L698,620L698,615L695,607L695,605L691,606L689,600L686,602L681,599L679,603L680,607L678,607L673,602L658,608L653,604L656,603L660,596L662,595L663,592L659,589L651,593L651,589L644,592L639,588L633,591L635,594L635,599L633,600L630,595L622,594L622,601L618,604L620,611L617,614L618,618L616,622L614,622L613,625L610,629L609,641L599,647L598,649L600,653L598,655L593,655L594,661L587,661L586,665L583,666L584,670L586,670L583,672L582,680L586,694L593,694L596,691L594,683L590,681L591,678L594,675L604,670L619,667L618,665L621,663L625,665L626,663L629,664L632,660L634,662L636,656L639,661L644,657ZM589,699L582,699L579,702L576,701L566,712L566,730L581,737L583,736L584,733L588,732L591,727L595,727L598,714L604,707L604,704L603,699L598,696ZM649,950L652,952L657,950L659,943ZM651,648L649,650L651,652L648,655L652,652L655,655L655,651L657,651L656,649L654,650L656,648L655,648ZM596,677L592,677L590,680L596,680ZM579,956L583,952L586,952L582,951Z", "fujian": "M730,598L728,596L730,594L729,593L731,594L732,598L732,593L734,595L736,593L732,590L734,588L736,590L736,587L737,588L740,591L741,588L744,589L743,584L741,588L738,585L740,584L742,577L740,574L745,570L743,566L739,565L741,563L744,565L745,562L747,562L743,567L748,565L747,560L753,554L753,552L750,549L742,551L740,544L734,549L729,548L726,531L721,531L719,533L720,535L712,538L710,541L707,537L703,540L703,542L698,545L701,551L699,555L691,561L692,570L689,572L690,575L688,578L685,580L683,591L680,594L680,599L686,602L689,600L691,606L695,605L695,607L698,615L698,621L703,627L706,627L717,613L715,610L716,607L722,606L724,608L727,602L725,601L730,600L729,599Z", "taiwan": "M753,650L756,654L757,660L760,661L762,645L769,636L772,616L776,607L775,601L778,598L772,592L762,597L748,624L746,637L748,638L750,647Z", "suiyuan": "M384,237L394,260L391,265L396,272L402,275L402,282L407,278L410,282L409,280L412,278L414,280L415,276L430,276L432,279L431,288L426,294L420,296L433,300L436,306L442,306L442,314L444,315L448,314L450,319L457,321L462,316L459,312L468,309L476,312L482,307L493,306L493,308L495,314L490,321L483,326L485,331L482,334L483,337L495,346L520,338L523,316L526,311L528,311L528,309L533,307L536,307L539,314L531,328L539,332L543,331L546,335L555,339L558,342L568,341L568,333L570,336L573,334L570,330L572,326L586,312L585,309L591,308L590,305L593,308L595,307L595,236L579,244L547,244L520,254L508,262L500,260L500,256L490,257L483,256L472,250L461,249L457,243L442,240L421,242Z", "chahaer": "M595,307L598,309L601,304L605,302L604,305L605,307L609,305L611,301L618,302L623,290L626,288L631,290L635,286L643,287L648,283L652,283L653,279L652,275L648,272L651,269L649,265L654,263L654,258L659,254L659,251L664,251L666,256L664,261L670,262L680,255L684,258L687,253L695,254L697,253L695,249L697,249L697,245L705,244L706,241L706,99L694,94L679,121L680,126L675,129L676,133L682,138L687,134L696,134L705,139L706,137L706,160L704,165L696,164L692,166L687,173L687,177L685,179L672,185L660,185L653,193L645,198L633,196L626,191L620,191L615,193L613,197L610,206L617,214L618,219L603,226L595,236Z", "rehe": "M706,241L711,241L715,246L714,249L716,250L716,253L719,252L720,256L716,259L720,267L728,266L733,268L737,262L735,258L736,252L734,249L738,245L744,249L748,259L753,251L763,248L768,244L773,244L777,239L784,239L785,238L783,237L785,236L791,239L797,236L798,233L803,233L805,226L799,223L802,220L799,212L800,210L796,205L796,202L788,207L782,208L782,203L780,201L780,197L779,194L782,187L778,182L777,178L772,177L775,172L782,176L785,174L786,177L790,178L790,171L794,170L796,167L794,161L803,158L803,154L802,156L802,153L798,152L800,155L794,157L792,153L790,153L791,151L788,149L784,145L787,141L796,136L814,121L817,128L816,130L818,129L818,120L822,109L829,108L830,102L827,98L829,98L828,92L831,90L830,89L834,83L839,80L837,76L842,72L841,69L831,58L827,58L823,63L817,63L816,65L805,63L801,65L794,65L788,49L790,46L785,45L780,40L775,45L765,39L775,29L770,24L760,24L747,35L747,39L753,38L758,40L756,44L759,47L756,52L747,57L742,69L732,83L736,84L736,88L732,91L723,93L711,101L706,99L706,137L711,131L723,132L742,148L745,156L745,159L741,160L732,159L729,157L727,158L719,157L710,162L706,160Z"}, CENT={"xinjiang": [168, 277], "xizang": [253, 466], "qinghai": [374, 392], "gansu": [469, 364], "ningxia": [527, 353], "heilongjiang": [859, 123], "jilin": [850, 221], "liaoning": [782, 272], "hebei": [689, 300], "shanxi": [627, 340], "shaanxi": [567, 389], "shandong": [725, 368], "henan": [653, 415], "sichuan": [489, 485], "hubei": [618, 479], "anhui": [702, 455], "jiangsu": [732, 436], "hunan": [613, 550], "jiangxi": [678, 548], "zhejiang": [748, 514], "guizhou": [538, 558], "yunnan": [457, 587], "guangxi": [564, 617], "guangdong": [630, 649], "fujian": [721, 577], "taiwan": [763, 624], "suiyuan": [507, 303], "chahaer": [655, 237], "rehe": [775, 139]};
+const prov={};
+PDATA.forEach(a=>{prov[a[0]]={id:a[0],name:a[1],fac:a[2],troops:a[3],adj:a[4],resist:50,defender:DEFENDERS[a[0]]}});
+const UNIFY_IDS=PDATA.map(a=>a[0]).filter(id=>id!=="taiwan"&&id!=="xizang");
+/* ===== 地圖 ===== */
+const NS="http://www.w3.org/2000/svg";
+let view={x:0,y:0,w:1000,h:760};
+function applyView(){$("map").setAttribute("viewBox",view.x+" "+view.y+" "+view.w+" "+view.h)}
+function zoom(f,cx,cy){
+ const nw=clamp(view.w*f,260,1000),nh=nw*0.76;
+ cx=cx==null?view.x+view.w/2:cx; cy=cy==null?view.y+view.h/2:cy;
+ view.x=clamp(cx-(cx-view.x)*(nw/view.w),0,1000-nw);
+ view.y=clamp(cy-(cy-view.y)*(nh/view.h),0,760-nh);
+ view.w=nw;view.h=nh;applyView();
+}
+function buildMap(){
+ const svg=$("map");svg.innerHTML="";
+ const defs=document.createElementNS(NS,"defs");
+ defs.innerHTML='<radialGradient id="sea" cx="62%" cy="58%" r="85%"><stop offset="0%" stop-color="#14304f"/><stop offset="100%" stop-color="#081426"/></radialGradient>';
+ svg.appendChild(defs);
+ const bg=document.createElementNS(NS,"rect");
+ bg.setAttribute("x",0);bg.setAttribute("y",0);bg.setAttribute("width",1000);bg.setAttribute("height",760);bg.setAttribute("fill","url(#sea)");
+ svg.appendChild(bg);
+ for(let lon=80;lon<=130;lon+=10){const x=(lon-73)/63*1000;const l=document.createElementNS(NS,"line");
+  l.setAttribute("x1",x);l.setAttribute("x2",x);l.setAttribute("y1",0);l.setAttribute("y2",760);
+  l.setAttribute("stroke","rgba(120,160,210,.13)");svg.appendChild(l);}
+ for(let lat=20;lat<=50;lat+=10){const y=760-(lat-17)/37.5*760;const l=document.createElementNS(NS,"line");
+  l.setAttribute("x1",0);l.setAttribute("x2",1000);l.setAttribute("y1",y);l.setAttribute("y2",y);
+  l.setAttribute("stroke","rgba(120,160,210,.13)");svg.appendChild(l);}
+ const sea=document.createElementNS(NS,"text");
+ sea.setAttribute("x",872);sea.setAttribute("y",520);sea.setAttribute("class","sealabel");sea.textContent="東 海";
+ svg.appendChild(sea);
+ const sea2=document.createElementNS(NS,"text");
+ sea2.setAttribute("x",760);sea2.setAttribute("y",712);sea2.setAttribute("class","sealabel");sea2.textContent="南 海";
+ svg.appendChild(sea2);
+ PDATA.forEach(a=>{
+  const id=a[0],p=document.createElementNS(NS,"path");
+  p.setAttribute("d",PATHS[id]);p.setAttribute("class","prov");p.dataset.id=id;
+  p.addEventListener("click",()=>{if(!dragMoved)onProvClick(id)});
+  svg.appendChild(p);
+ });
+ PDATA.forEach(a=>{
+  const id=a[0],c=LABEL_OFF[id]||CENT[id];
+  const t=document.createElementNS(NS,"text");
+  t.setAttribute("x",c[0]);t.setAttribute("y",c[1]);t.setAttribute("class","plabel");t.textContent=a[1];
+  svg.appendChild(t);
+  const g=document.createElementNS(NS,"text");
+  g.setAttribute("x",c[0]);g.setAttribute("y",c[1]+17);g.setAttribute("class","pgen");g.dataset.gen=id;
+  svg.appendChild(g);
+  const n=document.createElementNS(NS,"text");
+  n.setAttribute("x",c[0]);n.setAttribute("y",c[1]+33);n.setAttribute("class","pnum");n.dataset.num=id;
+  svg.appendChild(n);
+ });
+}
+let dragMoved=false;
+(function(){
+ const svg=$("map");let pts=new Map(),last=null,pinchD=0;
+ svg.addEventListener("pointerdown",e=>{svg.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);last=[e.clientX,e.clientY];dragMoved=false;
+  if(pts.size===2){const v=[...pts.values()];pinchD=Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1])}});
+ svg.addEventListener("pointermove",e=>{
+  if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
+  const r=svg.getBoundingClientRect(),sx=view.w/r.width,sy=view.h/r.height;
+  if(pts.size===2){const v=[...pts.values()];const d=Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1]);
+   if(pinchD>0&&Math.abs(d-pinchD)>4){zoom(pinchD/d);pinchD=d;dragMoved=true}return;}
+  if(last&&view.w<1000){const dx=(e.clientX-last[0])*sx,dy=(e.clientY-last[1])*sy;
+   if(Math.abs(e.clientX-last[0])+Math.abs(e.clientY-last[1])>3)dragMoved=true;
+   view.x=clamp(view.x-dx,0,1000-view.w);view.y=clamp(view.y-dy,0,760-view.h);applyView();}
+  last=[e.clientX,e.clientY];
+ });
+ const end=e=>{pts.delete(e.pointerId);last=null;setTimeout(()=>dragMoved=false,60)};
+ svg.addEventListener("pointerup",end);svg.addEventListener("pointercancel",end);
+ svg.addEventListener("wheel",e=>{e.preventDefault();zoom(e.deltaY>0?1.15:0.87)},{passive:false});
+})();
+$("z-in").onclick=()=>zoom(0.72);$("z-out").onclick=()=>zoom(1.38);
+$("z-fit").onclick=()=>{view={x:0,y:0,w:1000,h:760};applyView()};
+/* ===== 共用 UI ===== */
+let MODE=null,toastTimer;
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2600)}
+function log(msg,cls,dateStr){
+ const d=document.createElement("div");if(cls)d.className=cls;
+ d.innerHTML="<b>"+dateStr+"</b> "+msg;$("log").prepend(d);
+}
+let modalQueue=[];
+function modal(title,body,btns){modalQueue.push({title,body,btns});if(modalQueue.length===1)showModal()}
+function showModal(){
+ const m=modalQueue[0];if(!m){$("modal").classList.remove("show");return}
+ $("m-title").textContent=m.title;$("m-body").textContent=m.body;
+ const box=$("m-btns");box.innerHTML="";
+ (m.btns&&m.btns.length?m.btns:[{t:"知道了"}]).forEach(b=>{
+  const btn=document.createElement("button");btn.textContent=b.t;if(b.primary)btn.className="primary";
+  btn.onclick=()=>{modalQueue.shift();$("modal").classList.remove("show");if(b.fn)b.fn();showModal()};
+  box.appendChild(btn);
+ });
+ $("modal").classList.add("show");
+}
+function statHTML(items){$("stats").innerHTML=items.map(i=>'<div class="stat">'+i[0]+"<b>"+i[1]+"</b></div>").join("")}
+function legendHTML(facs){
+ $("legend").innerHTML=facs.map(f=>'<span><i style="background:'+FACTIONS[f].color+'"></i>'+FACTIONS[f].name+"（"+FACTIONS[f].leader+"）</span>").join("");
+}
+function paintMap(colorOf,genOf,numOf,clsOf){
+ document.querySelectorAll(".prov").forEach(el=>{
+  const id=el.dataset.id;
+  el.setAttribute("fill",colorOf(id));
+  el.setAttribute("class","prov"+(clsOf(id)?" "+clsOf(id):""));
+ });
+ document.querySelectorAll("[data-gen]").forEach(el=>{el.textContent=genOf(el.dataset.gen)||""});
+ document.querySelectorAll("[data-num]").forEach(el=>{el.textContent=numOf(el.dataset.num)||""});
+}
+/* ===== 總司令模式 ===== */
+let S=null;
+const CMD_KEY="ne1926_cmd_v2";
+function cmdNew(){
+ PDATA.forEach(a=>{const p=prov[a[0]];p.fac=a[2];p.troops=a[3];p.resist=50;p.defender=DEFENDERS[a[0]]});
+ S={y:1926,m:7,pol:6,morale:55,soviet:true,orders:3,sel:null,over:false,
+    stats:{battles:0,won:0,persuade:0,captured:0,loss:0},
+    flags:{wuhan:false,nanjing:false,purge:false,jinan:false,huanggutun:false,negotiate:false}};
+ $("log").innerHTML="";
+ log("廣州誓師！蔣中正任總司令，白崇禧任參謀長。何應欽第一軍、譚延闓第二軍、朱培德第三軍、李濟深第四軍、李福林第五軍、程潛第六軍、李宗仁第七軍、唐生智第八軍（待策反）、葉挺獨立團——出師北伐！","","1926/7");
+ log("參謀長白崇禧獻策：先打湖南唐生智，他是可以談的；吳佩孚、孫傳芳逐個擊破，勿同時開戰。","","1926/7");
+}
 function myProvs(){return Object.values(prov).filter(p=>p.fac==="nra")}
 function totalTroops(){return myProvs().reduce((s,p)=>s+p.troops,0)}
-let toastTimer,toastBuf=[];
-function log(msg,cls){
-  const d=document.createElement("div");if(cls)d.className=cls;
-  d.innerHTML="<b>"+S.y+"/"+S.m+"</b> "+msg;$("log").prepend(d);
-  if(msg.startsWith("——")||msg.startsWith("🪖")||msg.startsWith("白崇禧"))return;
-  toastBuf.push(msg);
-  if(toastBuf.length>1)return;
-  queueMicrotask(()=>{
-    $("toast").innerHTML=toastBuf.slice(-3).join("<br>");toastBuf=[];
-    $("toast").classList.add("show");
-    clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),3800);
-  });
-}
-function shape(p){
-  const{x,y,w,h}=p,r=16;
-  return "M"+(x-w/2+r)+" "+(y-h/2)+" H"+(x+w/2-r)+" Q"+(x+w/2)+" "+(y-h/2)+" "+(x+w/2)+" "+(y-h/2+r)+
-         " V"+(y+h/2-r)+" Q"+(x+w/2)+" "+(y+h/2)+" "+(x+w/2-r)+" "+(y+h/2)+
-         " H"+(x-w/2+r)+" Q"+(x-w/2)+" "+(y+h/2)+" "+(x-w/2)+" "+(y+h/2-r)+
-         " V"+(y-h/2+r)+" Q"+(x-w/2)+" "+(y-h/2)+" "+(x-w/2+r)+" "+(y-h/2)+" Z";
-}
-function attackable(p){
-  return p.fac!=="nra"&&p.adj.some(id=>prov[id].fac==="nra");
-}
-const els={};
-function buildMap(){
-  const NS="http://www.w3.org/2000/svg",svg=$("map");
-  const add=(tag,attr)=>{const e=document.createElementNS(NS,tag);for(const k in attr)e.setAttribute(k,attr[k]);svg.appendChild(e);return e};
-  Object.values(prov).forEach(p=>{
-    const path=add("path",{d:shape(p),"data-id":p.id});
-    els[p.id]={path};
-    path.addEventListener("animationend",()=>path.classList.remove("flash"));
-  });
-  Object.values(prov).forEach(p=>{
-    const t=(c,dy)=>add("text",{class:c,x:p.x,y:p.y+dy});
-    Object.assign(els[p.id],{name:t("plabel",-6),num:t("pnum",12),gen:t("pgen",27)});
-    els[p.id].name.textContent=p.name.split("（")[0];
-  });
-  $("legend").innerHTML=Object.values(FACTIONS).map(f=>'<span><span class="dot" style="background:'+f.color+'"></span>'+f.name+'</span>').join("");
-}
-function setStat(id,v){
-  const e=$(id);v=String(v);
-  if(e.textContent===v)return;
-  if(e.textContent){const c=e.parentNode;c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop")}
-  e.textContent=v;
-}
-function render(){
-  setStat("s-date",S.y+" 年 "+S.m+" 月");
-  setStat("s-troops",totalTroops()+" 萬");
-  setStat("s-pol",S.pol);
-  setStat("s-morale",S.morale);
-  setStat("s-prov",myProvs().length+" / "+P.length+" 省");
-  setStat("s-soviet",S.soviet?"有":"已斷絕");
-  $("progress").style.width=(myProvs().length/P.length*100)+"%";
-  $("s-orders").textContent="●".repeat(Math.max(0,S.orders))+"○".repeat(3-Math.max(0,S.orders));
-  $("btn-rest").disabled=S.orders<=0||S.over;
-  $("btn-end").disabled=S.over;
-  Object.values(prov).forEach(p=>{
-    const e=els[p.id],flash=e.fac&&e.fac!==p.fac;
-    e.fac=p.fac;
-    e.path.setAttribute("class","prov"+(S.sel===p.id?" sel":attackable(p)?" atk":"")+(flash?" flash":""));
-    e.path.style.fill=FACTIONS[p.fac].color;
-    e.num.textContent="🪖"+p.troops+"萬";
-    e.gen.textContent=p.defender;
-  });
-  renderSel();
-  save();
-}
-const PERSUADABLE={tang:4,yan:6,feng:7,li:5,local:3};
-function renderSel(){
-  const box=$("sel-btns");box.innerHTML="";$("sel-odds").innerHTML="";
-  $("detail").classList.toggle("open",!!S.sel);
-  if(!S.sel){$("sel-title").textContent="點一省看詳情";$("sel-body").textContent="金色流動虛線＝與我軍接壤、可進攻的省份。";return}
-  const p=prov[S.sel],f=FACTIONS[p.fac];
-  $("sel-title").textContent=p.name+"｜"+f.name;
-  let txt="守軍 "+p.troops+" 萬，駐守將領 "+p.defender+(DEF_NOTE[p.id]?"（"+DEF_NOTE[p.id]+"）":"")+"，勢力首領 "+f.leader+"（能力 "+f.skill+"）。";
-  if(p.fac==="nra")txt+="我軍控制中。與敵接壤："+p.adj.filter(id=>prov[id].fac!=="nra").map(id=>prov[id].name).join("、")+"。";
-  else if(attackable(p)){
-    const from=p.adj.filter(id=>prov[id].fac==="nra").map(id=>prov[id]);
-    const atk=from.reduce((s,q)=>s+q.troops,0);
-    txt+="與我軍接壤，可出兵 "+atk+" 萬。抵抗意志 "+Math.round(p.resist)+"。";
-    if(PERSUADABLE[p.fac])txt+="此勢力可以策反（"+PERSUADABLE[p.fac]+" 政治點）。";
-  }else txt+="尚未與我軍接壤，先打通鄰省。";
-  $("sel-body").textContent=txt;
-  if(attackable(p)){
-    const c=Math.round(winChance(p)*100);
-    $("sel-odds").innerHTML='<div class="odds">進攻勝算約 <b>'+c+'%</b><div class="bar"><i style="width:'+c+'%;--full:'+(c?10000/c:100)+'%"></i></div></div>';
-  }
-  if(S.over)return;
-  if(S.orders<=0){box.innerHTML='<div class="muted">本月軍令已用完，請按「結束本月」。</div>';return}
-  if(attackable(p)){
-    const b=document.createElement("button");b.className="danger";b.textContent="⚔️ 進攻";
-    b.onclick=()=>attack(p);box.appendChild(b);
-    const pr=document.createElement("button");pr.textContent="📣 宣傳（2 政治點）";
-    pr.disabled=S.pol<2;pr.onclick=()=>propaganda(p);box.appendChild(pr);
-    if(PERSUADABLE[p.fac]){
-      const pe=document.createElement("button");pe.className="primary";
-      pe.textContent="🤝 策反易幟（"+PERSUADABLE[p.fac]+" 政治點）";
-      pe.disabled=S.pol<PERSUADABLE[p.fac];pe.onclick=()=>persuade(p);box.appendChild(pe);
-    }
-  }
+function unified(){return UNIFY_IDS.filter(id=>prov[id].fac==="nra").length}
+function attackable(p){return p.fac!=="nra"&&p.fac!=="japan"&&p.adj.some(id=>prov[id].fac==="nra")}
+function cmdSave(){try{localStorage.setItem(CMD_KEY,JSON.stringify({S,provs:PDATA.map(a=>{const p=prov[a[0]];return[p.fac,p.troops,p.resist,p.defender]})}))}catch(e){}}
+function cmdLoad(){
+ try{const d=JSON.parse(localStorage.getItem(CMD_KEY));if(!d)return false;
+  S=d.S;PDATA.forEach((a,i)=>{const p=prov[a[0]],v=d.provs[i];p.fac=v[0];p.troops=v[1];p.resist=v[2];p.defender=v[3]});
+  return true}catch(e){return false}
 }
 function winChance(p){
-  const atk=p.adj.filter(id=>prov[id].fac==="nra").reduce((s,id)=>s+prov[id].troops,0);
-  const a=atk*(FACTIONS.nra.skill/80)*(0.7+S.morale/150);
-  const d=p.troops*(FACTIONS[p.fac].skill/80)*(0.6+p.resist/110);
-  let sum=0;const n=200;
-  for(let i=0;i<n;i++)sum+=clamp((a*(.8+.45*(i+.5)/n)/d-.75)/.4,0,1);
-  return sum/n;
+ const from=p.adj.filter(id=>prov[id].fac==="nra").map(id=>prov[id]).sort((a,b)=>b.troops-a.troops);
+ const atk=(from[0]?from[0].troops:0)+from.slice(1).reduce((s,x)=>s+x.troops,0)*0.3;
+ const a=atk*(FACTIONS.nra.skill/80)*(S.soviet?1.12:1)*(0.85+S.morale/300);
+ const d=p.troops*(FACTIONS[p.fac].skill/80)*(0.8+p.resist/250);
+ return clamp(a/(a+d),0.05,0.95);
 }
-function useOrder(){S.orders--;checkEnd();render()}
-function attack(p){
-  if(p.id==="shandong"&&!S.flags.jinan&&S.y>=1928){jinanEvent(p);return}
-  doAttack(p,0);
+function cmdRender(){
+ $("subtitle").textContent="你是總司令蔣中正，參謀長白崇禧。敵軍總兵力數倍於你，但各懷鬼胎、互不救援。逐個擊破，1928 年底前統一全國。";
+ statHTML([["📅 日期",S.y+" 年 "+S.m+" 月"],["🪖 總兵力",totalTroops().toFixed(0)+" 萬"],["🏛 政治點",S.pol],
+  ["❤️ 民心",Math.round(S.morale)],["🗺 已統一",unified()+" / "+UNIFY_IDS.length+" 省"],["🤝 蘇聯援助",S.soviet?"有（加倫顧問）":"已斷絕"]]);
+ $("progress").style.width=(unified()/UNIFY_IDS.length*100)+"%";
+ legendHTML(["nra","wu","sun","zhang","feng","yan","tang","li","local","japan"]);
+ paintMap(id=>FACTIONS[prov[id].fac].color,
+  id=>prov[id].defender,
+  id=>prov[id].troops.toFixed(0)+" 萬",
+  id=>(S.sel===id?"sel ":"")+(attackable(prov[id])?"atk":""));
+ cmdDetail();cmdDock();
 }
-function doAttack(p,penalty){
-  const from=p.adj.filter(id=>prov[id].fac==="nra").map(id=>prov[id]);
-  const atkTroops=from.reduce((s,q)=>s+q.troops,0);
-  const defFac=FACTIONS[p.fac];
-  const atkPower=atkTroops*(FACTIONS.nra.skill/80)*rnd(.8,1.25)*(0.7+S.morale/150);
-  const defPower=p.troops*(defFac.skill/80)*rnd(.75,1.15)*(0.6+p.resist/110);
-  S.stats.battles++;
-  const lossA=Math.max(1,Math.round(atkTroops*rnd(.06,.16)));
-  const lossD=Math.max(1,Math.round(p.troops*rnd(.25,.55)));
-  S.stats.loss+=lossA;
-  // 傷亡由出兵省份分攤
-  let remain=lossA;
-  from.forEach((q,i)=>{const cut=i===from.length-1?remain:Math.min(q.troops-1,Math.round(lossA*q.troops/atkTroops));q.troops=Math.max(1,q.troops-cut);remain-=cut});
-  if(atkPower>defPower){
-    S.stats.won++;S.stats.captured++;
-    const old=defFac.name,defName=p.defender,atkName=ATTACKERS[p.id]||NRA_GENERALS[S.stats.battles%NRA_GENERALS.length];
-    p.fac="nra";p.troops=Math.max(2,Math.round(atkTroops*.35));p.resist=20;p.defender=atkName.replace(/獨立團|東路軍|第一集團軍|晉軍|國民軍|川軍|滇軍|東北軍|熱河軍|部/g,"");
-    S.morale=clamp(S.morale+4,0,100);S.pol+=2;
-    log("⚔️ "+(FLAVOR[p.id]?FLAVOR[p.id]+"，":"")+"<b>"+atkName+"攻克 "+p.name+"</b>，守將 "+defName+"（"+old+"）潰退。我軍傷亡 "+lossA+" 萬，民心大振。","ev");
-    captureEvents(p);
-  }else{
-    p.troops=Math.max(1,p.troops-lossD);
-    S.morale=clamp(S.morale-5,0,100);
-    log("⚔️ "+(ATTACKERS[p.id]||NRA_GENERALS[S.stats.battles%NRA_GENERALS.length])+"進攻 "+p.name+"，被守將 "+p.defender+" 擋回，守軍仍有 "+p.troops+" 萬，我軍傷亡 "+lossA+" 萬。先宣傳削弱抵抗，或休整再戰。","bad");
+function cmdDock(){
+ $("dock").innerHTML='<div class="orders">軍令<b>'+S.orders+" / 3</b></div>"+
+  '<button id="d-rest">🛌 休整補給</button><button id="d-end" class="primary">⏭ 結束本月</button>';
+ $("d-rest").onclick=()=>{if(useOrder()){cmdRest();cmdRender();cmdSave()}};
+ $("d-end").onclick=cmdEndMonth;
+}
+function cmdDetail(){
+ const box=$("detail"),p=S.sel?prov[S.sel]:null;
+ if(!p){box.innerHTML="<h2>點一省看詳情</h2><div class='muted'>金色流動虛線＝與我軍接壤、可進攻的省份。省名下金字是駐守將領。先打湖南的唐生智，他是可以談的。</div>";return}
+ const f=FACTIONS[p.fac];
+ let html="<h2>"+p.name+"</h2><div class='muted'>勢力："+f.name+"（首領 "+f.leader+"）<br>駐守將領：<b style='color:var(--gold)'>"+p.defender+"</b>"+
+  (DEF_NOTE[p.id]?"（"+DEF_NOTE[p.id]+"）":"")+"<br>兵力："+p.troops.toFixed(1)+" 萬 · 抵抗意志："+Math.round(p.resist)+"</div>";
+ const btns=[];
+ if(p.fac==="nra"){
+  html+="<div class='muted' style='margin-top:6px'>我軍轄區。"+(ATTACKERS[p.id]&&ATTACKERS[p.id]!=="—"?"駐軍："+ATTACKERS[p.id]:"")+"</div>";
+ }else if(p.fac==="japan"){
+  html+="<div class='muted' style='margin-top:6px'>台灣現為日本殖民地，非北伐目標。統一大陸即告成功。</div>";
+ }else{
+  if(attackable(p)){
+   const c=winChance(p);
+   html+="<div class='muted' style='margin-top:8px'>出擊部隊：<b style='color:var(--gold)'>"+ATTACKERS[p.id]+"</b> 對 守將 "+p.defender+"</div>"+
+    "<div class='odds'><i style='width:"+Math.round(c*100)+"%'></i></div><div class='muted'>勝算約 "+Math.round(c*100)+"%</div>";
+   btns.push({t:"⚔️ 進攻"+p.name+"（"+ATTACKERS[p.id]+"）",primary:true,fn:()=>cmdAttack(p)});
+  }else html+="<div class='muted' style='margin-top:6px'>未與我軍接壤，先打通鄰省。</div>";
+  if(PERSUADE_NAMES[p.fac]&&p.fac!=="local"||p.fac==="local"){
+   const cost=p.fac==="local"?4:6;
+   btns.push({t:"🤝 策反"+(PERSUADE_NAMES[p.fac]||f.leader)+"（政治點 "+cost+"）",fn:()=>cmdPersuade(p,cost)});
   }
-  if(penalty){S.morale=clamp(S.morale-penalty,0,100)}
-  useOrder();
+  btns.push({t:"📣 宣傳攻勢（降抵抗意志）",fn:()=>cmdPropaganda(p)});
+ }
+ box.innerHTML=html+'<div class="btns" id="detail-btns"></div>';
+ const bb=$("detail-btns");
+ btns.forEach(b=>{const btn=document.createElement("button");btn.textContent=b.t;if(b.primary)btn.className="primary";btn.onclick=b.fn;bb.appendChild(btn)});
 }
-function propaganda(p){
-  S.pol-=2;p.resist=clamp(p.resist-rnd(18,30),5,100);
-  log("📣 宣傳隊深入 "+p.name+"，"+p.defender+" 部軍心動搖，工農運動風起雲湧，守軍抵抗意志降至 "+Math.round(p.resist)+"。");
-  useOrder();
+function useOrder(){
+ if(S.over){toast("戰局已結束，重新開局再戰");return false}
+ if(S.orders<=0){toast("本月軍令用完，結束本月");return false}
+ S.orders--;return true;
 }
-function persuade(p){
-  const cost=PERSUADABLE[p.fac];S.pol-=cost;
-  const fac=p.fac;
-  const chance=clamp(.55+(S.morale-50)/200+(myProvs().length-1)*.02, .35,.92);
-  if(Math.random()<chance){
-    // 同勢力接壤省份一併易幟（唐生智/閻錫山/馮玉祥/李宗仁整體倒戈）
-    let flipped=[];
-    Object.values(prov).forEach(q=>{
-      if(q.fac===fac&&(fac!=="local"||q.id===p.id)){q.fac="nra";q.resist=15;flipped.push(q.name)}
-    });
-    S.stats.persuade++;S.stats.captured+=flipped.length;
-    S.morale=clamp(S.morale+5,0,100);
-    log("🤝 <b>"+(PERSUADE_NAMES[fac]||FACTIONS[fac].leader)+" 通電易幟！</b>"+flipped.join("、")+" 歸順國民政府，"+FACTIONS[fac].leader+" 所部改編為國民革命軍，不戰而下。","ev");
-  }else{
-    p.resist=clamp(p.resist+12,0,100);
-    log("🤝 策反 "+FACTIONS[fac].leader+"（駐守 "+p.defender+"）失敗，對方公開拒絕，抵抗意志上升。","bad");
-  }
-  useOrder();
-}
-function rest(){
-  myProvs().forEach(p=>{p.troops+=Math.max(1,Math.round(p.troops*.18))});
-  S.morale=clamp(S.morale+3,0,100);
-  log("🛌 蔣中正令全軍休整補給，何應欽、譚延闓、朱培德、李濟深各軍恢復兵力，士氣回升。");
-  useOrder();
+function cmdAttack(p){
+ if(!useOrder())return;
+ S.stats.battles++;
+ const from=p.adj.filter(id=>prov[id].fac==="nra").map(id=>prov[id]).sort((a,b)=>b.troops-a.troops)[0];
+ const c=winChance(p),win=Math.random()<c;
+ const atkName=ATTACKERS[p.id],defName=p.defender,defFac=p.fac;
+ const lossA=+(from.troops*rnd(0.06,win?0.14:0.24)).toFixed(1);
+ from.troops=Math.max(1,from.troops-lossA);S.stats.loss+=lossA;
+ const flavor=FLAVOR[p.id]?FLAVOR[p.id]+"，" : "";
+ if(win){
+  S.stats.won++;S.stats.captured++;
+  const remain=Math.max(1.5,p.troops*rnd(0.25,0.45));
+  log(flavor+atkName+"攻克"+p.name+"，守將"+defName+"（"+FACTIONS[defFac].leader+"部）潰退。我軍傷亡 "+lossA+" 萬，繳獲收編後駐軍 "+remain.toFixed(1)+" 萬。","good",S.y+"/"+S.m);
+  p.fac="nra";p.troops=remain;p.resist=30;p.defender=atkName.replace(/第.軍|獨立團|東路軍|集團軍/g,"")||"何應欽";
+  S.morale=clamp(S.morale+3,0,100);S.pol+=2;
+  captureEvents(p);
+ }else{
+  p.troops=Math.max(1,p.troops*rnd(0.82,0.95));p.resist=clamp(p.resist+6,0,100);
+  log(flavor+atkName+"進攻"+p.name+"，被守將"+defName+"擋回，傷亡 "+lossA+" 萬。白崇禧：勿戀戰，休整再圖。","bad",S.y+"/"+S.m);
+  S.morale=clamp(S.morale-3,0,100);
+ }
+ cmdRender();cmdSave();checkCmdEnd();
 }
 function captureEvents(p){
-  if(p.id==="hubei"&&!S.flags.wuhan){S.flags.wuhan=true;
-    modal("武漢克復","葉挺獨立團汀泗橋、賀勝橋血戰之後，北伐軍圍困武昌月餘，終於破城，陳嘉謨、劉玉春被俘，武漢三鎮光復！吳佩孚退守河南。長江中游門戶大開，政治點 +4。",[{t:"乘勝前進",fn:()=>{S.pol+=4;render()}}]);}
-  if(p.id==="jiangsu"&&!S.flags.nanjing){S.flags.nanjing=true;
-    modal("南京・上海光復","白崇禧東路軍進佔上海，盧香亭部潰散，南京定為首都。孫傳芳五省聯軍土崩瓦解，政治點 +4，民心 +6。",[{t:"定都南京",fn:()=>{S.pol+=4;S.morale=clamp(S.morale+6,0,100);render()}}]);}
+ if(p.id==="hubei"&&!S.flags.wuhan){S.flags.wuhan=true;
+  modal("武漢克復","汀泗橋、賀勝橋血戰之後，葉挺獨立團攻入武昌，劉玉春守軍投降，吳佩孚倉皇北逃。武漢三鎮光復，國民政府遷都武漢。\n\n政治點 +4，民心 +6。");
+  S.pol+=4;S.morale=clamp(S.morale+6,0,100);}
+ if(p.id==="jiangsu"&&!S.flags.nanjing){S.flags.nanjing=true;
+  modal("南京定都","白崇禧東路軍攻克南京、上海，盧香亭部潰散，孫傳芳退守江北。國民政府定都南京。\n\n政治點 +4。");
+  S.pol+=4;}
 }
-let queue=[],showing=false;
-function modal(title,body,choices){queue.push({title,body,choices});if(!showing)nextModal()}
-function nextModal(){
-  const m=queue.shift();
-  if(!m){showing=false;$("modal").classList.remove("open");save();return}
-  showing=true;
-  $("m-title").textContent=m.title;$("m-body").textContent=m.body;
-  const box=$("m-btns");box.innerHTML="";
-  m.choices.forEach(c=>{
-    const b=document.createElement("button");b.className="primary";b.style.flexBasis="100%";b.textContent=c.t;
-    b.onclick=()=>{
-      $("modal").classList.remove("open");
-      box.querySelectorAll("button").forEach(x=>x.disabled=true);
-      setTimeout(()=>{c.fn&&c.fn();nextModal()},260);
-    };
-    box.appendChild(b);
-  });
-  $("modal").classList.add("open");
+function cmdPersuade(p,cost){
+ if(S.pol<cost){toast("政治點不足（需 "+cost+"）");return}
+ if(!useOrder())return;
+ S.pol-=cost;
+ const fac=p.fac;
+ const base={tang:0.8,li:0.75,yan:0.5,feng:0.55,local:0.45}[fac]||0.35;
+ const chance=clamp(base+(unified()-1)*0.012,0.05,0.95);
+ if(Math.random()<chance){
+  S.stats.persuade++;
+  const names=PERSUADE_NAMES[fac];
+  let n=0;
+  Object.values(prov).forEach(x=>{if(x.fac===fac){x.fac="nra";x.resist=25;n++}});
+  log(names+"宣布易幟，歸順國民政府！"+n+" 省不戰而定。","good",S.y+"/"+S.m);
+  toast(names+"易幟！");
+  S.morale=clamp(S.morale+4,0,100);
+ }else{
+  log("派往"+FACTIONS[fac].leader+"處的說客被拒。"+FACTIONS[fac].leader+"：條件未到，再談。","bad",S.y+"/"+S.m);
+ }
+ cmdRender();cmdSave();checkCmdEnd();
 }
-function jinanEvent(p){
-  S.flags.jinan=true;
-  modal("濟南事件（1928）",
-    "日軍以保護僑民為名出兵濟南，阻我北上。交涉員蔡公時等外交人員遇害，張宗昌部趁亂反撲。蔣總司令，如何處置？",
-    [{t:"忍辱繞道，先統一再算帳（民心 -8，照常進攻山東）",fn:()=>doAttack(p,8)},
-     {t:"與日軍衝突（兵力大損，民心 +10）",fn:()=>{myProvs().forEach(q=>q.troops=Math.max(1,q.troops-2));S.stats.loss+=myProvs().length*2;S.morale=clamp(S.morale+10,0,100);log("🇯🇵 濟南衝突，我軍與日軍激戰，傷亡慘重但民心沸騰。","bad");doAttack(p,0)}}]);
+function cmdPropaganda(p){
+ if(!useOrder())return;
+ p.resist=clamp(p.resist-rnd(12,22),5,100);
+ log("宣傳隊深入"+p.name+"，工農運動風起雲湧，"+p.defender+"部軍心動搖，抵抗意志降至 "+Math.round(p.resist)+"。","",S.y+"/"+S.m);
+ cmdRender();cmdSave();
 }
-function timedEvents(){
-  if(S.y===1927&&S.m===4&&!S.flags.purge){S.flags.purge=true;
-    modal("清黨抉擇（1927/4）",
-      "蔣中正與汪精衛路線決裂，國共合作破裂在即。清黨可鞏固黨內與江浙財閥支持（李宗仁、白崇禧支持），但蘇聯顧問加倫將撤走，工農運動熄火；維持合作則內部鬥爭加劇。",
-      [{t:"清黨（政治點 +6，蘇聯援助斷絕，民心 -8）",fn:()=>{S.pol+=6;S.soviet=false;S.morale=clamp(S.morale-8,0,100);log("🏛 蔣中正南京清黨，汪精衛武漢分庭抗禮，蘇聯顧問加倫撤離，援助斷絕。","ev");render()}},
-       {t:"維持國共合作（援助保留，政治點 -4）",fn:()=>{S.pol=Math.max(0,S.pol-4);log("🤝 維持國共合作，蘇聯援助繼續，黨內爭議未平。","ev");render()}}]);
-  }
-  if(S.y===1928&&S.m===6&&!S.flags.huanggutun){S.flags.huanggutun=true;
-    if(prov.liaoning.fac==="zhang"){
-      modal("皇姑屯事件（1928/6）",
-        "張作霖退回關外途中，專列在皇姑屯遭日本關東軍炸毀，不治身亡，奉系人心浮動。少帥張學良主政東北，厭戰思歸。可以派代表赴瀋陽談判東北易幟。",
-        [{t:"派代表赴瀋陽談判（5 政治點）",fn:()=>{
-            if(S.pol>=5){S.pol-=5;["liaoning","jilin","heilongjiang","rehe"].forEach(id=>{if(prov[id].fac==="zhang"){prov[id].fac="nra";S.stats.captured++}});
-              S.stats.persuade++;log("🤝 <b>東北易幟！</b>張學良通電服從南京，張作相、吳俊陞、湯玉麟各部歸順，青天白日旗插上瀋陽。","ev");}
-            else log("政治點不足，談判無從著手，只能武力解決東北。","bad");
-            checkEnd();render();}},
-         {t:"不談，武力統一",fn:()=>{log("決定武力解決奉系。");render()}}]);
-    }
-  }
+function cmdRest(){
+ myProvs().forEach(p=>p.troops+=rnd(0.6,1.4));
+ S.morale=clamp(S.morale+2,0,100);
+ log("全軍休整補給，何應欽、李宗仁各軍補充新兵，總兵力回升至 "+totalTroops().toFixed(0)+" 萬。","",S.y+"/"+S.m);
 }
 function enemyTurn(){
-  // 各勢力互不救援：只會零星反撲接壤的我軍弱省，且機率低
-  Object.values(prov).forEach(p=>{
-    if(p.fac==="nra"||S.over)return;
-    const targets=p.adj.filter(id=>prov[id].fac==="nra");
-    if(!targets.length)return;
-    if(Math.random()<0.10&&p.troops>=6){
-      const t=prov[targets[Math.floor(Math.random()*targets.length)]];
-      if(p.troops>t.troops*1.6){
-        t.troops=Math.max(1,t.troops-Math.round(rnd(1,3)));
-        log("⚠️ "+p.defender+"（"+FACTIONS[p.fac].name+"）反撲 "+t.name+"，守將 "+t.defender+" 苦戰，我軍守軍剩 "+t.troops+" 萬。","bad");
-      }
-    }
-    // 敵軍緩慢補充（但不互相支援）
-    if(Math.random()<0.35)p.troops=Math.min(14,p.troops+1);
-  });
-  // 我軍徵兵與政治點
-  if(S.soviet)myProvs().forEach(p=>{if(Math.random()<.5)p.troops+=1});
-  S.pol+=2;
-  S.morale=clamp(S.morale+(myProvs().length>=10?1:-1),0,100);
+ const targets=myProvs().filter(p=>p.adj.some(id=>["wu","sun","zhang"].includes(prov[id].fac)));
+ if(!targets.length||Math.random()<0.45)return;
+ const t=pick(targets);
+ const enemy=t.adj.map(id=>prov[id]).filter(x=>["wu","sun","zhang"].includes(x.fac)).sort((a,b)=>b.troops-a.troops)[0];
+ if(enemy.troops>t.troops*1.5&&Math.random()<0.4){
+  const loss=+(t.troops*0.3).toFixed(1);
+  log(enemy.defender+"（"+FACTIONS[enemy.fac].leader+"部）反撲"+t.name+"，我軍傷亡 "+loss+" 萬，"+t.name+"失守！","bad",S.y+"/"+S.m);
+  t.fac=enemy.fac;t.troops=Math.max(2,enemy.troops*0.4);t.defender=enemy.defender;t.resist=55;
+  S.morale=clamp(S.morale-5,0,100);
+ }else{
+  const loss=+(t.troops*rnd(0.03,0.08)).toFixed(1);
+  t.troops=Math.max(1,t.troops-loss);
+  log(enemy.defender+"部襲擾"+t.name+"，被"+t.defender+"擊退，我軍傷亡 "+loss+" 萬。","",S.y+"/"+S.m);
+ }
 }
-const RANDOM_EVENTS=[
-  ["🚩 省港工人與沿途農會組織運輸隊支援前線，民心 +3。",()=>{S.morale=clamp(S.morale+3,0,100)},"ev"],
-  ["💰 江浙商界認購軍需公債，政治點 +2。",()=>{S.pol+=2},"ev"],
-  ["🎖 黃埔新一期學生分發各軍，一支部隊兵力 +2 萬。",()=>{const a=myProvs();a[Math.floor(Math.random()*a.length)].troops+=2},"ev"],
-  ["🌧 連日暴雨，糧道受阻，民心 -3。",()=>{S.morale=clamp(S.morale-3,0,100)},"bad"]
+function timedEvents(){
+ if(S.y===1927&&S.m===4&&!S.flags.purge){S.flags.purge=true;
+  modal("清黨抉擇 · 1927 年 4 月",
+   "蔣中正與汪精衛決裂在即。李宗仁、白崇禧主張清黨；加倫顧問與蘇聯援助站在武漢一邊。總司令，如何決斷？",
+   [{t:"清黨，定都南京（斷蘇聯援助，政治點 +6，民心 -5）",primary:true,fn:()=>{
+      S.soviet=false;S.pol+=6;S.morale=clamp(S.morale-5,0,100);
+      log("四一二清黨，國共合作破裂，加倫顧問回國，蘇聯援助斷絕。李宗仁、白崇禧通電擁蔣。","bad",S.y+"/"+S.m);cmdRender();cmdSave();}},
+    {t:"維持合作（保留蘇聯援助，政治點 -4）",fn:()=>{
+      S.pol=Math.max(0,S.pol-4);
+      log("維持國共合作，汪精衛、加倫力主聯俄容共，黨內暗流洶湧。","",S.y+"/"+S.m);cmdRender();cmdSave();}}]);
+ }
+ if(S.y===1928&&S.m===5&&!S.flags.jinan){S.flags.jinan=true;
+  modal("濟南事件 · 1928 年 5 月",
+   "日軍福田彥助師團進駐濟南，阻我北伐。外交特派員蔡公時被日軍殺害。張宗昌殘部趁機反撲。",
+   [{t:"繞道北上，不與日軍衝突（民心 -4）",primary:true,fn:()=>{
+      S.morale=clamp(S.morale-4,0,100);
+      log("蔣中正下令繞道，蔡公時殉國，舉國悲憤。北伐軍繞過濟南繼續北上。","bad",S.y+"/"+S.m);cmdRender();cmdSave();}},
+    {t:"強行通過濟南（與日軍交火，兵力大損）",fn:()=>{
+      myProvs().forEach(p=>p.troops=Math.max(1,p.troops*0.88));
+      log("與日軍在濟南激戰，我軍傷亡慘重，國際輿論譁然。","bad",S.y+"/"+S.m);cmdRender();cmdSave();}}]);
+ }
+ if(S.y===1928&&S.m===6&&!S.flags.huanggutun){S.flags.huanggutun=true;
+  modal("皇姑屯事件 · 1928 年 6 月",
+   "張作霖乘火車退回瀋陽，在皇姑屯被日軍炸死。張學良繼任東北保安總司令，張作相、吳俊陞、湯玉麟等元老觀望。",
+   [{t:"派人赴瀋陽談判東北易幟",primary:true,fn:()=>{
+      S.flags.negotiate=true;
+      log("使者赴瀋陽與張學良密談易幟，東北易幟只欠東風——策反遼寧成功率大增。","good",S.y+"/"+S.m);cmdRender();cmdSave();}},
+    {t:"趁亂進攻東北",fn:()=>{
+      log("蔣中正決意武力解決東北，張學良整軍備戰。","",S.y+"/"+S.m);cmdRender();cmdSave();}}]);
+ }
+}
+function cmdEndMonth(){
+ if(S.over)return;
+ enemyTurn();
+ S.m++;if(S.m>12){S.m=1;S.y++}
+ S.orders=3;S.pol+=2;
+ myProvs().forEach(p=>p.troops+=0.2);
+ Object.values(prov).forEach(p=>{if(p.fac!=="nra"&&p.fac!=="japan")p.troops+=0.28});
+ timedEvents();
+ log("進入 "+S.y+" 年 "+S.m+" 月。已統一 "+unified()+" 省，總兵力 "+totalTroops().toFixed(0)+" 萬。","",S.y+"/"+S.m);
+ cmdRender();cmdSave();checkCmdEnd();
+}
+function checkCmdEnd(){
+ if(S.over)return;
+ if(unified()>=UNIFY_IDS.length){
+  S.over=true;
+  modal("全國統一！","張學良東北易幟，五色旗換成青天白日滿地紅。從廣州誓師到全國統一，北伐成功！\n\n戰報："+S.stats.battles+" 戰 "+S.stats.won+" 勝，攻克 "+S.stats.captured+" 省，策反 "+S.stats.persuade+" 次，傷亡 "+S.stats.loss.toFixed(1)+" 萬。完成於 "+S.y+" 年 "+S.m+" 月。",
+   [{t:"再打一局",primary:true,fn:()=>startCmd(true)},{t:"換少尉模式",fn:()=>startLt(false)}]);
+ }else if(prov.guangdong.fac!=="nra"||totalTroops()<2){
+  S.over=true;
+  modal("北伐失敗","廣州陷落，國民革命軍潰散。白崇禧掩護殘部退入廣西……歷史改寫了。\n\n已統一 "+unified()+" 省，"+S.stats.battles+" 戰 "+S.stats.won+" 勝。",
+   [{t:"重整旗鼓",primary:true,fn:()=>startCmd(true)}]);
+ }else if(S.y>1928||(S.y===1928&&S.m===12&&unified()<UNIFY_IDS.length)){
+  S.over=true;
+  modal("期限已到","1928 年底，仍有 "+(UNIFY_IDS.length-unified())+" 省未歸順。軍閥割據的局面延續下去……\n\n已統一 "+unified()+" 省，"+S.stats.battles+" 戰 "+S.stats.won+" 勝，策反 "+S.stats.persuade+" 次。",
+   [{t:"再打一局",primary:true,fn:()=>startCmd(true)},{t:"換少尉模式",fn:()=>startLt(false)}]);
+ }
+ cmdSave();
+}
+function startCmd(fresh){
+ MODE="cmd";$("home").classList.remove("show");
+ if(fresh||!cmdLoad()){cmdNew();cmdSave()}
+ cmdRender();
+}
+/* ===== 少尉升將軍模式 ===== */
+const LT_KEY="ne1926_lt_v1";
+const RANKS=[
+ {r:"少尉",post:"排長",troops:36,need:0},
+ {r:"中尉",post:"連長",troops:130,need:10},
+ {r:"上尉",post:"連長",troops:180,need:24},
+ {r:"少校",post:"營長",troops:650,need:42},
+ {r:"中校",post:"副團長",troops:1200,need:64},
+ {r:"上校",post:"團長",troops:2600,need:90},
+ {r:"少將",post:"旅長",troops:6500,need:120},
+ {r:"中將",post:"師長",troops:14000,need:155},
+ {r:"上將",post:"軍長",troops:30000,need:195}
 ];
-function randomEvent(){
-  if(Math.random()>.22)return;
-  const e=RANDOM_EVENTS[Math.floor(Math.random()*RANDOM_EVENTS.length)];
-  e[1]();log(e[0],e[2]);
+/* 戰役：名, 省, 日期, 長官, 敵將, 敵勢力, 敵軍力, 簡述, 我軍控制省份(地圖上色) */
+const STAGES=[
+ {name:"汀泗橋之戰",prov:"hubei",date:"1926 年 8 月",boss:"葉挺（獨立團團長）",enemy:"陳嘉謨",efac:"wu",power:55,
+  desc:"葉挺獨立團為北伐先鋒，汀泗橋是吳佩孚南下的門戶。橋頭工事堅固，陳嘉謨親自督戰。團長葉挺看著你：「排長，橋拿不下來，全軍都堵在這裡。」",
+  held:["guangdong","guangxi","hunan"]},
+ {name:"賀勝橋之戰",prov:"hubei",date:"1926 年 8 月",boss:"葉挺（獨立團團長）",enemy:"吳佩孚（親自督戰）",efac:"wu",power:62,
+  desc:"吳佩孚親臨賀勝橋督戰，斬殺退兵立威。獨立團連續衝鋒，傷亡慘重。你的部隊被派上第一線。",
+  held:["guangdong","guangxi","hunan"]},
+ {name:"武昌圍城",prov:"hubei",date:"1926 年 9–10 月",boss:"陳銘樞（第十一軍軍長）",enemy:"劉玉春（死守武昌）",efac:"wu",power:58,
+  desc:"劉玉春死守武昌四十餘日，城內糧盡。陳銘樞軍長命你部負責一段城牆的攻堅與勸降。",
+  held:["guangdong","guangxi","hunan","jiangxi","fujian"]},
+ {name:"德安・馬回嶺之戰",prov:"jiangxi",date:"1926 年 11 月",boss:"李宗仁（第七軍軍長）",enemy:"謝鴻勳、盧香亭（孫傳芳部）",efac:"sun",power:66,
+  desc:"孫傳芳五省聯軍主力在江西反撲，德安、馬回嶺一線血戰。李宗仁第七軍以少擊眾，你的部隊在側翼。",
+  held:["guangdong","guangxi","hunan","jiangxi","fujian","hubei","guizhou"]},
+ {name:"南京之戰",prov:"jiangsu",date:"1927 年 3 月",boss:"白崇禧（東路軍前敵總指揮）",enemy:"盧香亭、張宗昌直魯聯軍",efac:"sun",power:70,
+  desc:"白崇禧東路軍兵臨南京。張宗昌直魯聯軍渡江反撲，南京城下砲火連天。白崇禧的命令只有一句：拿下南京，定都！",
+  held:["guangdong","guangxi","hunan","jiangxi","fujian","hubei","guizhou","zhejiang","anhui"]},
+ {name:"龍潭大戰",prov:"jiangsu",date:"1927 年 8 月",boss:"何應欽（第一軍軍長）",enemy:"孫傳芳（親率主力渡江）",efac:"sun",power:78,
+  desc:"孫傳芳傾五省之兵渡江反攻，龍潭一線危急。何應欽親自督戰，這是北伐最兇險的一仗——輸了，南京不保。",
+  held:["guangdong","guangxi","hunan","jiangxi","fujian","hubei","guizhou","zhejiang","anhui","jiangsu","henan","shaanxi","shanxi","sichuan","yunnan"]},
+ {name:"津浦線北上・徐州之戰",prov:"shandong",date:"1928 年 4 月",boss:"蔣中正（第一集團軍總司令）",enemy:"張宗昌、孫傳芳殘部",efac:"zhang",power:72,
+  desc:"二次北伐開始。蔣中正、馮玉祥、閻錫山、李宗仁四路北上，你部沿津浦線進攻徐州、濟南方向。",
+  held:["guangdong","guangxi","hunan","jiangxi","fujian","hubei","guizhou","zhejiang","anhui","jiangsu","henan","shaanxi","shanxi","sichuan","yunnan","gansu","ningxia","suiyuan","qinghai"]},
+ {name:"濟南事件",prov:"shandong",date:"1928 年 5 月",boss:"蔣中正（總司令）",enemy:"日軍福田彥助師團＋張宗昌殘部",efac:"zhang",power:85,
+  desc:"日軍進駐濟南阻我北伐，蔡公時特派員被殺。總司令下令繞道，但你的部隊已被日軍包圍在城內——突圍，還是死守待援？",
+  held:["guangdong","guangxi","hunan","jiangxi","fujian","hubei","guizhou","zhejiang","anhui","jiangsu","henan","shaanxi","shanxi","sichuan","yunnan","gansu","ningxia","suiyuan","qinghai","shandong"]},
+ {name:"京津之戰",prov:"hebei",date:"1928 年 6 月",boss:"白崇禧（第四集團軍前敵總指揮）",enemy:"褚玉璞、張作霖奉軍",efac:"zhang",power:76,
+  desc:"奉軍退守京津，白崇禧、商震、傅作義分路進攻北京。張作霖已乘車出關——拿下北京，北伐就差最後一步。",
+  held:["guangdong","guangxi","hunan","jiangxi","fujian","hubei","guizhou","zhejiang","anhui","jiangsu","henan","shaanxi","shanxi","sichuan","yunnan","gansu","ningxia","suiyuan","qinghai","shandong","chahaer"]},
+ {name:"東北易幟談判",prov:"liaoning",date:"1928 年 12 月",boss:"蔣中正（總司令）",enemy:"張學良（東北保安總司令）",efac:"zhang",power:60,
+  desc:"張作霖在皇姑屯被日軍炸死，張學良繼任。你奉命隨使團赴瀋陽，協助談判東北易幟。張作相、吳俊陞、湯玉麟等元老態度各異，日方也在施壓。這一仗不用槍，用膽識。",
+  held:UNIFY_IDS.filter(id=>!["liaoning","jilin","heilongjiang","rehe"].includes(id))}
+];
+const TACTICS=[
+ {name:"⚔️ 正面強攻",mod:0,merit:16,cas:0.22,desc:"火力全開硬啃，戰功最高，傷亡也最重"},
+ {name:"↗️ 側翼包抄",mod:10,merit:14,cas:0.13,desc:"迂迴敵後切斷補給，勝算較高"},
+ {name:"🌙 夜襲奇襲",mod:6,merit:20,cas:0.16,desc:"乘夜摸營，成則奇功，敗則潰散"},
+ {name:"🛡️ 死守待援",mod:-4,merit:10,cas:0.07,desc:"穩紮穩打等友軍，傷亡最低但戰功少"}
+];
+let L=null;
+function ltNew(){
+ L={stage:0,merit:0,rank:0,wounds:0,wins:0,losses:0,over:false,purgeDone:false,
+    rel:{"何應欽":50,"白崇禧":50,"李宗仁":50,"葉挺":60}};
+ $("log").innerHTML="";
+ log("黃埔軍校畢業，授少尉排長，編入葉挺獨立團。廣州誓師，出師北伐！","good","1926/7");
 }
-function endMonth(){
-  if(S.over||showing)return;
-  enemyTurn();
-  S.m++;if(S.m>12){S.m=1;S.y++}
-  S.orders=3;
-  log("—— 進入 "+S.y+" 年 "+S.m+" 月 ——");
-  randomEvent();
-  timedEvents();
-  checkEnd();render();
+function ltSave(){try{localStorage.setItem(LT_KEY,JSON.stringify(L))}catch(e){}}
+function ltLoad(){try{const d=JSON.parse(localStorage.getItem(LT_KEY));if(!d)return false;L=d;return true}catch(e){return false}}
+function ltRender(){
+ const st=STAGES[Math.min(L.stage,STAGES.length-1)],rk=RANKS[L.rank];
+ $("subtitle").textContent="你是黃埔軍官，從少尉排長打起。戰功升階，敗仗受傷降職。1928 年統一時，你能爬到哪一階？";
+ statHTML([["🎖 軍階",rk.r+" "+rk.post],["🪖 帶兵",rk.troops.toLocaleString()+" 人"],["🏅 戰功",L.merit],
+  ["⚔️ 戰績",L.wins+" 勝 "+L.losses+" 敗"],["🩹 受傷",L.wounds+" 次"],["📍 戰場",L.over?"—":st.name]]);
+ const next=RANKS[L.rank+1];
+ $("progress").style.width=(next?clamp((L.merit-rk.need)/(next.need-rk.need)*100,0,100):100)+"%";
+ legendHTML(["nra","wu","sun","zhang","local","japan"]);
+ const held=new Set(L.over?UNIFY_IDS:st.held);
+ paintMap(id=>id==="taiwan"?FACTIONS.japan.color:(held.has(id)?FACTIONS.nra.color:FACTIONS[prov[id].fac==="nra"?"local":prov[id].fac].color),
+  id=>DEFENDERS[id],
+  id=>"",
+  id=>(!L.over&&id===st.prov)?"battle":"");
+ ltDetail(st,rk,next);ltDock(st);
 }
-function checkEnd(){
-  if(S.over)return;
-  const mine=myProvs().length;
-  if(mine===P.length){S.over=true;endScreen(true,"全國統一！青天白日滿地紅旗插遍各省，北伐完成。");return}
-  if(prov.guangdong.fac!=="nra"||totalTroops()<=2){S.over=true;endScreen(false,"廣州失守／兵力耗盡，北伐中挫。");return}
-  if(S.y>1928||(S.y===1928&&S.m===12&&S.orders===0)){S.over=true;endScreen(false,"1928 年底期限已到，仍有省份未歸順，統一未竟。");}
+function ltDetail(st,rk,next){
+ const box=$("detail");
+ if(L.over){box.innerHTML="<h2>軍旅結算</h2><div class='muted'>"+ltTitle()+"</div>";return}
+ let html="<h2>"+st.name+"</h2><div class='muted'>"+st.date+" · "+prov[st.prov].name+"<br>長官：<b style='color:var(--gold)'>"+st.boss+"</b><br>敵將：<b style='color:#ffb0a6'>"+st.enemy+"</b><br><br>"+st.desc+"</div>";
+ html+="<div class='muted' style='margin-top:10px'>你現為 <b style='color:var(--gold)'>"+rk.r+" "+rk.post+"</b>，帶兵 "+rk.troops.toLocaleString()+" 人，戰功 "+L.merit+
+  (next?"，距升"+next.r+"還差 "+Math.max(0,next.need-L.merit)+" 戰功。":"，已至軍階頂點。")+"</div>";
+ html+="<div class='rel'>"+Object.entries(L.rel).map(([k,v])=>"<div>"+k+" 關係<b>"+v+"</b></div>").join("")+"</div>";
+ html+="<div class='muted' style='margin-top:10px'>選擇戰術：</div><div class='btns' id='lt-btns'></div>";
+ box.innerHTML=html;
+ const bb=$("lt-btns");
+ TACTICS.forEach(t=>{
+  const btn=document.createElement("button");
+  btn.innerHTML=t.name+"<br><span style='font-size:12px;color:var(--muted)'>"+t.desc+"</span>";
+  btn.onclick=()=>ltFight(t);
+  bb.appendChild(btn);
+ });
 }
-function start(){
-  queue=[];newGame();$("log").innerHTML="";
-  log("🪖 1926 年 7 月 9 日，廣州誓師北伐！何應欽、譚延闓、朱培德、李濟深、李福林、程潛、李宗仁各軍與葉挺獨立團出師約 10 萬。敵軍合計數十萬，但他們不會互相救援。","ev");
-  log("白崇禧建議：先策反或進攻湖南唐生智，再沿粵漢線北上取武漢；桂系李宗仁、黃紹竑可談，別兩面開戰。");
-  toastBuf=[];$("toast").classList.remove("show");
-  Object.values(els).forEach(e=>delete e.fac);
-  homeView();
-  render();
-  setTimeout(()=>$("toast").classList.remove("show"),0);
+function ltDock(st){
+ $("dock").innerHTML='<div class="orders">進度<b>'+(L.over?"完成":"第 "+(L.stage+1)+" / "+STAGES.length+" 戰")+"</b></div>"+
+  '<button id="d-home">🏠 回模式選擇</button><button id="d-map" class="primary">📍 定位戰場</button>';
+ $("d-home").onclick=()=>$("home").classList.add("show");
+ $("d-map").onclick=()=>{const c=LABEL_OFF[st.prov]||CENT[st.prov];view.w=520;view.h=395;
+  view.x=clamp(c[0]-260,0,480);view.y=clamp(c[1]-197,0,365);applyView();toast(st.name+" · "+prov[st.prov].name)};
 }
-function homeView(){
-  if(innerWidth<600)Object.assign(view,{k:1.6,x:290,y:250});else Object.assign(view,{k:1,x:0,y:0});
-  applyView();
+function ltFight(t){
+ if(L.over)return;
+ const st=STAGES[L.stage],rk=RANKS[L.rank];
+ const relAvg=Object.values(L.rel).reduce((a,b)=>a+b,0)/4;
+ const power=52+L.rank*4+(relAvg-50)*0.15+t.mod+rnd(-8,8);
+ const win=power>=st.power-18+rnd(0,22);
+ const cas=Math.round(rk.troops*t.cas*rnd(0.6,win?1:1.5));
+ let msg="",cls="";
+ if(win){
+  L.wins++;
+  const gain=Math.round(t.merit*rnd(0.85,1.3));
+  L.merit+=gain;cls="good";
+  msg=st.name+"：你以「"+t.name.replace(/^\S+\s/,"")+"」擊敗"+st.enemy+"，"+st.boss.split("（")[0]+"通令嘉獎。傷亡 "+cas+" 人，戰功 +"+gain+"。";
+ }else{
+  L.losses++;
+  const gain=Math.round(t.merit*0.25);
+  L.merit+=gain;cls="bad";
+  msg=st.name+"："+st.enemy+"火力太猛，你部被擊退，傷亡 "+cas+" 人。"+st.boss.split("（")[0]+"：「打得勇敢，但要學會用腦。」戰功 +"+gain+"。";
+  if(Math.random()<0.45){L.wounds++;msg+=" 你負傷送醫，休養數週。";}
+  if(L.losses>=3&&L.rank>0&&Math.random()<0.5){
+   L.rank--;msg+=" 屢戰不利，降為"+RANKS[L.rank].r+" "+RANKS[L.rank].post+"。";
+  }
+ }
+ /* 長官關係 */
+ const bossName=Object.keys(L.rel).find(k=>st.boss.includes(k));
+ if(bossName)L.rel[bossName]=clamp(L.rel[bossName]+(win?8:-4),0,100);
+ log(msg,cls,st.date);
+ /* 升階 */
+ let promoted=false;
+ while(L.rank<RANKS.length-1&&L.merit>=RANKS[L.rank+1].need){L.rank++;promoted=true}
+ if(promoted){
+  const nr=RANKS[L.rank];
+  modal("晉升！","憑"+st.name+"之功，你晉升為【"+nr.r+" "+nr.post+"】，帶兵 "+nr.troops.toLocaleString()+" 人。\n\n"+(bossName?bossName+"親自為你授階。":"長官親自為你授階。"));
+  log("晉升"+nr.r+" "+nr.post+"，帶兵 "+nr.troops.toLocaleString()+" 人。","good",st.date);
+ }
+ L.stage++;
+ ltSave();
+ if(L.stage===4&&!L.purgeDone){L.purgeDone=true;ltPurge();ltSave()}
+ if(L.stage>=STAGES.length){L.over=true;ltSave();ltRender();ltFinal();return}
+ ltRender();
+ const ns=STAGES[L.stage],c=LABEL_OFF[ns.prov]||CENT[ns.prov];
+ view.w=560;view.h=426;view.x=clamp(c[0]-280,0,440);view.y=clamp(c[1]-213,0,334);applyView();
+ toast("下一戰："+ns.name);
 }
-function endScreen(win,msg){
-  modal(win?"🎉 北伐成功":"💀 北伐失敗",
-    msg+"\n\n歷時至 "+S.y+" 年 "+S.m+" 月\n攻下省份 "+S.stats.captured+"\n戰鬥 "+S.stats.battles+" 場，勝 "+S.stats.won+"\n策反成功 "+S.stats.persuade+" 次\n我軍傷亡約 "+S.stats.loss+" 萬\n統一 "+myProvs().length+"/"+P.length+" 省",
-    [{t:"再打一次北伐",fn:start},{t:"查看最後戰局"}]);
+function ltPurge(){
+ modal("清黨抉擇 · 1927 年 4 月",
+  "蔣中正發動清黨，汪精衛在武漢與之決裂。葉挺的部隊被盯上，何應欽、白崇禧、李宗仁都通電擁蔣。你是黃埔出身，站哪邊？",
+  [{t:"跟隨蔣中正清黨（何應欽/白崇禧/李宗仁 +12，葉挺 -25）",primary:true,fn:()=>{
+     L.rel["何應欽"]=clamp(L.rel["何應欽"]+12,0,100);L.rel["白崇禧"]=clamp(L.rel["白崇禧"]+12,0,100);
+     L.rel["李宗仁"]=clamp(L.rel["李宗仁"]+12,0,100);L.rel["葉挺"]=clamp(L.rel["葉挺"]-25,0,100);
+     log("清黨之後，你被調入何應欽第一軍系統，仕途看漲。只是再也沒見過葉挺團長。","","1927/4");ltSave();ltRender();}},
+   {t:"保持中立，只管打仗（各方 -3）",fn:()=>{
+     Object.keys(L.rel).forEach(k=>L.rel[k]=clamp(L.rel[k]-3,0,100));
+     log("你埋頭整訓部隊，兩邊都不靠。長官們覺得你「不識時務」，但也挑不出錯。","","1927/4");ltSave();ltRender();}},
+   {t:"同情左派，暗中掩護同志（葉挺 +15，何應欽 -15，有降職風險）",fn:()=>{
+     L.rel["葉挺"]=clamp(L.rel["葉挺"]+15,0,100);L.rel["何應欽"]=clamp(L.rel["何應欽"]-15,0,100);
+     if(Math.random()<0.4&&L.rank>0){L.rank--;log("掩護同志的事被查到，你被降為"+RANKS[L.rank].r+" "+RANKS[L.rank].post+"，調離主力。","bad","1927/4");}
+     else log("你暗中放走了幾位同志，無人知曉。葉挺託人帶話：謝謝。","","1927/4");
+     ltSave();ltRender();}}]);
 }
-const KEY="beifa1926";
-function save(){
-  if(showing)return;
-  try{localStorage.setItem(KEY,JSON.stringify({S,log:$("log").innerHTML,p:Object.values(prov).map(p=>[p.id,p.fac,p.troops,p.resist,p.defender])}))}catch(e){}
+function ltTitle(){
+ const rk=RANKS[L.rank];
+ if(L.rank>=8)return "【北伐名將】上將軍長——從少尉排長到軍長，你的名字寫進了北伐戰史。";
+ if(L.rank>=6)return "【"+rk.r+" "+rk.post+"】獨當一面的將領，黃埔同學中出類拔萃。";
+ if(L.rank>=4)return "【"+rk.r+" "+rk.post+"】中堅軍官，北伐的功勞簿上有你一筆。";
+ if(L.rank>=2)return "【"+rk.r+" "+rk.post+"】基層骨幹，仗打得踏實，升遷差了點運氣。";
+ return "【"+rk.r+" "+rk.post+"】九死一生活到統一，雖未飛黃騰達，也對得起這身軍裝。";
 }
-function load(){
-  try{
-    const d=JSON.parse(localStorage.getItem(KEY));
-    if(!d)return false;
-    d.p.forEach(([id,fac,troops,resist,defender])=>Object.assign(prov[id],{fac,troops,resist,defender}));
-    S=d.S;S.sel=null;$("log").innerHTML=d.log;return true;
-  }catch(e){return false}
+function ltFinal(){
+ modal("1928 年 12 月 · 東北易幟",
+  "張學良通電全國，東北易幟，青天白日滿地紅旗插遍全國。北伐成功，全國統一。\n\n你的軍旅：少尉排長 → "+RANKS[L.rank].r+" "+RANKS[L.rank].post+"\n戰績 "+L.wins+" 勝 "+L.losses+" 敗，戰功 "+L.merit+"，負傷 "+L.wounds+" 次。\n\n"+ltTitle(),
+  [{t:"再從少尉打起",primary:true,fn:()=>startLt(true)},{t:"換總司令模式",fn:()=>startCmd(false)}]);
 }
-/* ===== 地圖縮放／拖曳 ===== */
-const view={x:0,y:0,k:1};
-let drag=null,dragged=false;
-function applyView(){
-  const w=1000/view.k,h=760/view.k;
-  view.x=clamp(view.x,0,1000-w);view.y=clamp(view.y,0,760-h);
-  $("map").setAttribute("viewBox",[view.x,view.y,w,h].join(" "));
-  $("map").classList.toggle("zoomed",view.k>1);
+function startLt(fresh){
+ MODE="lt";$("home").classList.remove("show");
+ if(fresh||!ltLoad()){ltNew();ltSave()}
+ ltRender();
+ const st=STAGES[Math.min(L.stage,STAGES.length-1)],c=LABEL_OFF[st.prov]||CENT[st.prov];
+ view.w=640;view.h=486;view.x=clamp(c[0]-320,0,360);view.y=clamp(c[1]-243,0,274);applyView();
 }
-let anim;
-function zoomTo(k,cx,cy){
-  cancelAnimationFrame(anim);
-  k=clamp(k,1,3);
-  const from={...view},w=1000/k,h=760/k;
-  const to={k,x:clamp(cx-w/2,0,1000-w),y:clamp(cy-h/2,0,760-h)},t0=performance.now();
-  (function step(t){
-    const u=clamp((t-t0)/280,0,1),e=1-Math.pow(1-u,3);
-    for(const key in to)view[key]=from[key]+(to[key]-from[key])*e;
-    applyView();if(u<1)anim=requestAnimationFrame(step);
-  })(t0);
+/* ===== 共用操作 ===== */
+function onProvClick(id){
+ if(MODE==="cmd"){S.sel=id;cmdRender()}
+ else if(MODE==="lt"){
+  const st=STAGES[Math.min(L.stage,STAGES.length-1)];
+  toast(prov[id].name+" · 守將 "+DEFENDERS[id]+(id===st.prov?"（當前戰場："+st.name+"）":""));
+ }
 }
-function centre(){return [view.x+500/view.k,view.y+380/view.k]}
-$("z-in").onclick=()=>{const p=S.sel?[prov[S.sel].x,prov[S.sel].y]:view.k===1?[620,500]:centre();zoomTo(view.k*1.5,...p)};
-$("z-out").onclick=()=>zoomTo(view.k/1.5,...centre());
-$("z-fit").onclick=()=>zoomTo(1,500,380);
-$("map").addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};dragged=false});
-addEventListener("pointermove",e=>{
-  if(!drag)return;
-  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-  if(Math.hypot(dx,dy)>8)dragged=true;
-  if(view.k>1&&dragged){const r=1000/view.k/$("map").clientWidth;view.x=drag.vx-dx*r;view.y=drag.vy-dy*r;applyView()}
-});
-addEventListener("pointerup",()=>drag=null);
-addEventListener("pointercancel",()=>{drag=null;dragged=true});
-$("map").addEventListener("click",e=>{
-  if(dragged)return;
-  const id=e.target.dataset.id;
-  S.sel=id&&id!==S.sel?id:null;render();
-});
-$("close").onclick=()=>{S.sel=null;render()};
-$("reset").onclick=()=>modal("重新開局？","目前進度會清除。",[{t:"重新開局",fn:start},{t:"繼續目前戰局"}]);
-addEventListener("keydown",e=>{if(e.key==="Escape"&&!showing){S.sel=null;render()}});
-$("btn-rest").onclick=()=>{if(S.orders>0)rest()};
-$("btn-end").onclick=endMonth;
-buildMap();
-if(load()){homeView();render()}else start();
-setTimeout(()=>$("map").classList.add("ready"),100);
-</script>
-</body>
-</html>
+$("pick-cmd").onclick=()=>startCmd(false);
+$("pick-lt").onclick=()=>startLt(false);
+$("btn-mode").onclick=()=>$("home").classList.add("show");
+$("btn-reset").onclick=()=>{
+ if(MODE==="cmd")startCmd(true);
+ else if(MODE==="lt")startLt(true);
+ else $("home").classList.add("show");
+ toast("重新開局");
+};
+buildMap();applyView();
+
+</script></body></html>
