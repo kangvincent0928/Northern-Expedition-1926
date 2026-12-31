@@ -23,6 +23,7 @@ svg{width:100%;height:auto;display:block}
 .prov.atk{stroke:var(--gold);stroke-width:2.6;stroke-dasharray:5 3}
 .plabel{fill:#fff;font-size:13px;font-weight:700;text-anchor:middle;pointer-events:none;text-shadow:0 1px 2px #000}
 .pnum{fill:rgba(255,255,255,.85);font-size:10.5px;text-anchor:middle;pointer-events:none}
+.pgen{fill:#ffe9b0;font-size:9.5px;font-weight:700;text-anchor:middle;pointer-events:none}
 .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);padding:8px 4px 2px}
 .dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 .grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
@@ -54,7 +55,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:18px}
 <body>
 <header>
   <h1>北伐 <span class="yr">1926</span>｜國民革命軍統一兵推</h1>
-  <div class="sub">你是總司令。敵軍總兵力數倍於你，但各懷鬼胎、互不救援——逐個擊破，1928 年底前統一全國。</div>
+  <div class="sub">你是總司令蔣中正，參謀長白崇禧。敵軍總兵力數倍於你，但各懷鬼胎、互不救援——逐個擊破，1928 年底前統一全國。</div>
   <div class="stats">
     <span class="stat">📅 <b id="s-date"></b></span>
     <span class="stat">🪖 總兵力 <b id="s-troops"></b></span>
@@ -108,6 +109,29 @@ const FACTIONS={
   li:{name:"李宗仁・桂系",color:"#2e7f86",leader:"李宗仁",skill:84},
   local:{name:"地方勢力",color:"#4a5568",leader:"地方軍閥",skill:62}
 };
+/* ===== 歷史將領 ===== */
+const DEFENDERS={
+ xinjiang:"楊增新",xizang:"達賴喇嘛政權",qinghai:"馬麒",gansu:"劉郁芬",ningxia:"門致中",
+ suiyuan:"張之江",chahaer:"高維嶽",rehe:"湯玉麟",heilongjiang:"吳俊陞",jilin:"張作相",
+ liaoning:"張學良",hebei:"褚玉璞",shanxi:"商震",shaanxi:"楊虎城",shandong:"張宗昌",
+ henan:"靳雲鶚",sichuan:"劉湘",hubei:"陳嘉謨",anhui:"陳調元",jiangsu:"盧香亭",
+ hunan:"唐生智",jiangxi:"謝鴻勳",zhejiang:"周鳳岐",guizhou:"周西成",yunnan:"唐繼堯",
+ guangxi:"黃紹竑",guangdong:"何應欽",fujian:"周蔭人"
+};
+const DEF_NOTE={hubei:"劉玉春死守武昌",sichuan:"楊森據川東",yunnan:"龍雲為滇軍將領",guangxi:"李宗仁、白崇禧桂系",shanxi:"傅作義守涿州一線",liaoning:"張作霖坐鎮瀋陽"};
+/* 出擊將領：依目標省份配歷史主攻部隊 */
+const ATTACKERS={
+ hunan:"葉挺獨立團",hubei:"葉挺獨立團",jiangxi:"李宗仁第七軍",fujian:"何應欽第一軍",
+ zhejiang:"白崇禧東路軍",anhui:"李宗仁第七軍",jiangsu:"白崇禧東路軍",henan:"唐生智第八軍",
+ shandong:"蔣中正第一集團軍",hebei:"閻錫山晉軍",shanxi:"傅作義部",shaanxi:"馮玉祥國民軍",
+ guangxi:"李濟深第四軍",guizhou:"朱培德第三軍",yunnan:"龍雲滇軍",sichuan:"劉湘川軍",
+ liaoning:"張學良東北軍",jilin:"張學良東北軍",heilongjiang:"張學良東北軍",rehe:"湯玉麟熱河軍",
+ gansu:"馮玉祥國民軍",ningxia:"馮玉祥國民軍",suiyuan:"馮玉祥國民軍",chahaer:"商震晉軍",
+ qinghai:"馮玉祥國民軍",xinjiang:"楊增新部",xizang:"地方部隊"
+};
+const NRA_GENERALS=["何應欽第一軍","譚延闓第二軍","朱培德第三軍","李濟深第四軍","李福林第五軍","程潛第六軍","李宗仁第七軍","唐生智第八軍","葉挺獨立團"];
+const FLAVOR={hubei:"汀泗橋、賀勝橋血戰",hunan:"醴陵、平江一線激戰",jiangxi:"南昌城下攻防",jiangsu:"龍潭大戰",shandong:"津浦線北上",henan:"京漢線鏖戰",fujian:"何應欽入閩",zhejiang:"杭州灣側擊"};
+const PERSUADE_NAMES={tang:"唐生智率第八軍",yan:"閻錫山、商震、傅作義晉軍",feng:"馮玉祥、鹿鍾麟、張之江國民軍",li:"李宗仁、白崇禧、黃紹竑桂系",local:"地方將領"};
 /* ===== 省份：x,y 為地圖中心，w,h 為版塊大小 ===== */
 const P=[
  ["xinjiang","新疆",120,215,190,150,"local",3,["xizang","qinghai","gansu"]],
@@ -140,10 +164,10 @@ const P=[
  ["fujian","福建",715,630,85,95,"sun",5,["zhejiang","jiangxi","guangdong"]]
 ];
 const prov={};
-P.forEach(a=>{prov[a[0]]={id:a[0],name:a[1],x:a[2],y:a[3],w:a[4],h:a[5],fac:a[6],troops:a[7],adj:a[8],resist:50}});
+P.forEach(a=>{prov[a[0]]={id:a[0],name:a[1],x:a[2],y:a[3],w:a[4],h:a[5],fac:a[6],troops:a[7],adj:a[8],resist:50,defender:DEFENDERS[a[0]]||FACTIONS[a[6]].leader}});
 let S;
 function newGame(){
-  P.forEach(a=>{prov[a[0]].fac=a[6];prov[a[0]].troops=a[7];prov[a[0]].resist=50});
+  P.forEach(a=>{prov[a[0]].fac=a[6];prov[a[0]].troops=a[7];prov[a[0]].resist=50;prov[a[0]].defender=DEFENDERS[a[0]]||FACTIONS[a[6]].leader});
   S={y:1926,m:7,pol:6,morale:55,soviet:true,orders:3,sel:null,over:false,
      stats:{battles:0,won:0,persuade:0,captured:0,loss:0},
      flags:{wuhan:false,nanjing:false,purge:false,jinan:false,huanggutun:false,negotiate:false}};
@@ -182,11 +206,12 @@ function render(){
     const cls="prov"+(S.sel===p.id?" sel":attackable(p)?" atk":"");
     g+='<path class="'+cls+'" data-id="'+p.id+'" d="'+shape(p)+'" fill="'+FACTIONS[p.fac].color+'"/>';
     g+='<text class="plabel" x="'+p.x+'" y="'+(p.y-2)+'">'+p.name.split("（")[0]+'</text>';
-    g+='<text class="pnum" x="'+p.x+'" y="'+(p.y+15)+'">🪖'+p.troops+'萬</text>';
+    g+='<text class="pnum" x="'+p.x+'" y="'+(p.y+14)+'">🪖'+p.troops+'萬</text>';
+    g+='<text class="pgen" x="'+p.x+'" y="'+(p.y+27)+'">'+p.defender+'</text>';
   });
   $("map").innerHTML=g;
   document.querySelectorAll(".prov").forEach(el=>el.addEventListener("click",()=>{S.sel=el.dataset.id;render()}));
-  $("legend").innerHTML=Object.values(FACTIONS).map(f=>'<span><span class="dot" style="background:'+f.color+'"></span>'+f.name+'</span>').join("");
+  $("legend").innerHTML=Object.values(FACTIONS).map(f=>'<span><span class="dot" style="background:'+f.color+'"></span>'+f.name+'（首領 '+f.leader+'）</span>').join("");
   renderSel();
 }
 const PERSUADABLE={tang:4,yan:6,feng:7,li:5,local:3};
@@ -195,7 +220,7 @@ function renderSel(){
   if(!S.sel)return;
   const p=prov[S.sel],f=FACTIONS[p.fac];
   $("sel-title").textContent=p.name+"｜"+f.name;
-  let txt="守軍 "+p.troops+" 萬，主將 "+f.leader+"（能力 "+f.skill+"）。";
+  let txt="守軍 "+p.troops+" 萬，駐守將領 "+p.defender+(DEF_NOTE[p.id]?"（"+DEF_NOTE[p.id]+"）":"")+"，勢力首領 "+f.leader+"（能力 "+f.skill+"）。";
   if(p.fac==="nra")txt+="我軍控制中。與敵接壤："+p.adj.filter(id=>prov[id].fac!=="nra").map(id=>prov[id].name).join("、")+"。";
   else if(attackable(p)){
     const from=p.adj.filter(id=>prov[id].fac==="nra").map(id=>prov[id]);
@@ -237,22 +262,22 @@ function doAttack(p,penalty){
   from.forEach((q,i)=>{const cut=i===from.length-1?remain:Math.min(q.troops-1,Math.round(lossA*q.troops/atkTroops));q.troops=Math.max(1,q.troops-cut);remain-=cut});
   if(atkPower>defPower){
     S.stats.won++;S.stats.captured++;
-    const old=defFac.name;
-    p.fac="nra";p.troops=Math.max(2,Math.round(atkTroops*.35));p.resist=20;
+    const old=defFac.name,defName=p.defender,atkName=ATTACKERS[p.id]||NRA_GENERALS[S.stats.battles%NRA_GENERALS.length];
+    p.fac="nra";p.troops=Math.max(2,Math.round(atkTroops*.35));p.resist=20;p.defender=atkName.replace(/獨立團|東路軍|第一集團軍|晉軍|國民軍|川軍|滇軍|東北軍|熱河軍|部/g,"");
     S.morale=clamp(S.morale+4,0,100);S.pol+=2;
-    log("⚔️ 攻克 <b>"+p.name+"</b>！擊潰"+old+"，我軍傷亡 "+lossA+" 萬，民心大振。","ev");
+    log("⚔️ "+(FLAVOR[p.id]?FLAVOR[p.id]+"，":"")+"<b>"+atkName+"攻克 "+p.name+"</b>，守將 "+defName+"（"+old+"）潰退。我軍傷亡 "+lossA+" 萬，民心大振。","ev");
     captureEvents(p);
   }else{
     p.troops=Math.max(1,p.troops-lossD);
     S.morale=clamp(S.morale-5,0,100);
-    log("⚔️ 進攻 "+p.name+" 受挫，守軍仍有 "+p.troops+" 萬，我軍傷亡 "+lossA+" 萬。先宣傳削弱抵抗，或休整再戰。","bad");
+    log("⚔️ "+(ATTACKERS[p.id]||NRA_GENERALS[S.stats.battles%NRA_GENERALS.length])+"進攻 "+p.name+"，被守將 "+p.defender+" 擋回，守軍仍有 "+p.troops+" 萬，我軍傷亡 "+lossA+" 萬。先宣傳削弱抵抗，或休整再戰。","bad");
   }
   if(penalty){S.morale=clamp(S.morale-penalty,0,100)}
   useOrder();
 }
 function propaganda(p){
   S.pol-=2;p.resist=clamp(p.resist-rnd(18,30),5,100);
-  log("📣 宣傳隊深入 "+p.name+"，工農運動風起雲湧，守軍抵抗意志降至 "+Math.round(p.resist)+"。");
+  log("📣 宣傳隊深入 "+p.name+"，"+p.defender+" 部軍心動搖，工農運動風起雲湧，守軍抵抗意志降至 "+Math.round(p.resist)+"。");
   useOrder();
 }
 function persuade(p){
@@ -267,24 +292,24 @@ function persuade(p){
     });
     S.stats.persuade++;S.stats.captured+=flipped.length;
     S.morale=clamp(S.morale+5,0,100);
-    log("🤝 <b>"+FACTIONS[fac].leader+" 通電易幟！</b>"+flipped.join("、")+" 歸順國民政府，不戰而下。","ev");
+    log("🤝 <b>"+(PERSUADE_NAMES[fac]||FACTIONS[fac].leader)+" 通電易幟！</b>"+flipped.join("、")+" 歸順國民政府，"+FACTIONS[fac].leader+" 所部改編為國民革命軍，不戰而下。","ev");
   }else{
     p.resist=clamp(p.resist+12,0,100);
-    log("🤝 策反 "+FACTIONS[fac].leader+" 失敗，對方公開拒絕，抵抗意志上升。","bad");
+    log("🤝 策反 "+FACTIONS[fac].leader+"（駐守 "+p.defender+"）失敗，對方公開拒絕，抵抗意志上升。","bad");
   }
   useOrder();
 }
 function rest(){
   myProvs().forEach(p=>{p.troops+=Math.max(1,Math.round(p.troops*.18))});
   S.morale=clamp(S.morale+3,0,100);
-  log("🛌 全軍休整補給，各省兵力恢復，士氣回升。");
+  log("🛌 蔣中正令全軍休整補給，何應欽、譚延闓、朱培德、李濟深各軍恢復兵力，士氣回升。");
   useOrder();
 }
 function captureEvents(p){
   if(p.id==="hubei"&&!S.flags.wuhan){S.flags.wuhan=true;
-    modal("武漢克復","汀泗橋、賀勝橋血戰之後，武漢三鎮光復！吳佩孚退守河南。長江中游門戶大開，政治點 +4。",[{t:"乘勝前進",fn:()=>{S.pol+=4;render()}}]);}
+    modal("武漢克復","葉挺獨立團汀泗橋、賀勝橋血戰，陳嘉謨潰退，劉玉春困守武昌後突圍，武漢三鎮光復！吳佩孚退守河南。長江中游門戶大開，政治點 +4。",[{t:"乘勝前進",fn:()=>{S.pol+=4;render()}}]);}
   if(p.id==="jiangsu"&&!S.flags.nanjing){S.flags.nanjing=true;
-    modal("南京・上海光復","白崇禧部進佔上海，南京定為首都。孫傳芳五省聯軍土崩瓦解，政治點 +4，民心 +6。",[{t:"定都南京",fn:()=>{S.pol+=4;S.morale=clamp(S.morale+6,0,100);render()}}]);}
+    modal("南京・上海光復","白崇禧東路軍進佔上海，盧香亭部潰散，南京定為首都。孫傳芳五省聯軍土崩瓦解，政治點 +4，民心 +6。",[{t:"定都南京",fn:()=>{S.pol+=4;S.morale=clamp(S.morale+6,0,100);render()}}]);}
 }
 function modal(title,body,choices){
   $("m-title").textContent=title;$("m-body").textContent=body;
@@ -299,24 +324,24 @@ function modal(title,body,choices){
 function jinanEvent(p){
   S.flags.jinan=true;
   modal("濟南事件（1928）",
-    "日軍以保護僑民為名出兵濟南，阻我北上。蔡公時等外交人員遇害。總司令，如何處置？",
+    "日軍以保護僑民為名出兵濟南，阻我北上。交涉員蔡公時等外交人員遇害，張宗昌部趁亂反撲。蔣總司令，如何處置？",
     [{t:"忍辱繞道，先統一再算帳（民心 -8，照常進攻山東）",fn:()=>doAttack(p,8)},
      {t:"與日軍衝突（兵力大損，民心 +10）",fn:()=>{myProvs().forEach(q=>q.troops=Math.max(1,q.troops-2));S.stats.loss+=myProvs().length*2;S.morale=clamp(S.morale+10,0,100);log("🇯🇵 濟南衝突，我軍與日軍激戰，傷亡慘重但民心沸騰。","bad");doAttack(p,0)}}]);
 }
 function timedEvents(){
   if(S.y===1927&&S.m===4&&!S.flags.purge){S.flags.purge=true;
     modal("清黨抉擇（1927/4）",
-      "國共合作破裂在即。清黨可鞏固黨內與江浙財閥支持，但蘇聯援助與顧問將撤走，工農運動熄火；維持合作則內部路線鬥爭加劇。",
-      [{t:"清黨（政治點 +6，蘇聯援助斷絕，民心 -8）",fn:()=>{S.pol+=6;S.soviet=false;S.morale=clamp(S.morale-8,0,100);log("🏛 南京清黨，蘇聯顧問撤離，援助斷絕。","ev");render()}},
+      "蔣中正與汪精衛路線決裂，國共合作破裂在即。清黨可鞏固黨內與江浙財閥支持（李宗仁、白崇禧支持），但蘇聯顧問加倫將撤走，工農運動熄火；維持合作則內部鬥爭加劇。",
+      [{t:"清黨（政治點 +6，蘇聯援助斷絕，民心 -8）",fn:()=>{S.pol+=6;S.soviet=false;S.morale=clamp(S.morale-8,0,100);log("🏛 蔣中正南京清黨，汪精衛武漢分庭抗禮，蘇聯顧問加倫撤離，援助斷絕。","ev");render()}},
        {t:"維持國共合作（援助保留，政治點 -4）",fn:()=>{S.pol=Math.max(0,S.pol-4);log("🤝 維持國共合作，蘇聯援助繼續，黨內爭議未平。","ev");render()}}]);
   }
   if(S.y===1928&&S.m===6&&!S.flags.huanggutun){S.flags.huanggutun=true;
     if(prov.liaoning.fac==="zhang"){
       modal("皇姑屯事件（1928/6）",
-        "張作霖退回關外，專列在皇姑屯被炸身亡。少帥張學良主政東北，厭戰思歸。可以派代表談判東北易幟。",
+        "張作霖退回關外，專列在皇姑屯被炸身亡（郭松齡反奉餘波未平，奉系人心浮動）。少帥張學良主政東北，厭戰思歸。可以派代表赴瀋陽談判東北易幟。",
         [{t:"派代表赴瀋陽談判（5 政治點）",fn:()=>{
             if(S.pol>=5){S.pol-=5;["liaoning","jilin","heilongjiang","rehe"].forEach(id=>{if(prov[id].fac==="zhang"){prov[id].fac="nra";S.stats.captured++}});
-              S.stats.persuade++;log("🤝 <b>東北易幟！</b>張學良通電服從南京，青天白日旗插上瀋陽。","ev");}
+              S.stats.persuade++;log("🤝 <b>東北易幟！</b>張學良通電服從南京，張作相、吳俊陞、湯玉麟各部歸順，青天白日旗插上瀋陽。","ev");}
             else log("政治點不足，談判無從著手，只能武力解決東北。","bad");
             checkEnd();render();}},
          {t:"不談，武力統一",fn:()=>{log("決定武力解決奉系。");render()}}]);
@@ -333,7 +358,7 @@ function enemyTurn(){
       const t=prov[targets[Math.floor(Math.random()*targets.length)]];
       if(p.troops>t.troops*1.6){
         t.troops=Math.max(1,t.troops-Math.round(rnd(1,3)));
-        log("⚠️ "+FACTIONS[p.fac].name+" 反撲 "+t.name+"，我軍損失慘重，守軍剩 "+t.troops+" 萬。","bad");
+        log("⚠️ "+p.defender+"（"+FACTIONS[p.fac].name+"）反撲 "+t.name+"，守將 "+t.defender+" 苦戰，我軍守軍剩 "+t.troops+" 萬。","bad");
       }
     }
     // 敵軍緩慢補充（但不互相支援）
@@ -368,8 +393,8 @@ function endScreen(win,msg){
 $("btn-rest").onclick=()=>{if(S.orders>0)rest()};
 $("btn-end").onclick=endMonth;
 newGame();
-log("🪖 1926 年 7 月 9 日，廣州誓師北伐！國民革命軍約 10 萬，對面軍閥合計數十萬——但他們不會互相救援。","ev");
-log("參謀建議：先策反或進攻湖南唐生智，沿京漢線打吳佩孚取武漢；桂系李宗仁可談，別兩面開戰。");
+log("🪖 1926 年 7 月 9 日，廣州誓師北伐！總司令蔣中正、參謀長白崇禧，何應欽第一軍、譚延闓第二軍、朱培德第三軍、李濟深第四軍、李福林第五軍、程潛第六軍、李宗仁第七軍、葉挺獨立團出師約 10 萬，對面吳佩孚、孫傳芳、張作霖合計數十萬——但他們不會互相救援。","ev");
+log("白崇禧參謀建議：先策反或進攻湖南唐生智，葉挺獨立團沿京漢線打陳嘉謨取武漢；桂系李宗仁、黃紹竑可談，別兩面開戰。");
 render();
 </script>
 </body>
