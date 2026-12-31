@@ -120,7 +120,7 @@ const DEFENDERS={xinjiang:"楊增新",xizang:"達賴喇嘛政權",qinghai:"馬�
 const DEF_NOTE={hubei:"劉玉春死守武昌",sichuan:"楊森據川東",yunnan:"龍雲為滇軍將領",guangxi:"李宗仁、白崇禧桂系",shanxi:"傅作義守涿州一線",liaoning:"張作霖坐鎮瀋陽",taiwan:"1895 年馬關條約割讓日本，非北伐目標"};
 const ATTACKERS={hunan:"葉挺獨立團",hubei:"葉挺獨立團",jiangxi:"李宗仁第七軍",fujian:"何應欽第一軍",zhejiang:"白崇禧東路軍",anhui:"李宗仁第七軍",jiangsu:"白崇禧東路軍",henan:"唐生智第八軍",shandong:"蔣中正第一集團軍",hebei:"閻錫山晉軍",shanxi:"傅作義部",shaanxi:"馮玉祥國民軍",guangxi:"李濟深第四軍",guizhou:"朱培德第三軍",yunnan:"龍雲滇軍",sichuan:"劉湘川軍",liaoning:"張學良東北軍",jilin:"張學良東北軍",heilongjiang:"張學良東北軍",rehe:"湯玉麟熱河軍",gansu:"馮玉祥國民軍",ningxia:"馮玉祥國民軍",suiyuan:"馮玉祥國民軍",chahaer:"商震晉軍",qinghai:"馮玉祥國民軍",xinjiang:"楊增新部",xizang:"地方部隊",taiwan:"—"};
 const FLAVOR={hubei:"汀泗橋、賀勝橋血戰",hunan:"醴陵、平江一線激戰",jiangxi:"南昌城下攻防",jiangsu:"龍潭大戰",shandong:"津浦線北上",henan:"京漢線鏖戰",fujian:"何應欽入閩",zhejiang:"杭州灣側擊"};
-const PERSUADE_NAMES={tang:"唐生智率第八軍",yan:"閻錫山、商震、傅作義晉軍",feng:"馮玉祥、鹿鍾麟、張之江國民軍",li:"李宗仁、白崇禧、黃紹竑桂系",local:"地方將領"};
+const PERSUADE_NAMES={tang:"唐生智率第八軍",yan:"閻錫山、商震、傅作義晉軍",feng:"馮玉祥、鹿鍾麟、張之江國民軍",li:"李宗仁、白崇禧、黃紹竑桂系",local:"地方將領",zhang:"張學良東北軍（東北易幟）",wu:"吳佩孚殘部將領",sun:"孫傳芳殘部將領"};
 /* id, 名, 勢力, 兵力(萬), 相鄰 */
 const PDATA=[
 ["xinjiang","新疆","local",3,["xizang","qinghai","gansu"]],
@@ -161,7 +161,9 @@ const UNIFY_IDS=PDATA.map(a=>a[0]).filter(id=>id!=="taiwan"&&id!=="xizang");
 /* ===== 地圖 ===== */
 const NS="http://www.w3.org/2000/svg";
 let view={x:0,y:0,w:1000,h:760};
-function applyView(){$("map").setAttribute("viewBox",view.x+" "+view.y+" "+view.w+" "+view.h)}
+function applyView(){const m=$("map");m.setAttribute("viewBox",view.x+" "+view.y+" "+view.w+" "+view.h);
+ /* 全圖時允許頁面上下捲動（手機滑過地圖不會卡住），放大後才攔截拖曳 */
+ m.style.touchAction=view.w>=999?"pan-y pinch-zoom":"none"}
 function zoom(f,cx,cy){
  const nw=clamp(view.w*f,260,1000),nh=nw*0.76;
  cx=cx==null?view.x+view.w/2:cx; cy=cy==null?view.y+view.h/2:cy;
@@ -192,7 +194,7 @@ function buildMap(){
  PDATA.forEach(a=>{
   const id=a[0],p=document.createElementNS(NS,"path");
   p.setAttribute("d",PATHS[id]);p.setAttribute("class","prov");p.dataset.id=id;
-  p.addEventListener("click",()=>{if(!dragMoved)onProvClick(id)});
+  p.addEventListener("click",()=>{if(!dragMoved&&Date.now()>suppressClickUntil)onProvClick(id)});
   svg.appendChild(p);
  });
  PDATA.forEach(a=>{
@@ -208,23 +210,52 @@ function buildMap(){
   svg.appendChild(n);
  });
 }
-let dragMoved=false;
+let dragMoved=false,suppressClickUntil=0;
 (function(){
- const svg=$("map");let pts=new Map(),last=null,pinchD=0;
- svg.addEventListener("pointerdown",e=>{svg.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);last=[e.clientX,e.clientY];dragMoved=false;
-  if(pts.size===2){const v=[...pts.values()];pinchD=Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1])}});
+ /* 拖曳 vs 點擊：pointerdown 不可先 setPointerCapture，否則 Chromium 會把 click
+    重定向到 svg，省份 path 永遠收不到點擊。改為移動超過門檻才 capture 進入拖曳；
+    放開時若總移動小於門檻，手動 hit-test 觸發省份選取（滑鼠/觸控一致）。 */
+ const svg=$("map"),THRESH=8;
+ let pts=new Map(),start=null,last=null,pinchD=0,multiTouch=false;
+ svg.addEventListener("pointerdown",e=>{
+  pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pts.size===1){start=[e.clientX,e.clientY];last=start;dragMoved=false;multiTouch=false}
+  else{multiTouch=true;dragMoved=true;
+   const v=[...pts.values()];pinchD=Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1])}
+ });
  svg.addEventListener("pointermove",e=>{
   if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
   const r=svg.getBoundingClientRect(),sx=view.w/r.width,sy=view.h/r.height;
   if(pts.size===2){const v=[...pts.values()];const d=Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1]);
    if(pinchD>0&&Math.abs(d-pinchD)>4){zoom(pinchD/d);pinchD=d;dragMoved=true}return;}
-  if(last&&view.w<1000){const dx=(e.clientX-last[0])*sx,dy=(e.clientY-last[1])*sy;
-   if(Math.abs(e.clientX-last[0])+Math.abs(e.clientY-last[1])>3)dragMoved=true;
-   view.x=clamp(view.x-dx,0,1000-view.w);view.y=clamp(view.y-dy,0,760-view.h);applyView();}
+  if(!start)return;
+  if(!dragMoved&&Math.hypot(e.clientX-start[0],e.clientY-start[1])>THRESH){
+   dragMoved=true;
+   try{svg.setPointerCapture(e.pointerId)}catch(err){}
+  }
+  if(dragMoved&&last&&view.w<1000){
+   view.x=clamp(view.x-(e.clientX-last[0])*sx,0,1000-view.w);
+   view.y=clamp(view.y-(e.clientY-last[1])*sy,0,760-view.h);applyView();
+  }
   last=[e.clientX,e.clientY];
  });
- const end=e=>{pts.delete(e.pointerId);last=null;setTimeout(()=>dragMoved=false,60)};
- svg.addEventListener("pointerup",end);svg.addEventListener("pointercancel",end);
+ svg.addEventListener("pointerup",e=>{
+  const wasTap=!dragMoved&&!multiTouch&&start&&
+   Math.hypot(e.clientX-start[0],e.clientY-start[1])<=THRESH;
+  pts.delete(e.pointerId);
+  if(pts.size===0){start=null;last=null;pinchD=0}
+  if(wasTap){
+   suppressClickUntil=Date.now()+400; /* 擋掉隨後瀏覽器補發的 click，避免重複觸發 */
+   const el=document.elementFromPoint(e.clientX,e.clientY);
+   const path=el&&el.closest?el.closest(".prov"):null;
+   if(path)onProvClick(path.dataset.id);
+  }
+  setTimeout(()=>{if(pts.size===0)dragMoved=false},60);
+ });
+ svg.addEventListener("pointercancel",e=>{
+  pts.delete(e.pointerId);
+  if(pts.size===0){start=null;last=null;pinchD=0;dragMoved=false}
+ });
  svg.addEventListener("wheel",e=>{e.preventDefault();zoom(e.deltaY>0?1.15:0.87)},{passive:false});
 })();
 $("z-in").onclick=()=>zoom(0.72);$("z-out").onclick=()=>zoom(1.38);
@@ -280,8 +311,10 @@ function unified(){return UNIFY_IDS.filter(id=>prov[id].fac==="nra").length}
 function attackable(p){return p.fac!=="nra"&&p.fac!=="japan"&&p.adj.some(id=>prov[id].fac==="nra")}
 function cmdSave(){try{localStorage.setItem(CMD_KEY,JSON.stringify({S,provs:PDATA.map(a=>{const p=prov[a[0]];return[p.fac,p.troops,p.resist,p.defender]})}))}catch(e){}}
 function cmdLoad(){
- try{const d=JSON.parse(localStorage.getItem(CMD_KEY));if(!d)return false;
-  S=d.S;PDATA.forEach((a,i)=>{const p=prov[a[0]],v=d.provs[i];p.fac=v[0];p.troops=v[1];p.resist=v[2];p.defender=v[3]});
+ try{const d=JSON.parse(localStorage.getItem(CMD_KEY));
+  if(!d||!d.S||!Array.isArray(d.provs)||d.provs.length!==PDATA.length||!d.S.flags||!d.S.stats)return false;
+  S=d.S;PDATA.forEach((a,i)=>{const p=prov[a[0]],v=d.provs[i];
+   p.fac=FACTIONS[v[0]]?v[0]:a[2];p.troops=+v[1]||a[3];p.resist=+v[2]||50;p.defender=v[3]||DEFENDERS[a[0]]});
   return true}catch(e){return false}
 }
 function winChance(p){
@@ -327,7 +360,7 @@ function cmdDetail(){
     "<div class='odds'><i style='width:"+Math.round(c*100)+"%'></i></div><div class='muted'>勝算約 "+Math.round(c*100)+"%</div>";
    btns.push({t:"⚔️ 進攻"+p.name+"（"+ATTACKERS[p.id]+"）",primary:true,fn:()=>cmdAttack(p)});
   }else html+="<div class='muted' style='margin-top:6px'>未與我軍接壤，先打通鄰省。</div>";
-  if(PERSUADE_NAMES[p.fac]&&p.fac!=="local"||p.fac==="local"){
+  if(PERSUADE_NAMES[p.fac]){
    const cost=p.fac==="local"?4:6;
    btns.push({t:"🤝 策反"+(PERSUADE_NAMES[p.fac]||f.leader)+"（政治點 "+cost+"）",fn:()=>cmdPersuade(p,cost)});
   }
@@ -379,7 +412,7 @@ function cmdPersuade(p,cost){
  S.pol-=cost;
  const fac=p.fac;
  const base={tang:0.8,li:0.75,yan:0.5,feng:0.55,local:0.45}[fac]||0.35;
- const chance=clamp(base+(unified()-1)*0.012,0.05,0.95);
+ const chance=clamp(base+(unified()-1)*0.012+(S.flags.negotiate&&fac==="zhang"?0.45:0),0.05,0.95);
  if(Math.random()<chance){
   S.stats.persuade++;
   const names=PERSUADE_NAMES[fac];
@@ -544,7 +577,10 @@ function ltNew(){
  log("黃埔軍校畢業，授少尉排長，編入葉挺獨立團。廣州誓師，出師北伐！","good","1926/7");
 }
 function ltSave(){try{localStorage.setItem(LT_KEY,JSON.stringify(L))}catch(e){}}
-function ltLoad(){try{const d=JSON.parse(localStorage.getItem(LT_KEY));if(!d)return false;L=d;return true}catch(e){return false}}
+function ltLoad(){try{const d=JSON.parse(localStorage.getItem(LT_KEY));
+ if(!d||typeof d.stage!=="number"||typeof d.rank!=="number"||!d.rel)return false;
+ d.stage=clamp(d.stage,0,STAGES.length);d.rank=clamp(d.rank,0,RANKS.length-1);
+ L=d;return true}catch(e){return false}}
 function ltRender(){
  const st=STAGES[Math.min(L.stage,STAGES.length-1)],rk=RANKS[L.rank];
  $("subtitle").textContent="你是黃埔軍官，從少尉排長打起。戰功升階，敗仗受傷降職。1928 年統一時，你能爬到哪一階？";
