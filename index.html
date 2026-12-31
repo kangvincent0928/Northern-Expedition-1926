@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>北伐 1926｜國民革命軍統一兵推</title>
+<style>
+:root{--bg:#0b1220;--panel:#121c2e;--panel2:#18263e;--line:#2a3d5c;--text:#e8eef7;--muted:#93a5bd;--gold:#e8b64c;--blue:#3b82f6;--red:#e05252;--green:#3fae6a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,#1b2c49,var(--bg));color:var(--text);font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
+header{position:sticky;top:0;z-index:20;background:rgba(11,18,32,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 14px calc(8px + env(safe-area-inset-top))}
+h1{margin:0;font-size:20px;letter-spacing:.06em}h1 .yr{color:var(--gold)}
+.sub{color:var(--muted);font-size:12px;margin-top:2px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px}
+.stat b{color:var(--gold);font-size:15px}
+main{max-width:1100px;margin:0 auto;padding:12px}
+#mapwrap{background:linear-gradient(180deg,#0e1830,#0a1322);border:1px solid var(--line);border-radius:16px;padding:8px;overflow:hidden}
+svg{width:100%;height:auto;display:block}
+.prov{stroke:#0b1220;stroke-width:1.6;cursor:pointer;transition:filter .15s}
+.prov:hover{filter:brightness(1.25)}
+.prov.sel{stroke:#fff;stroke-width:3}
+.prov.atk{stroke:var(--gold);stroke-width:2.6;stroke-dasharray:5 3}
+.plabel{fill:#fff;font-size:13px;font-weight:700;text-anchor:middle;pointer-events:none;text-shadow:0 1px 2px #000}
+.pnum{fill:rgba(255,255,255,.85);font-size:10.5px;text-anchor:middle;pointer-events:none}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);padding:8px 4px 2px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+@media(min-width:820px){.grid{grid-template-columns:1.1fr .9fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.card h2{margin:0 0 8px;font-size:16px}
+.muted{color:var(--muted);font-size:13px;line-height:1.55}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:11px 14px;font-size:15px;font-weight:700;cursor:pointer;min-height:46px}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.38;cursor:default;transform:none}
+button.primary{background:linear-gradient(180deg,#d99a2b,#b97e1c);border-color:#8a5f14;color:#fff}
+button.danger{background:linear-gradient(180deg,#c24545,#9c3232);border-color:#732626;color:#fff}
+button.wide{width:100%}
+#log{height:230px;overflow:auto;font-size:13.5px;line-height:1.65}
+#log div{padding:5px 0;border-bottom:1px dashed rgba(147,165,189,.18)}
+#log .ev{color:var(--gold);font-weight:700}
+#log .bad{color:#ff9a9a}
+.bar{height:10px;background:#0a1322;border-radius:99px;overflow:hidden;border:1px solid var(--line);margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2f6fd0,#57a7ff)}
+#modal{position:fixed;inset:0;background:rgba(4,8,16,.72);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+#modal.open{display:flex}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:18px;max-width:520px;width:100%;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.sheet h2{margin:0 0 10px;color:var(--gold)}
+.sheet p{line-height:1.7;color:#d5dfec}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:18px}
+</style>
+</head>
+<body>
+<header>
+  <h1>北伐 <span class="yr">1926</span>｜國民革命軍統一兵推</h1>
+  <div class="sub">你是總司令。敵軍總兵力數倍於你，但各懷鬼胎、互不救援——逐個擊破，1928 年底前統一全國。</div>
+  <div class="stats">
+    <span class="stat">📅 <b id="s-date"></b></span>
+    <span class="stat">🪖 總兵力 <b id="s-troops"></b></span>
+    <span class="stat">🏛 政治點 <b id="s-pol"></b></span>
+    <span class="stat">❤️ 民心 <b id="s-morale"></b></span>
+    <span class="stat">🗺 已統一 <b id="s-prov"></b></span>
+    <span class="stat">🤝 蘇聯援助 <b id="s-soviet"></b></span>
+  </div>
+</header>
+<main>
+  <div id="mapwrap">
+    <svg id="map" viewBox="0 0 1000 760" role="img" aria-label="中國省份地圖"></svg>
+    <div class="legend" id="legend"></div>
+  </div>
+  <div class="grid">
+    <section class="card">
+      <h2 id="sel-title">點一省看詳情</h2>
+      <div class="muted" id="sel-body">金色虛線＝與我軍接壤、可進攻的省份。先打湖南的唐生智——他是可以談的。</div>
+      <div class="btns" id="sel-btns"></div>
+      <div class="btns">
+        <button id="btn-rest">🛌 休整補給（全軍恢復）</button>
+        <button id="btn-end" class="primary">⏭ 結束本月</button>
+      </div>
+      <div class="muted" style="margin-top:8px">每月可下 3 道軍令。進攻／策反／宣傳／休整各用 1 道；結束本月進入下月，敵軍與事件隨之推進。</div>
+      <div class="muted">本月軍令剩餘：<b id="s-orders" style="color:var(--gold)"></b></div>
+    </section>
+    <section class="card">
+      <h2>📜 戰報日誌</h2>
+      <div id="log"></div>
+    </section>
+  </div>
+</main>
+<footer>歷史兵推遊戲 · 1926 年 7 月廣州誓師北伐 — 1928 年東北易幟</footer>
+
+<div id="modal"><div class="sheet">
+  <h2 id="m-title"></h2><p id="m-body"></p>
+  <div class="btns" id="m-btns"></div>
+</div></div>
+
+<script>
+"use strict";
+/* ===== 勢力 ===== */
+const FACTIONS={
+  nra:{name:"國民革命軍",color:"#2f6fd0",leader:"蔣中正",skill:88},
+  wu:{name:"吳佩孚・直系",color:"#8a4b2d",leader:"吳佩孚",skill:80},
+  sun:{name:"孫傳芳・五省聯軍",color:"#7a3b69",leader:"孫傳芳",skill:74},
+  zhang:{name:"張作霖・奉系",color:"#5b5f6e",leader:"張作霖",skill:78},
+  feng:{name:"馮玉祥・國民軍",color:"#3f7a5c",leader:"馮玉祥",skill:82},
+  yan:{name:"閻錫山・晉系",color:"#96762e",leader:"閻錫山",skill:76},
+  tang:{name:"唐生智・湘軍",color:"#a05a3a",leader:"唐生智",skill:72},
+  li:{name:"李宗仁・桂系",color:"#2e7f86",leader:"李宗仁",skill:84},
+  local:{name:"地方勢力",color:"#4a5568",leader:"地方軍閥",skill:62}
+};
+/* ===== 省份：x,y 為地圖中心，w,h 為版塊大小 ===== */
+const P=[
+ ["xinjiang","新疆",120,215,190,150,"local",3,["xizang","qinghai","gansu"]],
+ ["xizang","西藏",150,420,210,150,"local",2,["xinjiang","qinghai","sichuan","yunnan"]],
+ ["qinghai","青海",315,330,130,95,"local",2,["xinjiang","xizang","gansu","sichuan"]],
+ ["gansu","甘肅",405,300,110,120,"feng",5,["xinjiang","qinghai","ningxia","shaanxi","sichuan"]],
+ ["ningxia","寧夏",470,255,70,70,"feng",3,["gansu","suiyuan","shaanxi"]],
+ ["suiyuan","綏遠",545,215,110,70,"feng",4,["ningxia","chahaer","shanxi","shaanxi"]],
+ ["chahaer","察哈爾",640,195,80,65,"zhang",4,["suiyuan","rehe","hebei","shanxi"]],
+ ["rehe","熱河",725,180,85,80,"zhang",4,["chahaer","liaoning","hebei"]],
+ ["heilongjiang","黑龍江",845,95,150,95,"zhang",6,["jilin"]],
+ ["jilin","吉林",850,185,115,80,"zhang",6,["heilongjiang","liaoning"]],
+ ["liaoning","遼寧",800,260,95,80,"zhang",9,["jilin","rehe","hebei"]],
+ ["hebei","直隸（河北）",680,285,95,95,"zhang",10,["chahaer","rehe","liaoning","shandong","henan","shanxi"]],
+ ["shanxi","山西",585,320,80,110,"yan",7,["suiyuan","chahaer","hebei","henan","shaanxi"]],
+ ["shaanxi","陝西",500,365,85,115,"feng",6,["gansu","ningxia","suiyuan","shanxi","henan","hubei","sichuan"]],
+ ["shandong","山東",745,360,105,80,"zhang",8,["hebei","henan","jiangsu","anhui"]],
+ ["henan","河南",625,405,105,85,"wu",8,["hebei","shanxi","shaanxi","hubei","anhui","shandong"]],
+ ["sichuan","四川",405,465,140,115,"local",7,["xizang","qinghai","gansu","shaanxi","hubei","hunan","guizhou","yunnan"]],
+ ["hubei","湖北（武漢）",545,480,105,85,"wu",10,["henan","shaanxi","sichuan","hunan","jiangxi","anhui"]],
+ ["anhui","安徽",660,465,85,95,"sun",6,["henan","shandong","jiangsu","zhejiang","jiangxi","hubei"]],
+ ["jiangsu","江蘇（南京・上海）",760,455,95,90,"sun",10,["shandong","anhui","zhejiang"]],
+ ["hunan","湖南",535,565,100,95,"tang",7,["hubei","sichuan","guizhou","guangxi","guangdong","jiangxi"]],
+ ["jiangxi","江西",640,560,90,105,"sun",6,["hubei","anhui","zhejiang","fujian","guangdong","hunan"]],
+ ["zhejiang","浙江",745,545,85,85,"sun",6,["jiangsu","anhui","jiangxi","fujian"]],
+ ["guizhou","貴州",430,575,105,85,"local",4,["sichuan","hunan","guangxi","yunnan"]],
+ ["yunnan","雲南",330,600,125,105,"local",5,["xizang","sichuan","guizhou","guangxi"]],
+ ["guangxi","廣西",475,660,110,80,"li",6,["guizhou","hunan","guangdong","yunnan"]],
+ ["guangdong","廣東（廣州）",590,665,115,85,"nra",12,["hunan","jiangxi","fujian","guangxi"]],
+ ["fujian","福建",715,630,85,95,"sun",5,["zhejiang","jiangxi","guangdong"]]
+];
+const prov={};
+P.forEach(a=>{prov[a[0]]={id:a[0],name:a[1],x:a[2],y:a[3],w:a[4],h:a[5],fac:a[6],troops:a[7],adj:a[8],resist:50}});
+let S;
+function newGame(){
+  P.forEach(a=>{prov[a[0]].fac=a[6];prov[a[0]].troops=a[7];prov[a[0]].resist=50});
+  S={y:1926,m:7,pol:6,morale:55,soviet:true,orders:3,sel:null,over:false,
+     stats:{battles:0,won:0,persuade:0,captured:0,loss:0},
+     flags:{wuhan:false,nanjing:false,purge:false,jinan:false,huanggutun:false,negotiate:false}};
+}
+const $=id=>document.getElementById(id);
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function myProvs(){return Object.values(prov).filter(p=>p.fac==="nra")}
+function totalTroops(){return myProvs().reduce((s,p)=>s+p.troops,0)}
+function log(msg,cls){
+  const d=document.createElement("div");if(cls)d.className=cls;
+  d.innerHTML="<b>"+S.y+"/"+S.m+"</b> "+msg;$("log").prepend(d);
+}
+function shape(p){
+  const{x,y,w,h}=p,r=16;
+  return "M"+(x-w/2+r)+" "+(y-h/2)+" H"+(x+w/2-r)+" Q"+(x+w/2)+" "+(y-h/2)+" "+(x+w/2)+" "+(y-h/2+r)+
+         " V"+(y+h/2-r)+" Q"+(x+w/2)+" "+(y+h/2)+" "+(x+w/2-r)+" "+(y+h/2)+
+         " H"+(x-w/2+r)+" Q"+(x-w/2)+" "+(y+h/2)+" "+(x-w/2)+" "+(y+h/2-r)+
+         " V"+(y-h/2+r)+" Q"+(x-w/2)+" "+(y-h/2)+" "+(x-w/2+r)+" "+(y-h/2)+" Z";
+}
+function attackable(p){
+  return p.fac!=="nra"&&p.adj.some(id=>prov[id].fac==="nra");
+}
+function render(){
+  $("s-date").textContent=S.y+" 年 "+S.m+" 月";
+  $("s-troops").textContent=totalTroops()+" 萬";
+  $("s-pol").textContent=S.pol;
+  $("s-morale").textContent=S.morale;
+  $("s-prov").textContent=myProvs().length+" / "+P.length+" 省";
+  $("s-soviet").textContent=S.soviet?"有":"已斷絕";
+  $("s-orders").textContent=S.orders+" 道";
+  $("btn-rest").disabled=S.orders<=0||S.over;
+  $("btn-end").disabled=S.over;
+  let g="";
+  Object.values(prov).forEach(p=>{
+    const cls="prov"+(S.sel===p.id?" sel":attackable(p)?" atk":"");
+    g+='<path class="'+cls+'" data-id="'+p.id+'" d="'+shape(p)+'" fill="'+FACTIONS[p.fac].color+'"/>';
+    g+='<text class="plabel" x="'+p.x+'" y="'+(p.y-2)+'">'+p.name.split("（")[0]+'</text>';
+    g+='<text class="pnum" x="'+p.x+'" y="'+(p.y+15)+'">🪖'+p.troops+'萬</text>';
+  });
+  $("map").innerHTML=g;
+  document.querySelectorAll(".prov").forEach(el=>el.addEventListener("click",()=>{S.sel=el.dataset.id;render()}));
+  $("legend").innerHTML=Object.values(FACTIONS).map(f=>'<span><span class="dot" style="background:'+f.color+'"></span>'+f.name+'</span>').join("");
+  renderSel();
+}
+const PERSUADABLE={tang:4,yan:6,feng:7,li:5,local:3};
+function renderSel(){
+  const box=$("sel-btns");box.innerHTML="";
+  if(!S.sel)return;
+  const p=prov[S.sel],f=FACTIONS[p.fac];
+  $("sel-title").textContent=p.name+"｜"+f.name;
+  let txt="守軍 "+p.troops+" 萬，主將 "+f.leader+"（能力 "+f.skill+"）。";
+  if(p.fac==="nra")txt+="我軍控制中。與敵接壤："+p.adj.filter(id=>prov[id].fac!=="nra").map(id=>prov[id].name).join("、")+"。";
+  else if(attackable(p)){
+    const from=p.adj.filter(id=>prov[id].fac==="nra").map(id=>prov[id]);
+    const atk=from.reduce((s,q)=>s+q.troops,0);
+    txt+="與我軍接壤，可出兵 "+atk+" 萬。抵抗意志 "+Math.round(p.resist)+"。";
+    if(PERSUADABLE[p.fac])txt+="此勢力可以策反（"+PERSUADABLE[p.fac]+" 政治點）。";
+  }else txt+="尚未與我軍接壤，先打通鄰省。";
+  $("sel-body").textContent=txt;
+  if(S.over||S.orders<=0)return;
+  if(attackable(p)){
+    const b=document.createElement("button");b.className="danger";b.textContent="⚔️ 進攻";
+    b.onclick=()=>attack(p);box.appendChild(b);
+    const pr=document.createElement("button");pr.textContent="📣 宣傳（2 政治點）";
+    pr.disabled=S.pol<2;pr.onclick=()=>propaganda(p);box.appendChild(pr);
+    if(PERSUADABLE[p.fac]){
+      const pe=document.createElement("button");pe.className="primary";
+      pe.textContent="🤝 策反易幟（"+PERSUADABLE[p.fac]+" 政治點）";
+      pe.disabled=S.pol<PERSUADABLE[p.fac];pe.onclick=()=>persuade(p);box.appendChild(pe);
+    }
+  }
+}
+function useOrder(){S.orders--;checkEnd();render()}
+function attack(p){
+  if(p.id==="shandong"&&!S.flags.jinan&&S.y>=1928){jinanEvent(p);return}
+  doAttack(p,0);
+}
+function doAttack(p,penalty){
+  const from=p.adj.filter(id=>prov[id].fac==="nra").map(id=>prov[id]);
+  const atkTroops=from.reduce((s,q)=>s+q.troops,0);
+  const defFac=FACTIONS[p.fac];
+  const atkPower=atkTroops*(FACTIONS.nra.skill/80)*rnd(.8,1.25)*(0.7+S.morale/150);
+  const defPower=p.troops*(defFac.skill/80)*rnd(.75,1.15)*(0.6+p.resist/110);
+  S.stats.battles++;
+  const lossA=Math.max(1,Math.round(atkTroops*rnd(.06,.16)));
+  const lossD=Math.max(1,Math.round(p.troops*rnd(.25,.55)));
+  S.stats.loss+=lossA;
+  // 傷亡由出兵省份分攤
+  let remain=lossA;
+  from.forEach((q,i)=>{const cut=i===from.length-1?remain:Math.min(q.troops-1,Math.round(lossA*q.troops/atkTroops));q.troops=Math.max(1,q.troops-cut);remain-=cut});
+  if(atkPower>defPower){
+    S.stats.won++;S.stats.captured++;
+    const old=defFac.name;
+    p.fac="nra";p.troops=Math.max(2,Math.round(atkTroops*.35));p.resist=20;
+    S.morale=clamp(S.morale+4,0,100);S.pol+=2;
+    log("⚔️ 攻克 <b>"+p.name+"</b>！擊潰"+old+"，我軍傷亡 "+lossA+" 萬，民心大振。","ev");
+    captureEvents(p);
+  }else{
+    p.troops=Math.max(1,p.troops-lossD);
+    S.morale=clamp(S.morale-5,0,100);
+    log("⚔️ 進攻 "+p.name+" 受挫，守軍仍有 "+p.troops+" 萬，我軍傷亡 "+lossA+" 萬。先宣傳削弱抵抗，或休整再戰。","bad");
+  }
+  if(penalty){S.morale=clamp(S.morale-penalty,0,100)}
+  useOrder();
+}
+function propaganda(p){
+  S.pol-=2;p.resist=clamp(p.resist-rnd(18,30),5,100);
+  log("📣 宣傳隊深入 "+p.name+"，工農運動風起雲湧，守軍抵抗意志降至 "+Math.round(p.resist)+"。");
+  useOrder();
+}
+function persuade(p){
+  const cost=PERSUADABLE[p.fac];S.pol-=cost;
+  const fac=p.fac;
+  const chance=clamp(.55+(S.morale-50)/200+(myProvs().length-1)*.02, .35,.92);
+  if(Math.random()<chance){
+    // 同勢力接壤省份一併易幟（唐生智/閻錫山/馮玉祥/李宗仁整體倒戈）
+    let flipped=[];
+    Object.values(prov).forEach(q=>{
+      if(q.fac===fac&&(fac!=="local"||q.id===p.id)){q.fac="nra";q.resist=15;flipped.push(q.name)}
+    });
+    S.stats.persuade++;S.stats.captured+=flipped.length;
+    S.morale=clamp(S.morale+5,0,100);
+    log("🤝 <b>"+FACTIONS[fac].leader+" 通電易幟！</b>"+flipped.join("、")+" 歸順國民政府，不戰而下。","ev");
+  }else{
+    p.resist=clamp(p.resist+12,0,100);
+    log("🤝 策反 "+FACTIONS[fac].leader+" 失敗，對方公開拒絕，抵抗意志上升。","bad");
+  }
+  useOrder();
+}
+function rest(){
+  myProvs().forEach(p=>{p.troops+=Math.max(1,Math.round(p.troops*.18))});
+  S.morale=clamp(S.morale+3,0,100);
+  log("🛌 全軍休整補給，各省兵力恢復，士氣回升。");
+  useOrder();
+}
+function captureEvents(p){
+  if(p.id==="hubei"&&!S.flags.wuhan){S.flags.wuhan=true;
+    modal("武漢克復","汀泗橋、賀勝橋血戰之後，武漢三鎮光復！吳佩孚退守河南。長江中游門戶大開，政治點 +4。",[{t:"乘勝前進",fn:()=>{S.pol+=4;render()}}]);}
+  if(p.id==="jiangsu"&&!S.flags.nanjing){S.flags.nanjing=true;
+    modal("南京・上海光復","白崇禧部進佔上海，南京定為首都。孫傳芳五省聯軍土崩瓦解，政治點 +4，民心 +6。",[{t:"定都南京",fn:()=>{S.pol+=4;S.morale=clamp(S.morale+6,0,100);render()}}]);}
+}
+function modal(title,body,choices){
+  $("m-title").textContent=title;$("m-body").textContent=body;
+  const box=$("m-btns");box.innerHTML="";
+  choices.forEach(c=>{
+    const b=document.createElement("button");b.className="primary wide";b.textContent=c.t;
+    b.onclick=()=>{$("modal").classList.remove("open");c.fn&&c.fn()};
+    box.appendChild(b);
+  });
+  $("modal").classList.add("open");
+}
+function jinanEvent(p){
+  S.flags.jinan=true;
+  modal("濟南事件（1928）",
+    "日軍以保護僑民為名出兵濟南，阻我北上。蔡公時等外交人員遇害。總司令，如何處置？",
+    [{t:"忍辱繞道，先統一再算帳（民心 -8，照常進攻山東）",fn:()=>doAttack(p,8)},
+     {t:"與日軍衝突（兵力大損，民心 +10）",fn:()=>{myProvs().forEach(q=>q.troops=Math.max(1,q.troops-2));S.stats.loss+=myProvs().length*2;S.morale=clamp(S.morale+10,0,100);log("🇯🇵 濟南衝突，我軍與日軍激戰，傷亡慘重但民心沸騰。","bad");doAttack(p,0)}}]);
+}
+function timedEvents(){
+  if(S.y===1927&&S.m===4&&!S.flags.purge){S.flags.purge=true;
+    modal("清黨抉擇（1927/4）",
+      "國共合作破裂在即。清黨可鞏固黨內與江浙財閥支持，但蘇聯援助與顧問將撤走，工農運動熄火；維持合作則內部路線鬥爭加劇。",
+      [{t:"清黨（政治點 +6，蘇聯援助斷絕，民心 -8）",fn:()=>{S.pol+=6;S.soviet=false;S.morale=clamp(S.morale-8,0,100);log("🏛 南京清黨，蘇聯顧問撤離，援助斷絕。","ev");render()}},
+       {t:"維持國共合作（援助保留，政治點 -4）",fn:()=>{S.pol=Math.max(0,S.pol-4);log("🤝 維持國共合作，蘇聯援助繼續，黨內爭議未平。","ev");render()}}]);
+  }
+  if(S.y===1928&&S.m===6&&!S.flags.huanggutun){S.flags.huanggutun=true;
+    if(prov.liaoning.fac==="zhang"){
+      modal("皇姑屯事件（1928/6）",
+        "張作霖退回關外，專列在皇姑屯被炸身亡。少帥張學良主政東北，厭戰思歸。可以派代表談判東北易幟。",
+        [{t:"派代表赴瀋陽談判（5 政治點）",fn:()=>{
+            if(S.pol>=5){S.pol-=5;["liaoning","jilin","heilongjiang","rehe"].forEach(id=>{if(prov[id].fac==="zhang"){prov[id].fac="nra";S.stats.captured++}});
+              S.stats.persuade++;log("🤝 <b>東北易幟！</b>張學良通電服從南京，青天白日旗插上瀋陽。","ev");}
+            else log("政治點不足，談判無從著手，只能武力解決東北。","bad");
+            checkEnd();render();}},
+         {t:"不談，武力統一",fn:()=>{log("決定武力解決奉系。");render()}}]);
+    }
+  }
+}
+function enemyTurn(){
+  // 各勢力互不救援：只會零星反撲接壤的我軍弱省，且機率低
+  Object.values(prov).forEach(p=>{
+    if(p.fac==="nra"||S.over)return;
+    const targets=p.adj.filter(id=>prov[id].fac==="nra");
+    if(!targets.length)return;
+    if(Math.random()<0.10&&p.troops>=6){
+      const t=prov[targets[Math.floor(Math.random()*targets.length)]];
+      if(p.troops>t.troops*1.6){
+        t.troops=Math.max(1,t.troops-Math.round(rnd(1,3)));
+        log("⚠️ "+FACTIONS[p.fac].name+" 反撲 "+t.name+"，我軍損失慘重，守軍剩 "+t.troops+" 萬。","bad");
+      }
+    }
+    // 敵軍緩慢補充（但不互相支援）
+    if(Math.random()<0.35)p.troops=Math.min(14,p.troops+1);
+  });
+  // 我軍徵兵與政治點
+  if(S.soviet)myProvs().forEach(p=>{if(Math.random()<.5)p.troops+=1});
+  S.pol+=2;
+  S.morale=clamp(S.morale+(myProvs().length>=10?1:-1),0,100);
+}
+function endMonth(){
+  if(S.over)return;
+  enemyTurn();
+  S.m++;if(S.m>12){S.m=1;S.y++}
+  S.orders=3;
+  log("—— 進入 "+S.y+" 年 "+S.m+" 月 ——");
+  timedEvents();
+  checkEnd();render();
+}
+function checkEnd(){
+  if(S.over)return;
+  const mine=myProvs().length;
+  if(mine===P.length){S.over=true;endScreen(true,"全國統一！青天白日滿地紅旗插遍各省，北伐完成。");return}
+  if(prov.guangdong.fac!=="nra"||totalTroops()<=2){S.over=true;endScreen(false,"廣州失守／兵力耗盡，北伐中挫。");return}
+  if(S.y>1928||(S.y===1928&&S.m===12&&S.orders===0)){S.over=true;endScreen(false,"1928 年底期限已到，仍有省份未歸順，統一未竟。");}
+}
+function endScreen(win,msg){
+  modal(win?"🎉 北伐成功":"💀 北伐失敗",
+    msg+"\n\n戰報：歷時至 "+S.y+" 年 "+S.m+" 月｜攻下省份 "+S.stats.captured+"｜戰鬥 "+S.stats.battles+" 場勝 "+S.stats.won+"｜策反成功 "+S.stats.persuade+" 次｜我軍傷亡約 "+S.stats.loss+" 萬｜統一 "+myProvs().length+"/"+P.length+" 省。",
+    [{t:"再打一次北伐",fn:()=>{newGame();$("log").innerHTML="";log("🪖 1926 年 7 月，廣州誓師北伐！先取湖南，再圖武漢。","ev");render()}}]);
+}
+$("btn-rest").onclick=()=>{if(S.orders>0)rest()};
+$("btn-end").onclick=endMonth;
+newGame();
+log("🪖 1926 年 7 月 9 日，廣州誓師北伐！國民革命軍約 10 萬，對面軍閥合計數十萬——但他們不會互相救援。","ev");
+log("參謀建議：先策反或進攻湖南唐生智，沿京漢線打吳佩孚取武漢；桂系李宗仁可談，別兩面開戰。");
+render();
+</script>
+</body>
+</html>
