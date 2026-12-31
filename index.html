@@ -92,10 +92,10 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:6px 12px 18px
 <div class="overlay" id="modal"><div class="sheet"><h2 id="m-title"></h2><p id="m-body"></p><div class="btns" id="m-btns"></div></div></div>
 <div class="overlay show" id="home"><div class="sheet">
 <h2>北伐 1926</h2>
-<p>1926 年 7 月，國民革命軍自廣州誓師北伐。敵軍總兵力數倍於我，卻各懷鬼胎、互不救援。選你的身分：</p>
+<p>1926 年 7 月，國民革命軍自廣州誓師北伐。敵軍總兵力數倍於我，卻各懷鬼胎、互不救援。每局局勢隨機：軍閥可能先互打、倒戈時機不同；軍費、彈藥、糧草與外交都要取捨。選你的身分：</p>
 <div class="modecards">
-<button class="modecard" id="pick-cmd"><h3>🎖 總司令</h3><p>你是蔣中正，參謀長白崇禧。逐個擊破吳佩孚、孫傳芳、張作霖，策反易幟，1928 年底前統一全國。</p></button>
-<button class="modecard" id="pick-lt"><h3>⭐ 少尉從軍</h3><p>你是黃埔軍官，從少尉排長打起。汀泗橋、賀勝橋、龍潭、濟南——靠戰功一路升到上將軍長。</p></button>
+<button class="modecard" id="pick-cmd"><h3>🎖 總司令</h3><p>你是蔣中正，參謀長白崇禧。逐個擊破吳佩孚、孫傳芳、張作霖，策反易幟。管資源、派將領、應付日蘇英美，1928 年底前統一全國——結局不只一種。</p></button>
+<button class="modecard" id="pick-lt"><h3>⭐ 少尉從軍</h3><p>你是黃埔軍官，從少尉排長打起。汀泗橋、賀勝橋、龍潭、濟南——靠戰功一路升到上將軍長。戰役之間還要訓練、整肅軍紀、跟同袍競爭、請纓立功。</p></button>
 </div></div></div>
 <script>
 "use strict";
@@ -121,6 +121,16 @@ const DEF_NOTE={hubei:"劉玉春死守武昌",sichuan:"楊森據川東",yunnan:"
 const ATTACKERS={hunan:"葉挺獨立團",hubei:"葉挺獨立團",jiangxi:"李宗仁第七軍",fujian:"何應欽第一軍",zhejiang:"白崇禧東路軍",anhui:"李宗仁第七軍",jiangsu:"白崇禧東路軍",henan:"唐生智第八軍",shandong:"蔣中正第一集團軍",hebei:"閻錫山晉軍",shanxi:"傅作義部",shaanxi:"馮玉祥國民軍",guangxi:"李濟深第四軍",guizhou:"朱培德第三軍",yunnan:"龍雲滇軍",sichuan:"劉湘川軍",liaoning:"張學良東北軍",jilin:"張學良東北軍",heilongjiang:"張學良東北軍",rehe:"湯玉麟熱河軍",gansu:"馮玉祥國民軍",ningxia:"馮玉祥國民軍",suiyuan:"馮玉祥國民軍",chahaer:"商震晉軍",qinghai:"馮玉祥國民軍",xinjiang:"楊增新部",xizang:"地方部隊",taiwan:"—"};
 const FLAVOR={hubei:"汀泗橋、賀勝橋血戰",hunan:"醴陵、平江一線激戰",jiangxi:"南昌城下攻防",jiangsu:"龍潭大戰",shandong:"津浦線北上",henan:"京漢線鏖戰",fujian:"何應欽入閩",zhejiang:"杭州灣側擊"};
 const PERSUADE_NAMES={tang:"唐生智率第八軍",yan:"閻錫山、商震、傅作義晉軍",feng:"馮玉祥、鹿鍾麟、張之江國民軍",li:"李宗仁、白崇禧、黃紹竑桂系",local:"地方將領",zhang:"張學良東北軍（東北易幟）",wu:"吳佩孚殘部將領",sun:"孫傳芳殘部將領"};
+/* ===== v2 將領個性與信任 ===== */
+const GENERALS={
+ "李宗仁":{trait:"穩",desc:"穩紮穩打，敗仗損失小",mod:4,loss:0.75,rebel:0.01},
+ "白崇禧":{trait:"奇",desc:"善出奇兵，勝算高但偶有抗命",mod:8,loss:1,rebel:0.05},
+ "唐生智":{trait:"反覆",desc:"兵強但反覆無常，信任低會叛變",mod:6,loss:1,rebel:0.16},
+ "葉挺":{trait:"勇",desc:"攻堅最銳，傷亡較重",mod:7,loss:1.25,rebel:0.01},
+ "何應欽":{trait:"謹慎",desc:"步步為營，勝算平穩、少出錯",mod:2,loss:0.65,rebel:0.005},
+ "程潛":{trait:"老成",desc:"資歷深，守成有餘",mod:1,loss:0.8,rebel:0.02}
+};
+const GEN_NAMES=Object.keys(GENERALS);
 /* id, 名, 勢力, 兵力(萬), 相鄰 */
 const PDATA=[
 ["xinjiang","新疆","local",3,["xizang","qinghai","gansu"]],
@@ -295,15 +305,27 @@ function paintMap(colorOf,genOf,numOf,clsOf){
 }
 /* ===== 總司令模式 ===== */
 let S=null;
-const CMD_KEY="ne1926_cmd_v2";
+const CMD_KEY="ne1926_cmd_v3";
 function cmdNew(){
- PDATA.forEach(a=>{const p=prov[a[0]];p.fac=a[2];p.troops=a[3];p.resist=50;p.defender=DEFENDERS[a[0]]});
- S={y:1926,m:7,pol:6,morale:55,soviet:true,orders:3,sel:null,over:false,
+ const seed=Math.floor(Math.random()*1e9);
+ PDATA.forEach(a=>{const p=prov[a[0]];p.fac=a[2];
+  p.troops=+(a[3]*rnd(0.82,1.22)).toFixed(1);p.resist=Math.round(rnd(35,68));p.defender=DEFENDERS[a[0]]});
+ prov.guangdong.troops=12;
+ const trust={};GEN_NAMES.forEach(n=>trust[n]=Math.round(rnd(42,72)));
+ S={y:1926,m:7,pol:6,morale:55,soviet:true,orders:3,sel:null,over:false,seed:seed,
+    funds:60,ammo:70,food:65,sovietAid:40,general:"白崇禧",trust:trust,
+    dip:{jp:45,su:70,west:50},
+    scenario:{wuSunWar:Math.random()<0.4,fengEarly:Math.random()<0.3,yanWatch:Math.random()<0.5,sunWeak:Math.random()<0.35},
     stats:{battles:0,won:0,persuade:0,captured:0,loss:0},
-    flags:{wuhan:false,nanjing:false,purge:false,jinan:false,huanggutun:false,negotiate:false}};
+    flags:{wuhan:false,nanjing:false,purge:false,jinan:false,huanggutun:false,negotiate:false,split:false,japanWar:false}};
+ if(S.scenario.sunWeak)Object.values(prov).forEach(p=>{if(p.fac==="sun")p.troops=+(p.troops*0.8).toFixed(1)});
  $("log").innerHTML="";
  log("廣州誓師！蔣中正任總司令，白崇禧任參謀長。何應欽第一軍、譚延闓第二軍、朱培德第三軍、李濟深第四軍、李福林第五軍、程潛第六軍、李宗仁第七軍、唐生智第八軍（待策反）、葉挺獨立團——出師北伐！","","1926/7");
- log("參謀長白崇禧獻策：先打湖南唐生智，他是可以談的；吳佩孚、孫傳芳逐個擊破，勿同時開戰。","","1926/7");
+ log("參謀長白崇禧獻策：先打湖南唐生智，他是可以談的；吳佩孚、孫傳芳逐個擊破，勿同時開戰。軍費、彈藥、糧草有限，進攻耗彈、策反耗錢、缺糧傷士氣。","","1926/7");
+ if(S.scenario.wuSunWar)log("【本局局勢】吳佩孚與孫傳芳為爭地盤先起衝突，兩軍在鄂贛邊境對峙——天賜良機，趁虛而入！","good","1926/7");
+ if(S.scenario.fengEarly)log("【本局局勢】馮玉祥在五原誓師後態度鬆動，鹿鍾麟私下放話：條件合適，國民軍可提早易幟（策反馮玉祥成功率大增）。","good","1926/7");
+ if(S.scenario.sunWeak)log("【本局局勢】孫傳芳五省聯軍財政吃緊，謝鴻勳、盧香亭部餉銀拖欠，戰力打折。","good","1926/7");
+ if(S.scenario.yanWatch)log("【本局局勢】閻錫山在山西坐山觀虎鬥，商震、傅作義按兵不動，誰贏幫誰。","","1926/7");
 }
 function myProvs(){return Object.values(prov).filter(p=>p.fac==="nra")}
 function totalTroops(){return myProvs().reduce((s,p)=>s+p.troops,0)}
@@ -312,7 +334,7 @@ function attackable(p){return p.fac!=="nra"&&p.fac!=="japan"&&p.adj.some(id=>pro
 function cmdSave(){try{localStorage.setItem(CMD_KEY,JSON.stringify({S,provs:PDATA.map(a=>{const p=prov[a[0]];return[p.fac,p.troops,p.resist,p.defender]})}))}catch(e){}}
 function cmdLoad(){
  try{const d=JSON.parse(localStorage.getItem(CMD_KEY));
-  if(!d||!d.S||!Array.isArray(d.provs)||d.provs.length!==PDATA.length||!d.S.flags||!d.S.stats)return false;
+  if(!d||!d.S||!Array.isArray(d.provs)||d.provs.length!==PDATA.length||!d.S.flags||!d.S.stats||!d.S.dip||!d.S.trust)return false;
   S=d.S;PDATA.forEach((a,i)=>{const p=prov[a[0]],v=d.provs[i];
    p.fac=FACTIONS[v[0]]?v[0]:a[2];p.troops=+v[1]||a[3];p.resist=+v[2]||50;p.defender=v[3]||DEFENDERS[a[0]]});
   return true}catch(e){return false}
@@ -320,14 +342,18 @@ function cmdLoad(){
 function winChance(p){
  const from=p.adj.filter(id=>prov[id].fac==="nra").map(id=>prov[id]).sort((a,b)=>b.troops-a.troops);
  const atk=(from[0]?from[0].troops:0)+from.slice(1).reduce((s,x)=>s+x.troops,0)*0.3;
- const a=atk*(FACTIONS.nra.skill/80)*(S.soviet?1.12:1)*(0.85+S.morale/300);
+ const gen=GENERALS[S.general]||GENERALS["白崇禧"];
+ const resMod=(S.ammo<15?0.72:S.ammo<35?0.9:1)*(S.food<15?0.8:S.food<35?0.93:1);
+ const a=atk*(FACTIONS.nra.skill/80)*(S.soviet?1.12:1)*(0.85+S.morale/300)*(1+gen.mod/200)*resMod;
  const d=p.troops*(FACTIONS[p.fac].skill/80)*(0.8+p.resist/250);
  return clamp(a/(a+d),0.05,0.95);
 }
 function cmdRender(){
  $("subtitle").textContent="你是總司令蔣中正，參謀長白崇禧。敵軍總兵力數倍於你，但各懷鬼胎、互不救援。逐個擊破，1928 年底前統一全國。";
  statHTML([["📅 日期",S.y+" 年 "+S.m+" 月"],["🪖 總兵力",totalTroops().toFixed(0)+" 萬"],["🏛 政治點",S.pol],
-  ["❤️ 民心",Math.round(S.morale)],["🗺 已統一",unified()+" / "+UNIFY_IDS.length+" 省"],["🤝 蘇聯援助",S.soviet?"有（加倫顧問）":"已斷絕"]]);
+  ["💰 軍費",Math.round(S.funds)],["🧨 彈藥",Math.round(S.ammo)],["🌾 糧草",Math.round(S.food)],
+  ["❤️ 民心",Math.round(S.morale)],["🗺 已統一",unified()+" / "+UNIFY_IDS.length+" 省"],
+  ["🌐 外交 日/蘇/英美",Math.round(S.dip.jp)+"/"+Math.round(S.dip.su)+"/"+Math.round(S.dip.west)]]);
  $("progress").style.width=(unified()/UNIFY_IDS.length*100)+"%";
  legendHTML(["nra","wu","sun","zhang","feng","yan","tang","li","local","japan"]);
  paintMap(id=>FACTIONS[prov[id].fac].color,
@@ -338,13 +364,16 @@ function cmdRender(){
 }
 function cmdDock(){
  $("dock").innerHTML='<div class="orders">軍令<b>'+S.orders+" / 3</b></div>"+
-  '<button id="d-rest">🛌 休整補給</button><button id="d-end" class="primary">⏭ 結束本月</button>';
+  '<button id="d-rest">🛌 休整補給（軍費 8）</button><button id="d-end" class="primary">⏭ 結束本月</button>';
  $("d-rest").onclick=()=>{if(useOrder()){cmdRest();cmdRender();cmdSave()}};
  $("d-end").onclick=cmdEndMonth;
 }
 function cmdDetail(){
  const box=$("detail"),p=S.sel?prov[S.sel]:null;
- if(!p){box.innerHTML="<h2>點一省看詳情</h2><div class='muted'>金色流動虛線＝與我軍接壤、可進攻的省份。省名下金字是駐守將領。先打湖南的唐生智，他是可以談的。</div>";return}
+ if(!p){box.innerHTML="<h2>點一省看詳情</h2><div class='muted'>金色流動虛線＝與我軍接壤、可進攻的省份。省名下金字是駐守將領。先打湖南的唐生智，他是可以談的。<br><br>主將：<b style='color:var(--gold)'>"+S.general+"</b>（"+GENERALS[S.general].trait+"："+GENERALS[S.general].desc+"）信任 "+Math.round(S.trust[S.general])+"<br>蘇聯援助存量 "+Math.round(S.sovietAid)+"（休整時轉成彈藥）· 外交：日本 "+Math.round(S.dip.jp)+"、蘇聯 "+Math.round(S.dip.su)+"、英美 "+Math.round(S.dip.west)+"</div><div class='btns' id='detail-btns'></div>";
+  const bb0=$("detail-btns");const gb=document.createElement("button");gb.textContent="🔀 換主將（李宗仁穩／白崇禧奇／唐生智反覆／葉挺勇／何應欽謹慎／程潛老成）";
+  gb.onclick=()=>{const i=GEN_NAMES.indexOf(S.general);S.general=GEN_NAMES[(i+1)%GEN_NAMES.length];toast("主將換為 "+S.general+"（"+GENERALS[S.general].trait+"）信任 "+Math.round(S.trust[S.general]));cmdRender();cmdSave()};
+  bb0.appendChild(gb);return}
  const f=FACTIONS[p.fac];
  let html="<h2>"+p.name+"</h2><div class='muted'>勢力："+f.name+"（首領 "+f.leader+"）<br>駐守將領：<b style='color:var(--gold)'>"+p.defender+"</b>"+
   (DEF_NOTE[p.id]?"（"+DEF_NOTE[p.id]+"）":"")+"<br>兵力："+p.troops.toFixed(1)+" 萬 · 抵抗意志："+Math.round(p.resist)+"</div>";
@@ -358,13 +387,14 @@ function cmdDetail(){
    const c=winChance(p);
    html+="<div class='muted' style='margin-top:8px'>出擊部隊：<b style='color:var(--gold)'>"+ATTACKERS[p.id]+"</b> 對 守將 "+p.defender+"</div>"+
     "<div class='odds'><i style='width:"+Math.round(c*100)+"%'></i></div><div class='muted'>勝算約 "+Math.round(c*100)+"%</div>";
-   btns.push({t:"⚔️ 進攻"+p.name+"（"+ATTACKERS[p.id]+"）",primary:true,fn:()=>cmdAttack(p)});
+   btns.push({t:"⚔️ 進攻"+p.name+"（主將 "+S.general+"・"+GENERALS[S.general].trait+"，耗彈藥 14）",primary:true,fn:()=>cmdAttack(p)});
+   btns.push({t:"🔀 換主將（現："+S.general+"，信任 "+Math.round(S.trust[S.general])+"）",fn:()=>{const i=GEN_NAMES.indexOf(S.general);S.general=GEN_NAMES[(i+1)%GEN_NAMES.length];cmdRender();cmdSave()}});
   }else html+="<div class='muted' style='margin-top:6px'>未與我軍接壤，先打通鄰省。</div>";
   if(PERSUADE_NAMES[p.fac]){
    const cost=p.fac==="local"?4:6;
-   btns.push({t:"🤝 策反"+(PERSUADE_NAMES[p.fac]||f.leader)+"（政治點 "+cost+"）",fn:()=>cmdPersuade(p,cost)});
+   btns.push({t:"🤝 策反"+(PERSUADE_NAMES[p.fac]||f.leader)+"（政治點 "+cost+"＋軍費 26）",fn:()=>cmdPersuade(p,cost)});
   }
-  btns.push({t:"📣 宣傳攻勢（降抵抗意志）",fn:()=>cmdPropaganda(p)});
+  btns.push({t:"📣 宣傳攻勢（軍費 6，降抵抗意志）",fn:()=>cmdPropaganda(p)});
  }
  box.innerHTML=html+'<div class="btns" id="detail-btns"></div>';
  const bb=$("detail-btns");
@@ -376,24 +406,28 @@ function useOrder(){
  S.orders--;return true;
 }
 function cmdAttack(p){
+ if(S.ammo<14){toast("彈藥不足（需 14），先休整補給或等蘇聯援助");return}
  if(!useOrder())return;
+ S.ammo-=14;S.food=Math.max(0,S.food-4);
  S.stats.battles++;
  const from=p.adj.filter(id=>prov[id].fac==="nra").map(id=>prov[id]).sort((a,b)=>b.troops-a.troops)[0];
  const c=winChance(p),win=Math.random()<c;
  const atkName=ATTACKERS[p.id],defName=p.defender,defFac=p.fac;
- const lossA=+(from.troops*rnd(0.06,win?0.14:0.24)).toFixed(1);
+ const gen=GENERALS[S.general];
+ const lossA=+(from.troops*rnd(0.06,win?0.14:0.24)*gen.loss).toFixed(1);
+ S.trust[S.general]=clamp(S.trust[S.general]+(win?5:-6),0,100);
  from.troops=Math.max(1,from.troops-lossA);S.stats.loss+=lossA;
  const flavor=FLAVOR[p.id]?FLAVOR[p.id]+"，" : "";
  if(win){
   S.stats.won++;S.stats.captured++;
   const remain=Math.max(1.5,p.troops*rnd(0.25,0.45));
-  log(flavor+atkName+"攻克"+p.name+"，守將"+defName+"（"+FACTIONS[defFac].leader+"部）潰退。我軍傷亡 "+lossA+" 萬，繳獲收編後駐軍 "+remain.toFixed(1)+" 萬。","good",S.y+"/"+S.m);
+  log(flavor+"主將"+S.general+"（"+gen.trait+"）率"+atkName+"攻克"+p.name+"，守將"+defName+"（"+FACTIONS[defFac].leader+"部）潰退。我軍傷亡 "+lossA+" 萬，繳獲收編後駐軍 "+remain.toFixed(1)+" 萬。","good",S.y+"/"+S.m);
   p.fac="nra";p.troops=remain;p.resist=30;p.defender=atkName.replace(/第.軍|獨立團|東路軍|集團軍/g,"")||"何應欽";
   S.morale=clamp(S.morale+3,0,100);S.pol+=2;
   captureEvents(p);
  }else{
   p.troops=Math.max(1,p.troops*rnd(0.82,0.95));p.resist=clamp(p.resist+6,0,100);
-  log(flavor+atkName+"進攻"+p.name+"，被守將"+defName+"擋回，傷亡 "+lossA+" 萬。白崇禧：勿戀戰，休整再圖。","bad",S.y+"/"+S.m);
+  log(flavor+"主將"+S.general+"率"+atkName+"進攻"+p.name+"，被守將"+defName+"擋回，傷亡 "+lossA+" 萬。白崇禧：勿戀戰，休整再圖。","bad",S.y+"/"+S.m);
   S.morale=clamp(S.morale-3,0,100);
  }
  cmdRender();cmdSave();checkCmdEnd();
@@ -408,10 +442,11 @@ function captureEvents(p){
 }
 function cmdPersuade(p,cost){
  if(S.pol<cost){toast("政治點不足（需 "+cost+"）");return}
+ if(S.funds<26){toast("軍費不足（策反需 26），先休整或等稅收");return}
  if(!useOrder())return;
- S.pol-=cost;
+ S.pol-=cost;S.funds-=26;
  const fac=p.fac;
- const base={tang:0.8,li:0.75,yan:0.5,feng:0.55,local:0.45}[fac]||0.35;
+ const base=({tang:0.72,li:0.68,yan:0.44,feng:0.48,local:0.4}[fac]||0.35)+(fac==="feng"&&S.scenario.fengEarly?0.3:0)+(fac==="yan"&&S.scenario.yanWatch&&unified()>=10?0.2:0);
  const chance=clamp(base+(unified()-1)*0.012+(S.flags.negotiate&&fac==="zhang"?0.45:0),0.05,0.95);
  if(Math.random()<chance){
   S.stats.persuade++;
@@ -427,15 +462,22 @@ function cmdPersuade(p,cost){
  cmdRender();cmdSave();checkCmdEnd();
 }
 function cmdPropaganda(p){
+ if(S.funds<6){toast("軍費不足（宣傳需 6）");return}
  if(!useOrder())return;
+ S.funds-=6;
  p.resist=clamp(p.resist-rnd(12,22),5,100);
  log("宣傳隊深入"+p.name+"，工農運動風起雲湧，"+p.defender+"部軍心動搖，抵抗意志降至 "+Math.round(p.resist)+"。","",S.y+"/"+S.m);
  cmdRender();cmdSave();
 }
 function cmdRest(){
+ if(S.funds<8){toast("軍費不足（休整需 8），等月底稅收");S.orders++;return}
+ S.funds-=8;
  myProvs().forEach(p=>p.troops+=rnd(0.6,1.4));
+ const conv=S.soviet?Math.min(S.sovietAid,18):0;
+ S.sovietAid-=conv;S.ammo=clamp(S.ammo+16+conv,0,140);S.food=clamp(S.food+18,0,140);
  S.morale=clamp(S.morale+2,0,100);
- log("全軍休整補給，何應欽、李宗仁各軍補充新兵，總兵力回升至 "+totalTroops().toFixed(0)+" 萬。","",S.y+"/"+S.m);
+ GEN_NAMES.forEach(n=>S.trust[n]=clamp(S.trust[n]+1,0,100));
+ log("全軍休整補給，何應欽、李宗仁各軍補充新兵"+(conv>0?"，蘇聯援助（加倫顧問調度）轉成彈藥 +"+Math.round(conv):"")+"，總兵力回升至 "+totalTroops().toFixed(0)+" 萬。","",S.y+"/"+S.m);
 }
 function enemyTurn(){
  const targets=myProvs().filter(p=>p.adj.some(id=>["wu","sun","zhang"].includes(prov[id].fac)));
@@ -458,20 +500,21 @@ function timedEvents(){
   modal("清黨抉擇 · 1927 年 4 月",
    "蔣中正與汪精衛決裂在即。李宗仁、白崇禧主張清黨；加倫顧問與蘇聯援助站在武漢一邊。總司令，如何決斷？",
    [{t:"清黨，定都南京（斷蘇聯援助，政治點 +6，民心 -5）",primary:true,fn:()=>{
-      S.soviet=false;S.pol+=6;S.morale=clamp(S.morale-5,0,100);
+      S.soviet=false;S.sovietAid=0;S.dip.su=5;S.dip.west=clamp(S.dip.west+18,0,100);S.dip.jp=clamp(S.dip.jp+6,0,100);S.pol+=6;S.morale=clamp(S.morale-5,0,100);
       log("四一二清黨，國共合作破裂，加倫顧問回國，蘇聯援助斷絕。李宗仁、白崇禧通電擁蔣。","bad",S.y+"/"+S.m);cmdRender();cmdSave();}},
     {t:"維持合作（保留蘇聯援助，政治點 -4）",fn:()=>{
-      S.pol=Math.max(0,S.pol-4);
+      S.pol=Math.max(0,S.pol-4);S.flags.split=true;S.dip.su=clamp(S.dip.su+10,0,100);S.dip.west=clamp(S.dip.west-14,0,100);
       log("維持國共合作，汪精衛、加倫力主聯俄容共，黨內暗流洶湧。","",S.y+"/"+S.m);cmdRender();cmdSave();}}]);
  }
  if(S.y===1928&&S.m===5&&!S.flags.jinan){S.flags.jinan=true;
   modal("濟南事件 · 1928 年 5 月",
    "日軍福田彥助師團進駐濟南，阻我北伐。外交特派員蔡公時被日軍殺害。張宗昌殘部趁機反撲。",
    [{t:"繞道北上，不與日軍衝突（民心 -4）",primary:true,fn:()=>{
-      S.morale=clamp(S.morale-4,0,100);
+      S.morale=clamp(S.morale-4,0,100);S.dip.jp=clamp(S.dip.jp+10,0,100);S.dip.west=clamp(S.dip.west+8,0,100);
       log("蔣中正下令繞道，蔡公時殉國，舉國悲憤。北伐軍繞過濟南繼續北上。","bad",S.y+"/"+S.m);cmdRender();cmdSave();}},
     {t:"強行通過濟南（與日軍交火，兵力大損）",fn:()=>{
-      myProvs().forEach(p=>p.troops=Math.max(1,p.troops*0.88));
+      myProvs().forEach(p=>p.troops=Math.max(1,p.troops*0.88));S.dip.jp=clamp(S.dip.jp-38,0,100);S.ammo=Math.max(0,S.ammo-20);
+      if(S.dip.jp<=12)S.flags.japanWar=true;
       log("與日軍在濟南激戰，我軍傷亡慘重，國際輿論譁然。","bad",S.y+"/"+S.m);cmdRender();cmdSave();}}]);
  }
  if(S.y===1928&&S.m===6&&!S.flags.huanggutun){S.flags.huanggutun=true;
@@ -484,31 +527,75 @@ function timedEvents(){
       log("蔣中正決意武力解決東北，張學良整軍備戰。","",S.y+"/"+S.m);cmdRender();cmdSave();}}]);
  }
 }
+function randomEvent(){
+ const pool=[
+  ()=>{if(S.scenario.wuSunWar){const w=Object.values(prov).filter(p=>p.fac==="wu"),su=Object.values(prov).filter(p=>p.fac==="sun");
+    if(w.length&&su.length){const a=pick(w),b=pick(su);a.troops=Math.max(1,a.troops-rnd(1,2.5));b.troops=Math.max(1,b.troops-rnd(1,2.5));
+     log("吳佩孚與孫傳芳再起衝突，"+a.defender+"與"+b.defender+"在邊境交火，兩軍俱損。白崇禧：坐山觀虎鬥。","good",S.y+"/"+S.m);return true}}return false},
+  ()=>{S.funds+=18;log("上海商會、江浙財閥捐輸軍費，虞洽卿等人籌款 +18。英美態度轉好。","good",S.y+"/"+S.m);S.dip.west=clamp(S.dip.west+6,0,100);return true},
+  ()=>{if(S.soviet){S.sovietAid+=22;S.ammo=clamp(S.ammo+10,0,140);log("蘇聯援助船抵廣州，加倫顧問接收步槍彈藥，援助存量 +22。","good",S.y+"/"+S.m);return true}return false},
+  ()=>{S.food=Math.max(0,S.food-16);S.morale=clamp(S.morale-4,0,100);log("湘鄂水災，糧道受阻，糧草 -16，前線士氣受挫。","bad",S.y+"/"+S.m);return true},
+  ()=>{const n=pick(GEN_NAMES);S.trust[n]=clamp(S.trust[n]-12,0,100);log(n+"與總司令部為餉銀起爭執，信任下降（現 "+Math.round(S.trust[n])+"）。","bad",S.y+"/"+S.m);return true},
+  ()=>{const n=pick(GEN_NAMES);S.trust[n]=clamp(S.trust[n]+10,0,100);log("總司令親赴前線慰勞"+n+"部，信任上升（現 "+Math.round(S.trust[n])+"）。","good",S.y+"/"+S.m);return true},
+  ()=>{S.dip.jp=clamp(S.dip.jp-10,0,100);log("日本關東軍在東北增兵，田中義一內閣對華強硬，日本態度惡化（現 "+Math.round(S.dip.jp)+"）。","bad",S.y+"/"+S.m);
+      if(S.dip.jp<=5&&unified()>=18)S.flags.japanWar=true;return true},
+  ()=>{const es=Object.values(prov).filter(p=>["wu","sun","zhang"].includes(p.fac));if(!es.length)return false;
+      const e=pick(es);e.resist=clamp(e.resist-rnd(8,16),5,100);log(e.defender+"部欠餉譁變，"+e.name+"抵抗意志降至 "+Math.round(e.resist)+"。","good",S.y+"/"+S.m);return true},
+  ()=>{S.pol+=3;log("各地工農運動聲援北伐，政治點 +3。","good",S.y+"/"+S.m);return true},
+  ()=>{S.ammo=Math.max(0,S.ammo-14);log("兵工廠事故，彈藥損失 -14。何應欽下令徹查。","bad",S.y+"/"+S.m);return true}
+ ];
+ for(let i=0;i<4;i++){if(pick(pool)())return}
+}
+function generalRisks(){
+ GEN_NAMES.forEach(n=>{
+  const g=GENERALS[n],trust=S.trust[n];
+  if(trust<32&&Math.random()<g.rebel*2.2){
+   if(n==="唐生智"&&prov.hunan.fac==="nra"){
+    prov.hunan.fac="tang";prov.hunan.defender="唐生智";prov.hunan.resist=60;
+    log("唐生智反覆無常，宣布湖南「獨立」，第八軍倒戈！信任太低的代價。","bad",S.y+"/"+S.m);
+    S.morale=clamp(S.morale-6,0,100);
+   }else log(n+"（"+g.trait+"）抗命不前，聲稱餉彈未到，本月進攻受阻。信任 "+Math.round(trust)+"，請休整安撫或換將。","bad",S.y+"/"+S.m);
+   S.trust[n]=clamp(S.trust[n]+8,0,100);
+  }
+ });
+}
 function cmdEndMonth(){
  if(S.over)return;
- enemyTurn();
+ enemyTurn();randomEvent();generalRisks();
+ /* 月底經濟：稅收與消耗 */
+ const tax=6+unified()*2.2+(S.dip.west>60?6:0);
+ S.funds=clamp(S.funds+tax,0,220);
+ S.food=clamp(S.food-(4+unified()*0.55),0,140);
+ S.ammo=clamp(S.ammo-3,0,140);
+ if(S.soviet)S.sovietAid=clamp(S.sovietAid+8,0,120);
+ if(S.food<15){S.morale=clamp(S.morale-6,0,100);log("糧草見底，前線缺糧，士氣大跌。速休整補給或攻下產糧省份。","bad",S.y+"/"+S.m)}
+ if(S.ammo<12)log("彈藥告急，進攻將大打折扣。休整可把蘇聯援助轉成彈藥。","bad",S.y+"/"+S.m);
+ S.dip.jp=clamp(S.dip.jp+(unified()>=20?-0.9:0.6),0,100);
+ S.dip.west=clamp(S.dip.west+(S.flags.split?-1:0.8),0,100);
  S.m++;if(S.m>12){S.m=1;S.y++}
  S.orders=3;S.pol+=2;
  myProvs().forEach(p=>p.troops+=0.2);
- Object.values(prov).forEach(p=>{if(p.fac!=="nra"&&p.fac!=="japan")p.troops+=0.28});
+ Object.values(prov).forEach(p=>{if(p.fac!=="nra"&&p.fac!=="japan")p.troops+=0.42});
  timedEvents();
  log("進入 "+S.y+" 年 "+S.m+" 月。已統一 "+unified()+" 省，總兵力 "+totalTroops().toFixed(0)+" 萬。","",S.y+"/"+S.m);
  cmdRender();cmdSave();checkCmdEnd();
 }
+function cmdEnding(){
+ const u=unified(),north=["liaoning","jilin","heilongjiang","rehe","hebei","shandong"].filter(id=>prov[id].fac!=="nra").length;
+ if(S.flags.japanWar)return["日本全面介入","濟南的槍聲引爆全面衝突，日本增兵華北、封鎖海岸。北伐被迫中斷，統一大業轉入長期抗戰。\n\n已統一 "+u+" 省，"+S.stats.battles+" 戰 "+S.stats.won+" 勝。外交是戰爭的另一條戰線。"];
+ if(u>=UNIFY_IDS.length)return["全國統一！","張學良東北易幟，五色旗換成青天白日滿地紅。從廣州誓師到全國統一，北伐成功！\n\n戰報："+S.stats.battles+" 戰 "+S.stats.won+" 勝，攻克 "+S.stats.captured+" 省，策反 "+S.stats.persuade+" 次，傷亡 "+S.stats.loss.toFixed(1)+" 萬。完成於 "+S.y+" 年 "+S.m+" 月。"];
+ if(prov.guangdong.fac!=="nra"||totalTroops()<2)return["軍閥反撲 · 北伐失敗","廣州陷落，國民革命軍潰散。白崇禧掩護殘部退入廣西……歷史改寫了。\n\n已統一 "+u+" 省，"+S.stats.battles+" 戰 "+S.stats.won+" 勝。"];
+ if(S.flags.split&&u<20)return["寧漢分裂","武漢與南京兩個國民政府對峙，汪精衛、唐生智與蔣中正互不相讓，北伐在內耗中停滯。\n\n已統一 "+u+" 省。維持合作的代價，是統一遙遙無期。"];
+ if(north>=3&&u>=14)return["南北割據","長江以南盡歸國民政府，但張學良、張宗昌殘部盤踞華北東北，南北割據成局。\n\n已統一 "+u+" 省，"+S.stats.battles+" 戰 "+S.stats.won+" 勝，策反 "+S.stats.persuade+" 次。"];
+ return["軍閥割據延續","1928 年底，仍有 "+(UNIFY_IDS.length-u)+" 省未歸順。軍閥割據的局面延續下去……\n\n已統一 "+u+" 省，"+S.stats.battles+" 戰 "+S.stats.won+" 勝，策反 "+S.stats.persuade+" 次。"];
+}
 function checkCmdEnd(){
  if(S.over)return;
- if(unified()>=UNIFY_IDS.length){
-  S.over=true;
-  modal("全國統一！","張學良東北易幟，五色旗換成青天白日滿地紅。從廣州誓師到全國統一，北伐成功！\n\n戰報："+S.stats.battles+" 戰 "+S.stats.won+" 勝，攻克 "+S.stats.captured+" 省，策反 "+S.stats.persuade+" 次，傷亡 "+S.stats.loss.toFixed(1)+" 萬。完成於 "+S.y+" 年 "+S.m+" 月。",
-   [{t:"再打一局",primary:true,fn:()=>startCmd(true)},{t:"換少尉模式",fn:()=>startLt(false)}]);
- }else if(prov.guangdong.fac!=="nra"||totalTroops()<2){
-  S.over=true;
-  modal("北伐失敗","廣州陷落，國民革命軍潰散。白崇禧掩護殘部退入廣西……歷史改寫了。\n\n已統一 "+unified()+" 省，"+S.stats.battles+" 戰 "+S.stats.won+" 勝。",
-   [{t:"重整旗鼓",primary:true,fn:()=>startCmd(true)}]);
- }else if(S.y>1928||(S.y===1928&&S.m===12&&unified()<UNIFY_IDS.length)){
-  S.over=true;
-  modal("期限已到","1928 年底，仍有 "+(UNIFY_IDS.length-unified())+" 省未歸順。軍閥割據的局面延續下去……\n\n已統一 "+unified()+" 省，"+S.stats.battles+" 戰 "+S.stats.won+" 勝，策反 "+S.stats.persuade+" 次。",
-   [{t:"再打一局",primary:true,fn:()=>startCmd(true)},{t:"換少尉模式",fn:()=>startLt(false)}]);
+ const done=unified()>=UNIFY_IDS.length||prov.guangdong.fac!=="nra"||totalTroops()<2||S.flags.japanWar||
+  S.y>1928||(S.y===1928&&S.m===12&&unified()<UNIFY_IDS.length);
+ if(done){
+  S.over=true;const e=cmdEnding();
+  modal(e[0],e[1],[{t:"再打一局（新局勢）",primary:true,fn:()=>startCmd(true)},{t:"換少尉模式",fn:()=>startLt(false)}]);
  }
  cmdSave();
 }
@@ -518,7 +605,7 @@ function startCmd(fresh){
  cmdRender();
 }
 /* ===== 少尉升將軍模式 ===== */
-const LT_KEY="ne1926_lt_v1";
+const LT_KEY="ne1926_lt_v2";
 const RANKS=[
  {r:"少尉",post:"排長",troops:36,need:0},
  {r:"中尉",post:"連長",troops:130,need:10},
@@ -571,21 +658,24 @@ const TACTICS=[
 ];
 let L=null;
 function ltNew(){
- L={stage:0,merit:0,rank:0,wounds:0,wins:0,losses:0,over:false,purgeDone:false,
+ L={stage:0,merit:0,rank:0,wounds:0,wins:0,losses:0,over:false,purgeDone:false,phase:"fight",
+    quality:50,discipline:50,rival:Math.round(rnd(35,65)),purgeChoice:"",
+    stageMods:STAGES.map(()=>Math.round(rnd(-7,8))),
     rel:{"何應欽":50,"白崇禧":50,"李宗仁":50,"葉挺":60}};
  $("log").innerHTML="";
  log("黃埔軍校畢業，授少尉排長，編入葉挺獨立團。廣州誓師，出師北伐！","good","1926/7");
 }
 function ltSave(){try{localStorage.setItem(LT_KEY,JSON.stringify(L))}catch(e){}}
 function ltLoad(){try{const d=JSON.parse(localStorage.getItem(LT_KEY));
- if(!d||typeof d.stage!=="number"||typeof d.rank!=="number"||!d.rel)return false;
+ if(!d||typeof d.stage!=="number"||typeof d.rank!=="number"||!d.rel||!Array.isArray(d.stageMods))return false;
  d.stage=clamp(d.stage,0,STAGES.length);d.rank=clamp(d.rank,0,RANKS.length-1);
  L=d;return true}catch(e){return false}}
 function ltRender(){
  const st=STAGES[Math.min(L.stage,STAGES.length-1)],rk=RANKS[L.rank];
  $("subtitle").textContent="你是黃埔軍官，從少尉排長打起。戰功升階，敗仗受傷降職。1928 年統一時，你能爬到哪一階？";
  statHTML([["🎖 軍階",rk.r+" "+rk.post],["🪖 帶兵",rk.troops.toLocaleString()+" 人"],["🏅 戰功",L.merit],
-  ["⚔️ 戰績",L.wins+" 勝 "+L.losses+" 敗"],["🩹 受傷",L.wounds+" 次"],["📍 戰場",L.over?"—":st.name]]);
+  ["🎯 部隊素質",Math.round(L.quality)],["🧭 軍紀",Math.round(L.discipline)],["⚔️ 戰績",L.wins+" 勝 "+L.losses+" 敗"],
+  ["🩹 受傷",L.wounds+" 次"],["🏃 同袍競爭",Math.round(L.rival)],["📍 戰場",L.over?"—":(L.phase==="daily"?"營區日常":st.name)]]);
  const next=RANKS[L.rank+1];
  $("progress").style.width=(next?clamp((L.merit-rk.need)/(next.need-rk.need)*100,0,100):100)+"%";
  legendHTML(["nra","wu","sun","zhang","local","japan"]);
@@ -599,6 +689,22 @@ function ltRender(){
 function ltDetail(st,rk,next){
  const box=$("detail");
  if(L.over){box.innerHTML="<h2>軍旅結算</h2><div class='muted'>"+ltTitle()+"</div>";return}
+ if(L.phase==="daily"){
+  box.innerHTML="<h2>營區日常 · "+st.date+"前</h2><div class='muted'>下一戰是<b style='color:var(--gold)'>"+st.name+"</b>，敵將 "+st.enemy+"。開戰前這段日子，你怎麼安排部隊？同袍競爭指數 "+Math.round(L.rival)+"（越高，升遷越要搶功）。</div>"+
+   "<div class='rel'>"+Object.entries(L.rel).map(([k,v])=>"<div>"+k+" 關係<b>"+v+"</b></div>").join("")+"</div><div class='btns' id='lt-btns'></div>";
+  const bb2=$("lt-btns");
+  const daily=[
+   {t:"🎯 嚴格訓練",d:"部隊素質 +9，下一戰勝算上升",fn:()=>{L.quality=clamp(L.quality+9,0,100);return "你帶部隊操練刺槍、射擊與夜間行軍，素質升至 "+Math.round(L.quality)+"。"}},
+   {t:"🧭 整肅軍紀",d:"軍紀 +10，傷亡與潰散減少，長官印象佳",fn:()=>{L.discipline=clamp(L.discipline+10,0,100);Object.keys(L.rel).forEach(k=>L.rel[k]=clamp(L.rel[k]+2,0,100));return "整肅軍紀、清查空額，"+st.boss.split("（")[0]+"巡營時點頭稱許。軍紀 "+Math.round(L.discipline)+"。"}},
+   {t:"🏃 與同袍競爭",d:"搶先請領裝備與表現機會：戰功 +4，但同袍關係緊張",fn:()=>{L.merit+=4;L.rival=clamp(L.rival+8,0,100);return "你在軍官會議上搶先報告訓練成果，戰功 +4。同袍看你的眼神多了幾分較勁。"}},
+   {t:"✋ 主動請纓",d:"向長官請戰先鋒：下一戰戰功加倍，風險也加倍",fn:()=>{L.volunteer=true;const b=Object.keys(L.rel).find(k=>st.boss.includes(k));if(b)L.rel[b]=clamp(L.rel[b]+6,0,100);return "你向"+st.boss.split("（")[0]+"請纓打先鋒。長官：「好，"+st.name+"的先鋒就是你。」戰功與風險都加倍。"}}
+  ];
+  daily.forEach(x=>{const btn=document.createElement("button");
+   btn.innerHTML=x.t+"<br><span style='font-size:12px;color:var(--muted)'>"+x.d+"</span>";
+   btn.onclick=()=>{const msg=x.fn();log(msg,"",st.date);L.phase="fight";ltSave();ltRender()};
+   bb2.appendChild(btn)});
+  return;
+ }
  let html="<h2>"+st.name+"</h2><div class='muted'>"+st.date+" · "+prov[st.prov].name+"<br>長官：<b style='color:var(--gold)'>"+st.boss+"</b><br>敵將：<b style='color:#ffb0a6'>"+st.enemy+"</b><br><br>"+st.desc+"</div>";
  html+="<div class='muted' style='margin-top:10px'>你現為 <b style='color:var(--gold)'>"+rk.r+" "+rk.post+"</b>，帶兵 "+rk.troops.toLocaleString()+" 人，戰功 "+L.merit+
   (next?"，距升"+next.r+"還差 "+Math.max(0,next.need-L.merit)+" 戰功。":"，已至軍階頂點。")+"</div>";
@@ -624,13 +730,13 @@ function ltFight(t){
  if(L.over)return;
  const st=STAGES[L.stage],rk=RANKS[L.rank];
  const relAvg=Object.values(L.rel).reduce((a,b)=>a+b,0)/4;
- const power=52+L.rank*4+(relAvg-50)*0.15+t.mod+rnd(-8,8);
- const win=power>=st.power-18+rnd(0,22);
- const cas=Math.round(rk.troops*t.cas*rnd(0.6,win?1:1.5));
+ const power=52+L.rank*4+(relAvg-50)*0.15+t.mod+(L.quality-50)*0.22+(L.discipline-50)*0.12+rnd(-8,8);
+ const win=power>=st.power+(L.stageMods[L.stage]||0)-18+rnd(0,22);
+ const cas=Math.round(rk.troops*t.cas*rnd(0.6,win?1:1.5)*(L.discipline>65?0.8:1)*(L.volunteer?1.25:1));
  let msg="",cls="";
  if(win){
   L.wins++;
-  const gain=Math.round(t.merit*rnd(0.85,1.3));
+  const gain=Math.round(t.merit*rnd(0.85,1.3)*(L.volunteer?1.7:1)*(L.rival>65?1.15:1));
   L.merit+=gain;cls="good";
   msg=st.name+"：你以「"+t.name.replace(/^\S+\s/,"")+"」擊敗"+st.enemy+"，"+st.boss.split("（")[0]+"通令嘉獎。傷亡 "+cas+" 人，戰功 +"+gain+"。";
  }else{
@@ -655,14 +761,16 @@ function ltFight(t){
   modal("晉升！","憑"+st.name+"之功，你晉升為【"+nr.r+" "+nr.post+"】，帶兵 "+nr.troops.toLocaleString()+" 人。\n\n"+(bossName?bossName+"親自為你授階。":"長官親自為你授階。"));
   log("晉升"+nr.r+" "+nr.post+"，帶兵 "+nr.troops.toLocaleString()+" 人。","good",st.date);
  }
- L.stage++;
+ L.volunteer=false;L.rival=clamp(L.rival+rnd(-6,10),0,100);
+ L.quality=clamp(L.quality-rnd(2,6),0,100);
+ L.stage++;L.phase=L.stage<STAGES.length?"daily":"fight";
  ltSave();
  if(L.stage===4&&!L.purgeDone){L.purgeDone=true;ltPurge();ltSave()}
  if(L.stage>=STAGES.length){L.over=true;ltSave();ltRender();ltFinal();return}
  ltRender();
  const ns=STAGES[L.stage],c=LABEL_OFF[ns.prov]||CENT[ns.prov];
  view.w=560;view.h=426;view.x=clamp(c[0]-280,0,440);view.y=clamp(c[1]-213,0,334);applyView();
- toast("下一戰："+ns.name);
+ toast("先處理營區日常，再打："+ns.name);
 }
 function ltPurge(){
  modal("清黨抉擇 · 1927 年 4 月",
@@ -670,12 +778,13 @@ function ltPurge(){
   [{t:"跟隨蔣中正清黨（何應欽/白崇禧/李宗仁 +12，葉挺 -25）",primary:true,fn:()=>{
      L.rel["何應欽"]=clamp(L.rel["何應欽"]+12,0,100);L.rel["白崇禧"]=clamp(L.rel["白崇禧"]+12,0,100);
      L.rel["李宗仁"]=clamp(L.rel["李宗仁"]+12,0,100);L.rel["葉挺"]=clamp(L.rel["葉挺"]-25,0,100);
-     log("清黨之後，你被調入何應欽第一軍系統，仕途看漲。只是再也沒見過葉挺團長。","","1927/4");ltSave();ltRender();}},
+     L.purgeChoice="qingdang";log("清黨之後，你被調入何應欽第一軍系統，仕途看漲。只是再也沒見過葉挺團長。","","1927/4");ltSave();ltRender();}},
    {t:"保持中立，只管打仗（各方 -3）",fn:()=>{
      Object.keys(L.rel).forEach(k=>L.rel[k]=clamp(L.rel[k]-3,0,100));
-     log("你埋頭整訓部隊，兩邊都不靠。長官們覺得你「不識時務」，但也挑不出錯。","","1927/4");ltSave();ltRender();}},
+     L.purgeChoice="neutral";log("你埋頭整訓部隊，兩邊都不靠。長官們覺得你「不識時務」，但也挑不出錯。","","1927/4");ltSave();ltRender();}},
    {t:"同情左派，暗中掩護同志（葉挺 +15，何應欽 -15，有降職風險）",fn:()=>{
      L.rel["葉挺"]=clamp(L.rel["葉挺"]+15,0,100);L.rel["何應欽"]=clamp(L.rel["何應欽"]-15,0,100);
+     L.purgeChoice="left";
      if(Math.random()<0.4&&L.rank>0){L.rank--;log("掩護同志的事被查到，你被降為"+RANKS[L.rank].r+" "+RANKS[L.rank].post+"，調離主力。","bad","1927/4");}
      else log("你暗中放走了幾位同志，無人知曉。葉挺託人帶話：謝謝。","","1927/4");
      ltSave();ltRender();}}]);
@@ -689,8 +798,9 @@ function ltTitle(){
  return "【"+rk.r+" "+rk.post+"】九死一生活到統一，雖未飛黃騰達，也對得起這身軍裝。";
 }
 function ltFinal(){
- modal("1928 年 12 月 · 東北易幟",
-  "張學良通電全國，東北易幟，青天白日滿地紅旗插遍全國。北伐成功，全國統一。\n\n你的軍旅：少尉排長 → "+RANKS[L.rank].r+" "+RANKS[L.rank].post+"\n戰績 "+L.wins+" 勝 "+L.losses+" 敗，戰功 "+L.merit+"，負傷 "+L.wounds+" 次。\n\n"+ltTitle(),
+ const ending=L.losses>=6?"【屢敗屢戰】":L.purgeChoice==="left"?"【暗流中的軍官】":L.rank>=7?"【北伐名將】":"【統一的見證者】";
+ modal("1928 年 12 月 · 東北易幟 "+ending,
+  "張學良通電全國，東北易幟，青天白日滿地紅旗插遍全國。北伐成功，全國統一。\n\n你的軍旅：少尉排長 → "+RANKS[L.rank].r+" "+RANKS[L.rank].post+"\n戰績 "+L.wins+" 勝 "+L.losses+" 敗，戰功 "+L.merit+"，負傷 "+L.wounds+" 次，部隊素質 "+Math.round(L.quality)+"、軍紀 "+Math.round(L.discipline)+"。\n\n"+ltTitle()+(L.purgeChoice==="left"?"\n清黨那年你掩護過同志——這段往事，將在日後某個年代再次找上你。":L.purgeChoice==="qingdang"?"\n清黨之後你仕途順遂，只是偶爾想起葉挺團長。":""),
   [{t:"再從少尉打起",primary:true,fn:()=>startLt(true)},{t:"換總司令模式",fn:()=>startCmd(false)}]);
 }
 function startLt(fresh){
