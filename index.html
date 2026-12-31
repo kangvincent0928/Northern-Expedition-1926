@@ -65,12 +65,19 @@ button.primary{background:linear-gradient(180deg,#b98a2e,#8f671c);border-color:#
 .rel div{background:rgba(255,255,255,.05);border-radius:10px;padding:7px 10px}
 .rel b{color:var(--gold);float:right}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:6px 12px 18px}
-.topbtns{display:flex;gap:8px;margin-top:8px}.topbtns button{min-height:36px;padding:6px 12px;font-size:13px}
+.topbtns{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.help h3{font-family:var(--serif);color:var(--gold);margin:16px 0 6px;font-size:17px}
+.help p,.help li{font-size:14px;line-height:1.75;color:#d7e2f1}
+.help ul{margin:4px 0;padding-left:20px}
+.adv{display:grid;gap:6px;margin-top:8px}
+.adv div{background:rgba(255,255,255,.05);border-radius:10px;padding:7px 10px;font-size:13px}
+.adv b{color:var(--gold)}
+.guide{border:1px solid var(--gold);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:13px;line-height:1.7;background:rgba(236,189,85,.08)}.topbtns button{min-height:36px;padding:6px 12px;font-size:13px}
 </style></head><body>
 <header>
 <h1>北伐 <span class="yr">1926</span>｜統一兵推</h1>
 <div class="sub" id="subtitle"></div>
-<div class="topbtns"><button id="btn-mode">⇄ 切換模式</button><button id="btn-reset">↺ 重新開局</button></div>
+<div class="topbtns"><button id="btn-mode">⇄ 切換模式</button><button id="btn-help">？ 說明</button><button id="btn-staff">🧭 參謀會議</button><button id="btn-edict">📜 親令</button><button id="btn-reset">↺ 重新開局</button></div>
 <div class="stats" id="stats"></div>
 <div class="bar"><i id="progress"></i></div>
 </header>
@@ -92,11 +99,39 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:6px 12px 18px
 <div class="overlay" id="modal"><div class="sheet"><h2 id="m-title"></h2><p id="m-body"></p><div class="btns" id="m-btns"></div></div></div>
 <div class="overlay show" id="home"><div class="sheet">
 <h2>北伐 1926</h2>
-<p>1926 年 7 月，國民革命軍自廣州誓師北伐。敵軍總兵力數倍於我，卻各懷鬼胎、互不救援。每局局勢隨機：軍閥可能先互打、倒戈時機不同；軍費、彈藥、糧草與外交都要取捨。選你的身分：</p>
+<p>1926 年 7 月，國民革命軍自廣州誓師北伐。敵軍總兵力數倍於你，卻各懷鬼胎、互不救援——逐個擊破、策反易幟，才是北伐成功的關鍵。</p>
+<p><b>怎麼玩（30 秒上手）</b>：點地圖上的省份看守將與勝算 → 用每月 3 道軍令進攻／策反／宣傳／休整 → 看參謀提案，批准、減半或否決 → 關鍵時刻下親令（耗威望）。1928 年底前統一全國獲勝；拖太久或惹怒日本，結局會不一樣。</p>
 <div class="modecards">
 <button class="modecard" id="pick-cmd"><h3>🎖 總司令</h3><p>你是蔣中正，參謀長白崇禧。逐個擊破吳佩孚、孫傳芳、張作霖，策反易幟。管資源、派將領、應付日蘇英美，1928 年底前統一全國——結局不只一種。</p></button>
+<button class="modecard" id="pick-help"><h3>？ 先看完整介紹</h3><p>背景、兩種模式玩法、勝利條件、資源與操作說明。新手建議先看一遍（約 1 分鐘）。</p></button>
 <button class="modecard" id="pick-lt"><h3>⭐ 少尉從軍</h3><p>你是黃埔軍官，從少尉排長打起。汀泗橋、賀勝橋、龍潭、濟南——靠戰功一路升到上將軍長。戰役之間還要訓練、整肅軍紀、跟同袍競爭、請纓立功。</p></button>
 </div></div></div>
+<div class="overlay" id="help"><div class="sheet help">
+<h2>北伐 1926｜介紹與玩法</h2>
+<h3>背景</h3>
+<p>1926 年 7 月 9 日，國民革命軍在廣州誓師北伐。總司令蔣中正、參謀長白崇禧，蘇聯顧問加倫協助作戰計畫。對手是吳佩孚（直系）、孫傳芳（五省聯軍）、張作霖（奉系）等軍閥，總兵力數倍於北伐軍，但彼此猜忌、互不救援。歷史上北伐靠逐個擊破＋政治策反，1928 年張學良東北易幟，全國形式統一。你能重演，甚至改寫嗎？</p>
+<h3>🎖 總司令模式</h3>
+<ul>
+<li><b>目標</b>：1928 年底前統一全國（台灣為日治、非目標）。結局有全國統一、南北割據、日本全面介入、寧漢分裂、北伐失敗等。</li>
+<li><b>操作</b>：點省份看守將、兵力、勝算。金色虛線＝可進攻。每月 <b>3 道軍令</b>：進攻（耗彈藥 14）、策反易幟（耗政治點＋軍費 26）、宣傳（降抵抗意志）、休整補給。</li>
+<li><b>資源</b>：軍費、彈藥、糧草、政治點、民心、蘇聯援助。缺彈缺糧勝算大跌；休整可把蘇聯援助轉成彈藥。</li>
+<li><b>參謀／顧問</b>：白崇禧（參謀長）、加倫（蘇聯顧問）、鄧演達（政治部主任）、宋子文（財政）、顧維鈞（外交）每月在參謀會議提案，你可<b>批准／減半／否決</b>。顧問常意見不同（加倫主速進、白崇禧主穩打），批准誰就漲誰的信任；提案品質看顧問能力與信任。</li>
+<li><b>親令</b>：總司令親自下令，效果強力但耗<b>威望</b>，有冷卻。限期攻克、策反要人、整軍經武、聯俄／聯英美、嚴令不得擾民。威望太低，將領會抗命。</li>
+<li><b>將領與外交</b>：主將個性影響勝算與傷亡，信任太低會抗命，唐生智甚至叛變。日本／蘇聯／英美態度影響援助與介入，清黨、濟南事件的抉擇至關重要。</li>
+</ul>
+<h3>⭐ 少尉從軍模式</h3>
+<ul>
+<li>你是黃埔軍官，從少尉排長打 10 場歷史戰役（汀泗橋→東北易幟），每場選戰術：正面強攻／側翼包抄／夜襲／死守待援。</li>
+<li>戰功升階至少將、中將、上將軍長；敗仗受傷、屢敗降職。戰役之間有營區日常（訓練／軍紀／同袍競爭／請纓），長官關係與清黨抉擇影響仕途。</li>
+</ul>
+<h3>操作小提示</h3>
+<ul>
+<li>地圖可拖曳、雙指縮放；右上 ＋／－／⤢ 也可縮放回全圖。輕點省份開詳情。</li>
+<li>進度自動存檔（兩模式分開），關掉重開還在。右上「？ 說明」隨時可再看本頁。</li>
+<li>新手路線：先策反湖南唐生智 → 打湖北吳佩孚 → 江西、福建孫傳芳 → 南京定都 → 北上京津 → 談判東北易幟。切勿同時與三家開戰。</li>
+</ul>
+<div class="btns"><button class="primary" id="help-close">知道了，開始北伐</button></div>
+</div></div>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -131,6 +166,15 @@ const GENERALS={
  "程潛":{trait:"老成",desc:"資歷深，守成有餘",mod:1,loss:0.8,rebel:0.02}
 };
 const GEN_NAMES=Object.keys(GENERALS);
+/* ===== v3 參謀／顧問 ===== */
+const ADVISORS={
+ "白崇禧":{role:"參謀長",ability:92,style:"穩打奇謀",desc:"主張穩紮穩打、逐個擊破，反對冒進"},
+ "加倫":{role:"蘇聯軍事顧問",ability:88,style:"速進",desc:"主張集中兵力速戰速決，善用蘇聯援助"},
+ "鄧演達":{role:"政治部主任",ability:80,style:"政治攻勢",desc:"主張宣傳與策反先行，工農運動開路"},
+ "宋子文":{role:"財政顧問",ability:84,style:"籌款理財",desc:"主張先穩財政，軍費不斷，仗才能打"},
+ "顧維鈞":{role:"外交顧問",ability:82,style:"外交周旋",desc:"主張聯英美、避日本，正面戰場外另開戰線"}
+};
+const ADV_NAMES=Object.keys(ADVISORS);
 /* id, 名, 勢力, 兵力(萬), 相鄰 */
 const PDATA=[
 ["xinjiang","新疆","local",3,["xizang","qinghai","gansu"]],
@@ -314,7 +358,7 @@ function cmdNew(){
  const trust={};GEN_NAMES.forEach(n=>trust[n]=Math.round(rnd(42,72)));
  S={y:1926,m:7,pol:6,morale:55,soviet:true,orders:3,sel:null,over:false,seed:seed,
     funds:60,ammo:70,food:65,sovietAid:40,general:"白崇禧",trust:trust,
-    dip:{jp:45,su:70,west:50},
+    dip:{jp:45,su:70,west:50},prestige:62,advTrust:{"白崇禧":62,"加倫":58,"鄧演達":55,"宋子文":52,"顧維鈞":50},proposal:null,edictCd:0,edictBuff:null,persuadeBuff:null,tutorialDone:false,
     scenario:{wuSunWar:Math.random()<0.4,fengEarly:Math.random()<0.3,yanWatch:Math.random()<0.5,sunWeak:Math.random()<0.35},
     stats:{battles:0,won:0,persuade:0,captured:0,loss:0},
     flags:{wuhan:false,nanjing:false,purge:false,jinan:false,huanggutun:false,negotiate:false,split:false,japanWar:false}};
@@ -346,14 +390,171 @@ function winChance(p){
  const resMod=(S.ammo<15?0.72:S.ammo<35?0.9:1)*(S.food<15?0.8:S.food<35?0.93:1);
  const a=atk*(FACTIONS.nra.skill/80)*(S.soviet?1.12:1)*(0.85+S.morale/300)*(1+gen.mod/200)*resMod;
  const d=p.troops*(FACTIONS[p.fac].skill/80)*(0.8+p.resist/250);
- return clamp(a/(a+d),0.05,0.95);
+ let c=a/(a+d);if(S.edictBuff&&S.edictBuff.target===p.id)c+=0.14;if(S._propBonus)c+=S._propBonus;return clamp(c,0.05,0.95);
 }
+function ensureCmdState(){
+ if(S.prestige==null)S.prestige=62;
+ if(!S.advTrust){S.advTrust={};ADV_NAMES.forEach(n=>S.advTrust[n]=55)}
+ ADV_NAMES.forEach(n=>{if(S.advTrust[n]==null)S.advTrust[n]=55});
+ if(S.proposal===undefined)S.proposal=null;
+ if(S.edictCd==null)S.edictCd=0;
+ if(S.edictBuff===undefined)S.edictBuff=null;
+ if(S.persuadeBuff===undefined)S.persuadeBuff=null;
+ if(S.tutorialDone==null)S.tutorialDone=true; /* 舊存檔不打擾 */
+}
+function advQuality(name){return Math.round(clamp(ADVISORS[name].ability*0.72+S.advTrust[name]*0.38+rnd(-7,7),35,99))}
+function weakestAttackable(){const a=Object.values(prov).filter(p=>attackable(p));if(!a.length)return null;
+ return a.sort((x,y)=>winChance(y)-winChance(x))[0]}
+function makeProposal(){
+ ensureCmdState();
+ const opts=[];
+ const atk=weakestAttackable();
+ if(atk){opts.push({advisor:"加倫",type:"attack",target:atk.id,
+   title:"集中兵力，速攻"+atk.name,
+   body:"加倫：「敵軍互不救援，正是各個擊破之時。集中主將"+S.general+"與"+ATTACKERS[atk.id]+"，本月即攻"+atk.name+"（守將"+atk.defender+"，勝算約 "+Math.round(winChance(atk)*100)+"%）。拖延只會讓"+FACTIONS[atk.fac].leader+"喘息。」",
+   dissent:"白崇禧異議：速進可以，但彈藥糧草要跟上，勿重蹈孤軍深入。"});
+  opts.push({advisor:"白崇禧",type:"attack",target:atk.id,
+   title:"穩打"+atk.name+"，先宣傳後進攻",
+   body:"白崇禧：「"+atk.name+"守將"+atk.defender+"並非庸才。先以宣傳動搖其軍心，再以主將"+S.general+"穩打，勝算約 "+Math.round(winChance(atk)*100)+"%，傷亡可控。」",
+   dissent:"加倫異議：戰機稍縱即逝，宣傳太慢，敵援兵一到更難打。"});}
+ const persuadable=["tang","li","feng","yan","local","zhang","wu","sun"].filter(f=>Object.values(prov).some(p=>p.fac===f));
+ if(persuadable.length){const fac=persuadable[0];const tp=Object.values(prov).find(p=>p.fac===fac);
+  opts.push({advisor:"鄧演達",type:"persuade",target:tp.id,fac:fac,
+   title:"政治攻勢：策反"+(PERSUADE_NAMES[fac]||FACTIONS[fac].leader),
+   body:"鄧演達：「北伐不只靠槍。派員策反"+(PERSUADE_NAMES[fac]||FACTIONS[fac].leader)+"，工農運動已在當地鋪開，成功則數省不戰而定，比攻城划算。」",
+   dissent:"白崇禧異議：策反要花大錢，談不攏就是肉包子打狗，軍費要留著打仗。"});}
+ if(S.funds<45)opts.push({advisor:"宋子文",type:"finance",
+   title:"籌措軍費：向江浙財閥借款",
+   body:"宋子文：「軍費僅剩 "+Math.round(S.funds)+"，再打下去餉銀要斷。我可向上海商會、江浙財閥籌款，代價是民心與英美臉色——但沒錢，什麼主義都打不了。」",
+   dissent:"鄧演達異議：向財閥借錢，革命的招牌就髒了，工農會離心。"});
+ if(S.ammo<40||S.food<40)opts.push({advisor:"白崇禧",type:"rest",
+   title:"休整補給，整軍再戰",
+   body:"白崇禧：「彈藥 "+Math.round(S.ammo)+"、糧草 "+Math.round(S.food)+"，不宜再攻。全軍休整，把蘇聯援助轉成彈藥，補充新兵，下月再圖。」",
+   dissent:"加倫異議：敵人也在休整，停下來等於給軍閥喘息之機。"});
+ const dipKey=S.dip.jp<40?"jp":(S.soviet&&S.dip.su<55?"su":"west");
+ opts.push({advisor:"顧維鈞",type:"diplomacy",dip:dipKey,
+   title:dipKey==="jp"?"外交周旋：緩和日本":dipKey==="su"?"外交周旋：鞏固蘇聯援助":"外交周旋：爭取英美支持",
+   body:"顧維鈞：「"+(dipKey==="jp"?"日本態度僅 "+Math.round(S.dip.jp)+"，關東軍蠢蠢欲動。派員赴東京與大連周旋，表明北伐不傷日僑，可爭取時間。":dipKey==="su"?"蘇聯態度 "+Math.round(S.dip.su)+"，援助不能斷。派員赴莫斯科與加倫協調，軍火船要準時。":"英美態度 "+Math.round(S.dip.west)+"，爭取承認與貸款，南京的招牌才立得住。")+"戰場之外，還有外交戰線。」",
+   dissent:"加倫異議：帝國主義靠不住，槍桿子才是硬道理。"});
+ if(atk)opts.push({advisor:"鄧演達",type:"propaganda",target:atk.id,
+   title:"宣傳開路：動搖"+atk.name+"軍心",
+   body:"鄧演達：「先派宣傳隊深入"+atk.name+"，工農運動風起雲湧，"+atk.defender+"部軍心先垮一半，再打就容易了。」",
+   dissent:"宋子文異議：宣傳也要花錢，成效又慢，不如把錢留給彈藥。"});
+ const pr=pick(opts);pr.quality=advQuality(pr.advisor);pr.month=S.y+"/"+S.m;
+ S.proposal=pr;return pr;
+}
+function showProposal(){
+ ensureCmdState();
+ if(S.over)return;
+ if(!S.proposal)makeProposal();
+ const pr=S.proposal,adv=ADVISORS[pr.advisor];
+ modal("🧭 參謀會議 · "+pr.month,
+  "【"+pr.advisor+"（"+adv.role+"・"+adv.style+"，提案品質 "+pr.quality+"，信任 "+Math.round(S.advTrust[pr.advisor])+"）】\n"+pr.title+"\n\n"+pr.body+"\n\n"+pr.dissent+"\n\n總司令，批准、減半執行，還是擱置？（批准多耗 1 道軍令，減半效果與花費減半，否決傷顧問信任）",
+  [{t:"✅ 批准提案",primary:true,fn:()=>decideProposal(1)},
+   {t:"➗ 減半執行",fn:()=>decideProposal(0.5)},
+   {t:"✋ 擱置否決",fn:()=>decideProposal(0)}]);
+}
+function decideProposal(scale){
+ const pr=S.proposal;if(!pr)return;S.proposal=null;
+ const name=pr.advisor;
+ if(scale===0){S.advTrust[name]=clamp(S.advTrust[name]-5,0,100);
+  log("總司令擱置"+name+"的提案「"+pr.title+"」。"+name+"默默收起計畫書，信任下降。","",S.y+"/"+S.m);
+  cmdRender();cmdSave();return}
+ S.advTrust[name]=clamp(S.advTrust[name]+(scale===1?4:1),0,100);
+ const q=(pr.quality-75)/400; /* 品質修正勝算/成功率 */
+ log("總司令"+(scale===1?"批准":"減半執行")+name+"提案「"+pr.title+"」（品質 "+pr.quality+"）。","",S.y+"/"+S.m);
+ if(pr.type==="attack"){const p=prov[pr.target];
+   if(scale===1){S._propBonus=q;cmdAttack(p);S._propBonus=0}
+   else{if(S.ammo<7){toast("彈藥不足，減半進攻也打不了");cmdRender();cmdSave();return}
+     if(!useOrder()){cmdRender();cmdSave();return}
+     S.ammo-=7;const dmg=+(p.troops*rnd(0.1,0.2)).toFixed(1);p.troops=Math.max(1,p.troops-dmg);p.resist=clamp(p.resist-5,0,100);
+     log("有限攻勢：砲擊"+p.name+"，"+p.defender+"部損失 "+dmg+" 萬，未攻城。白崇禧：投石問路。","",S.y+"/"+S.m);
+     cmdRender();cmdSave();checkCmdEnd()}}
+ else if(pr.type==="persuade"){const p=prov[pr.target];
+   if(scale===1){S._propBonus=q;cmdPersuade(p,p.fac==="local"?4:6);S._propBonus=0}
+   else{if(S.pol<2||S.funds<13){toast("政治點或軍費不足，減半策反也談不了");cmdRender();cmdSave();return}
+     if(!useOrder()){cmdRender();cmdSave();return}
+     S.pol-=2;S.funds-=13;Object.values(prov).forEach(x=>{if(x.fac===pr.fac)x.resist=clamp(x.resist-12,5,100)});
+     log("先派員試探"+FACTIONS[pr.fac].leader+"，雖未易幟，其部抵抗意志普遍下降。鄧演達：火候快到了。","",S.y+"/"+S.m);
+     cmdRender();cmdSave()}}
+ else if(pr.type==="propaganda"){const p=prov[pr.target];
+   if(scale===1)cmdPropaganda(p);
+   else{if(S.funds<3){toast("軍費不足");cmdRender();cmdSave();return}if(!useOrder()){cmdRender();cmdSave();return}
+     S.funds-=3;p.resist=clamp(p.resist-rnd(6,11),5,100);
+     log("小規模宣傳深入"+p.name+"，"+p.defender+"部軍心微動，抵抗意志降至 "+Math.round(p.resist)+"。","",S.y+"/"+S.m);
+     cmdRender();cmdSave()}}
+ else if(pr.type==="rest"){
+   if(!useOrder()){cmdRender();cmdSave();return}
+   if(scale===1)cmdRest();
+   else{if(S.funds<4){toast("軍費不足");S.orders++;cmdRender();cmdSave();return}
+     S.funds-=4;myProvs().forEach(p=>p.troops+=rnd(0.3,0.7));S.ammo=clamp(S.ammo+8,0,140);S.food=clamp(S.food+9,0,140);
+     log("半休整：前線部隊輪換補給，彈藥糧草小幅回升。","",S.y+"/"+S.m)}
+   cmdRender();cmdSave()}
+ else if(pr.type==="finance"){
+   const gain=scale===1?26:13;S.funds=clamp(S.funds+gain,0,220);
+   S.morale=clamp(S.morale-(scale===1?3:1),0,100);S.dip.west=clamp(S.dip.west+4,0,100);
+   log("宋子文向江浙財閥籌得軍費 +"+gain+"，英美態度轉好，但工農議論紛紛，民心微降。","good",S.y+"/"+S.m);
+   cmdRender();cmdSave()}
+ else if(pr.type==="diplomacy"){
+   const gain=scale===1?13:7;S.dip[pr.dip]=clamp(S.dip[pr.dip]+gain,0,100);
+   if(pr.dip==="su"&&S.soviet)S.sovietAid=clamp(S.sovietAid+16,0,120);
+   log("顧維鈞外交周旋奏效，"+({jp:"日本",su:"蘇聯",west:"英美"}[pr.dip])+"態度 +"+gain+"（現 "+Math.round(S.dip[pr.dip])+"）。","good",S.y+"/"+S.m);
+   cmdRender();cmdSave()}
+}
+function showEdicts(){
+ ensureCmdState();
+ if(MODE!=="cmd"||!S){toast("親令是總司令模式的功能");return}
+ if(S.over){toast("戰局已結束");return}
+ const keyProv=["hubei","jiangsu","hebei","liaoning"].map(id=>prov[id]).find(p=>p.fac!=="nra"&&p.fac!=="japan");
+ const perFac=["tang","li","feng","yan","zhang"].find(f=>Object.values(prov).some(p=>p.fac===f));
+ const cd=S.edictCd>0;
+ const mk=(t,body,fn)=>({t:t+(cd?"（冷卻中，還剩 "+S.edictCd+" 月）":""),fn:()=>{if(cd){toast("親令冷卻中，還剩 "+S.edictCd+" 個月");return}fn()}});
+ modal("📜 總司令親令（威望 "+Math.round(S.prestige)+"）",
+  "親令是總司令親自下達的命令，效果強力，但消耗威望且有 3 個月冷卻。威望太低（<30），將領容易抗命；親令成功，威望大漲。\n\n選一道親令：",
+  [mk("⚔️ 限期攻克"+(keyProv?keyProv.name:"要地")+"（威望 -12，3 月內攻該省勝算大增）",()=>edictCapture(keyProv)),
+   mk("🤝 親令策反"+(perFac?(PERSUADE_NAMES[perFac]||FACTIONS[perFac].leader):"軍閥")+"（威望 -10，下次策反成功率大增）",()=>edictPersuade(perFac)),
+   mk("🪖 整軍經武（威望 -8，全軍兵力士氣信任上升）",edictReform),
+   mk("🔴 聯俄（威望 -8，蘇聯態度與援助大增，英美轉差）",()=>edictAlign("su")),
+   mk("🌐 聯英美（威望 -8，英美態度與軍費大增，蘇聯轉差）",()=>edictAlign("west")),
+   mk("🕊 嚴令不得擾民（威望 -6，民心大漲、敵軍抵抗下降）",edictDiscipline),
+   {t:"暫不下令"}]);
+}
+function spendPrestige(n){ensureCmdState();S.prestige=clamp(S.prestige-n,0,100);S.edictCd=3}
+function edictCapture(p){if(!p){toast("要地已盡歸我軍");return}
+ spendPrestige(12);S.edictBuff={target:p.id,months:3};
+ log("📜 親令：限期攻克"+p.name+"！總司令親筆手令送達前線，主將"+S.general+"立下軍令狀。3 個月內攻"+p.name+"勝算大增，成功威望大漲，逾期威望受損。","good",S.y+"/"+S.m);
+ toast("親令已下：限期攻克"+p.name);cmdRender();cmdSave()}
+function edictPersuade(fac){if(!fac){toast("已無可策反勢力");return}
+ spendPrestige(10);S.persuadeBuff={fac:fac};
+ log("📜 親令：策反"+(PERSUADE_NAMES[fac]||FACTIONS[fac].leader)+"！總司令親筆信由鄧演達派員送達，下次策反成功率大增。","good",S.y+"/"+S.m);
+ toast("親令已下：策反"+FACTIONS[fac].leader);cmdRender();cmdSave()}
+function edictReform(){spendPrestige(8);
+ myProvs().forEach(p=>p.troops=+(p.troops*1.12+0.4).toFixed(1));
+ S.morale=clamp(S.morale+8,0,100);GEN_NAMES.forEach(n=>S.trust[n]=clamp(S.trust[n]+5,0,100));
+ log("📜 親令：整軍經武！全軍整編、清查空額、補充新兵，總兵力升至 "+totalTroops().toFixed(0)+" 萬，士氣與將領信任上升。","good",S.y+"/"+S.m);
+ cmdRender();cmdSave()}
+function edictAlign(side){spendPrestige(8);
+ if(side==="su"){S.dip.su=clamp(S.dip.su+20,0,100);S.dip.west=clamp(S.dip.west-9,0,100);S.dip.jp=clamp(S.dip.jp-4,0,100);
+  if(!S.soviet){S.soviet=true;log("📜 親令：聯俄！總司令力排眾議恢復與蘇聯合作，加倫顧問重返，援助船再抵廣州。英美譁然。","good",S.y+"/"+S.m)}
+  else log("📜 親令：聯俄！蘇聯援助加碼，加倫顧問調度軍火船，英美態度轉差。","good",S.y+"/"+S.m);
+  S.sovietAid=clamp(S.sovietAid+32,0,120);S.advTrust["加倫"]=clamp(S.advTrust["加倫"]+8,0,100)}
+ else{S.dip.west=clamp(S.dip.west+20,0,100);S.dip.su=clamp(S.dip.su-10,0,100);S.funds=clamp(S.funds+30,0,220);
+  S.advTrust["顧維鈞"]=clamp(S.advTrust["顧維鈞"]+8,0,100);S.advTrust["宋子文"]=clamp(S.advTrust["宋子文"]+5,0,100);
+  log("📜 親令：聯英美！顧維鈞、宋子文奔走，英美承認與貸款齊至，軍費 +30，蘇聯態度轉差。","good",S.y+"/"+S.m)}
+ cmdRender();cmdSave()}
+function edictDiscipline(){spendPrestige(6);
+ S.morale=clamp(S.morale+12,0,100);S.funds=Math.max(0,S.funds-10);
+ Object.values(prov).forEach(p=>{if(p.fac!=="nra"&&p.fac!=="japan")p.resist=clamp(p.resist-7,5,100)});
+ S.advTrust["鄧演達"]=clamp(S.advTrust["鄧演達"]+8,0,100);
+ log("📜 親令：嚴令不得擾民！北伐軍紀律嚴明，百姓簞食壺漿，民心大漲，敵軍抵抗意志普遍下降。鄧演達：這才是革命軍。","good",S.y+"/"+S.m);
+ cmdRender();cmdSave()}
 function cmdRender(){
+ ensureCmdState();
  $("subtitle").textContent="你是總司令蔣中正，參謀長白崇禧。敵軍總兵力數倍於你，但各懷鬼胎、互不救援。逐個擊破，1928 年底前統一全國。";
  statHTML([["📅 日期",S.y+" 年 "+S.m+" 月"],["🪖 總兵力",totalTroops().toFixed(0)+" 萬"],["🏛 政治點",S.pol],
   ["💰 軍費",Math.round(S.funds)],["🧨 彈藥",Math.round(S.ammo)],["🌾 糧草",Math.round(S.food)],
   ["❤️ 民心",Math.round(S.morale)],["🗺 已統一",unified()+" / "+UNIFY_IDS.length+" 省"],
-  ["🌐 外交 日/蘇/英美",Math.round(S.dip.jp)+"/"+Math.round(S.dip.su)+"/"+Math.round(S.dip.west)]]);
+  ["🌐 外交 日/蘇/英美",Math.round(S.dip.jp)+"/"+Math.round(S.dip.su)+"/"+Math.round(S.dip.west)],["👑 威望",Math.round(S.prestige||62)],["🧭 參謀提案",S.proposal?S.proposal.advisor+"待決":"—"]]);
  $("progress").style.width=(unified()/UNIFY_IDS.length*100)+"%";
  legendHTML(["nra","wu","sun","zhang","feng","yan","tang","li","local","japan"]);
  paintMap(id=>FACTIONS[prov[id].fac].color,
@@ -364,13 +565,21 @@ function cmdRender(){
 }
 function cmdDock(){
  $("dock").innerHTML='<div class="orders">軍令<b>'+S.orders+" / 3</b></div>"+
-  '<button id="d-rest">🛌 休整補給（軍費 8）</button><button id="d-end" class="primary">⏭ 結束本月</button>';
+  '<button id="d-staff">🧭 參謀</button><button id="d-edict">📜 親令</button><button id="d-rest">🛌 休整</button><button id="d-end" class="primary">⏭ 結束本月</button>';
+ $("d-staff").onclick=showProposal;$("d-edict").onclick=showEdicts;
  $("d-rest").onclick=()=>{if(useOrder()){cmdRest();cmdRender();cmdSave()}};
  $("d-end").onclick=cmdEndMonth;
 }
 function cmdDetail(){
  const box=$("detail"),p=S.sel?prov[S.sel]:null;
  if(!p){box.innerHTML="<h2>點一省看詳情</h2><div class='muted'>金色流動虛線＝與我軍接壤、可進攻的省份。省名下金字是駐守將領。先打湖南的唐生智，他是可以談的。<br><br>主將：<b style='color:var(--gold)'>"+S.general+"</b>（"+GENERALS[S.general].trait+"："+GENERALS[S.general].desc+"）信任 "+Math.round(S.trust[S.general])+"<br>蘇聯援助存量 "+Math.round(S.sovietAid)+"（休整時轉成彈藥）· 外交：日本 "+Math.round(S.dip.jp)+"、蘇聯 "+Math.round(S.dip.su)+"、英美 "+Math.round(S.dip.west)+"</div><div class='btns' id='detail-btns'></div>";
+  box.innerHTML+="<div class='adv'>"+ADV_NAMES.map(n=>"<div>"+n+"（"+ADVISORS[n].role+"・"+ADVISORS[n].style+"）信任<b style='float:right;color:var(--gold)'>"+Math.round(S.advTrust[n])+"</b><br><span class='muted'>"+ADVISORS[n].desc+"</span></div>").join("")+"</div>"+
+   (S.proposal?"<div class='guide'>🧭 參謀提案待決："+S.proposal.advisor+"「"+S.proposal.title+"」——點下方或底部「參謀」批准／減半／否決。</div>":"")+
+   (S.edictBuff?"<div class='guide'>📜 親令進行中：限期攻克"+prov[S.edictBuff.target].name+"（還剩 "+S.edictBuff.months+" 個月）</div>":"")+
+   "<div class='btns' id='detail-btns2'></div>";
+  const bb2=$("detail-btns2");
+  const sb=document.createElement("button");sb.textContent="🧭 召開參謀會議（看本月提案）";sb.className="primary";sb.onclick=showProposal;bb2.appendChild(sb);
+  const eb=document.createElement("button");eb.textContent="📜 下親令（威望 "+Math.round(S.prestige)+(S.edictCd>0?"，冷卻 "+S.edictCd+" 月":"")+"）";eb.onclick=showEdicts;bb2.appendChild(eb);
   const bb0=$("detail-btns");const gb=document.createElement("button");gb.textContent="🔀 換主將（李宗仁穩／白崇禧奇／唐生智反覆／葉挺勇／何應欽謹慎／程潛老成）";
   gb.onclick=()=>{const i=GEN_NAMES.indexOf(S.general);S.general=GEN_NAMES[(i+1)%GEN_NAMES.length];toast("主將換為 "+S.general+"（"+GENERALS[S.general].trait+"）信任 "+Math.round(S.trust[S.general]));cmdRender();cmdSave()};
   bb0.appendChild(gb);return}
@@ -424,6 +633,9 @@ function cmdAttack(p){
   log(flavor+"主將"+S.general+"（"+gen.trait+"）率"+atkName+"攻克"+p.name+"，守將"+defName+"（"+FACTIONS[defFac].leader+"部）潰退。我軍傷亡 "+lossA+" 萬，繳獲收編後駐軍 "+remain.toFixed(1)+" 萬。","good",S.y+"/"+S.m);
   p.fac="nra";p.troops=remain;p.resist=30;p.defender=atkName.replace(/第.軍|獨立團|東路軍|集團軍/g,"")||"何應欽";
   S.morale=clamp(S.morale+3,0,100);S.pol+=2;
+  if(S.edictBuff&&S.edictBuff.target===p.id){S.edictBuff=null;S.prestige=clamp(S.prestige+18,0,100);
+   GEN_NAMES.forEach(n=>S.trust[n]=clamp(S.trust[n]+5,0,100));
+   log("📜 親令達成：限期攻克"+p.name+"！總司令威望大漲（現 "+Math.round(S.prestige)+"），諸將拜服。","good",S.y+"/"+S.m)}
   captureEvents(p);
  }else{
   p.troops=Math.max(1,p.troops*rnd(0.82,0.95));p.resist=clamp(p.resist+6,0,100);
@@ -447,7 +659,7 @@ function cmdPersuade(p,cost){
  S.pol-=cost;S.funds-=26;
  const fac=p.fac;
  const base=({tang:0.72,li:0.68,yan:0.44,feng:0.48,local:0.4}[fac]||0.35)+(fac==="feng"&&S.scenario.fengEarly?0.3:0)+(fac==="yan"&&S.scenario.yanWatch&&unified()>=10?0.2:0);
- const chance=clamp(base+(unified()-1)*0.012+(S.flags.negotiate&&fac==="zhang"?0.45:0),0.05,0.95);
+ let chance=clamp(base+(unified()-1)*0.012+(S.flags.negotiate&&fac==="zhang"?0.45:0)+(S.persuadeBuff&&S.persuadeBuff.fac===fac?0.25:0)+(S._propBonus||0),0.05,0.95);
  if(Math.random()<chance){
   S.stats.persuade++;
   const names=PERSUADE_NAMES[fac];
@@ -456,6 +668,8 @@ function cmdPersuade(p,cost){
   log(names+"宣布易幟，歸順國民政府！"+n+" 省不戰而定。","good",S.y+"/"+S.m);
   toast(names+"易幟！");
   S.morale=clamp(S.morale+4,0,100);
+  if(S.persuadeBuff&&S.persuadeBuff.fac===fac){S.persuadeBuff=null;S.prestige=clamp(S.prestige+15,0,100);
+   log("📜 親令策反成功，總司令威望大漲（現 "+Math.round(S.prestige)+"）！","good",S.y+"/"+S.m)}
  }else{
   log("派往"+FACTIONS[fac].leader+"處的說客被拒。"+FACTIONS[fac].leader+"：條件未到，再談。","bad",S.y+"/"+S.m);
  }
@@ -549,7 +763,7 @@ function randomEvent(){
 function generalRisks(){
  GEN_NAMES.forEach(n=>{
   const g=GENERALS[n],trust=S.trust[n];
-  if(trust<32&&Math.random()<g.rebel*2.2){
+  if(trust<32&&Math.random()<g.rebel*2.2*((S.prestige||62)<30?1.8:(S.prestige||62)>75?0.5:1)){
    if(n==="唐生智"&&prov.hunan.fac==="nra"){
     prov.hunan.fac="tang";prov.hunan.defender="唐生智";prov.hunan.resist=60;
     log("唐生智反覆無常，宣布湖南「獨立」，第八軍倒戈！信任太低的代價。","bad",S.y+"/"+S.m);
@@ -573,11 +787,17 @@ function cmdEndMonth(){
  S.dip.jp=clamp(S.dip.jp+(unified()>=20?-0.9:0.6),0,100);
  S.dip.west=clamp(S.dip.west+(S.flags.split?-1:0.8),0,100);
  S.m++;if(S.m>12){S.m=1;S.y++}
- S.orders=3;S.pol+=2;
+ S.orders=3;S.pol+=2;ensureCmdState();
+ if(S.edictCd>0)S.edictCd--;
+ if(S.edictBuff){S.edictBuff.months--;if(S.edictBuff.months<=0){const tp=prov[S.edictBuff.target];S.edictBuff=null;
+   S.prestige=clamp(S.prestige-10,0,100);
+   log("📜 親令逾期：限期攻克"+tp.name+"未成，總司令威望受損（現 "+Math.round(S.prestige)+"）。諸將私下議論。","bad",S.y+"/"+S.m)}}
+ if(S.prestige<30)log("總司令威望低迷（"+Math.round(S.prestige)+"），將領抗命風險大增——打勝仗或下對親令可挽回。","bad",S.y+"/"+S.m);
  myProvs().forEach(p=>p.troops+=0.2);
  Object.values(prov).forEach(p=>{if(p.fac!=="nra"&&p.fac!=="japan")p.troops+=0.42});
  timedEvents();
  log("進入 "+S.y+" 年 "+S.m+" 月。已統一 "+unified()+" 省，總兵力 "+totalTroops().toFixed(0)+" 萬。","",S.y+"/"+S.m);
+ if(!S.over){makeProposal();showProposal()}
  cmdRender();cmdSave();checkCmdEnd();
 }
 function cmdEnding(){
@@ -601,8 +821,15 @@ function checkCmdEnd(){
 }
 function startCmd(fresh){
  MODE="cmd";$("home").classList.remove("show");
- if(fresh||!cmdLoad()){cmdNew();cmdSave()}
- cmdRender();
+ const isNew=fresh||!cmdLoad();
+ if(isNew){cmdNew();cmdSave()}
+ ensureCmdState();cmdRender();
+ if(isNew&&!S.tutorialDone){
+  modal("新手引導 · 總司令的第一個月",
+   "總司令，這個月這樣打：\n\n1️⃣ 先看參謀會議：白崇禧、加倫、鄧演達等顧問每月提案，批准／減半／否決由你決定，他們常吵架，聽誰的看局勢。\n2️⃣ 點地圖上的湖南（唐生智）：他可以策反，不戰而定。\n3️⃣ 每月 3 道軍令：進攻耗彈藥、策反耗錢、宣傳降抵抗、休整補給。\n4️⃣ 關鍵時刻下親令（底部「親令」）：效果強但耗威望。\n5️⃣ 目標：1928 年底前統一全國。右上「？ 說明」隨時可查完整玩法。",
+   [{t:"🧭 先開參謀會議",primary:true,fn:()=>{S.tutorialDone=true;cmdSave();makeProposal();showProposal()}},
+    {t:"我自己摸索",fn:()=>{S.tutorialDone=true;cmdSave();toast("點湖南看看，或按底部「參謀」聽提案")}}]);
+ }else if(!S.proposal&&!S.over){makeProposal();cmdSave()}
 }
 /* ===== 少尉升將軍模式 ===== */
 const LT_KEY="ne1926_lt_v2";
@@ -805,7 +1032,11 @@ function ltFinal(){
 }
 function startLt(fresh){
  MODE="lt";$("home").classList.remove("show");
- if(fresh||!ltLoad()){ltNew();ltSave()}
+ const isNewLt=fresh||!ltLoad();
+ if(isNewLt){ltNew();ltSave()}
+ if(isNewLt)modal("新手引導 · 少尉的第一戰",
+  "排長，這樣打：\n\n1️⃣ 每場戰役先看長官與敵將，再選戰術：正面強攻戰功高傷亡重，側翼包抄勝算高，夜襲奇功，死守待援最穩。\n2️⃣ 戰役之間有營區日常：訓練、軍紀、同袍競爭、請纓，影響下一戰。\n3️⃣ 戰功夠了自動晉升，從少尉一路爬到上將軍長；敗仗受傷，屢敗降職。\n4️⃣ 長官關係與清黨抉擇影響仕途。右上「？ 說明」可查完整玩法。",
+  [{t:"知道了，打汀泗橋！",primary:true}]);
  ltRender();
  const st=STAGES[Math.min(L.stage,STAGES.length-1)],c=LABEL_OFF[st.prov]||CENT[st.prov];
  view.w=640;view.h=486;view.x=clamp(c[0]-320,0,360);view.y=clamp(c[1]-243,0,274);applyView();
@@ -819,6 +1050,12 @@ function onProvClick(id){
  }
 }
 $("pick-cmd").onclick=()=>startCmd(false);
+$("pick-help").onclick=()=>$("help").classList.add("show");
+$("btn-help").onclick=()=>$("help").classList.add("show");
+$("help-close").onclick=()=>$("help").classList.remove("show");
+$("help").addEventListener("click",e=>{if(e.target===$("help"))$("help").classList.remove("show")});
+$("btn-staff").onclick=()=>{if(MODE==="cmd"&&S)showProposal();else toast("參謀會議是總司令模式的功能，先選總司令")};
+$("btn-edict").onclick=()=>{if(MODE==="cmd"&&S)showEdicts();else toast("親令是總司令模式的功能，先選總司令")};
 $("pick-lt").onclick=()=>startLt(false);
 $("btn-mode").onclick=()=>$("home").classList.add("show");
 $("btn-reset").onclick=()=>{
