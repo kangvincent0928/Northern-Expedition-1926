@@ -139,7 +139,7 @@ body.cmd .stats:not(.all) .stat:nth-child(n+8){display:none}
 <div class="muted" style="margin-top:8px">進度自動存在這個瀏覽器。地圖為真實省份邊界，依 1926 年省制標示（直隸、綏遠、察哈爾、熱河）。</div></section>
 </div>
 </main>
-<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v8.1 參謀制 · 提案總覽 · 月報結論先行 · 換參謀長 · 30 回合</footer>
+<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v8.2 參謀制 · 少尉模式大改 · 30 回合</footer>
 <nav id="dock"></nav>
 <div id="toast"></div>
 <div class="overlay" id="modal"><div class="sheet"><h2 id="m-title"></h2><p id="m-body"></p><div class="btns" id="m-btns"></div></div></div>
@@ -163,7 +163,7 @@ body.cmd .stats:not(.all) .stat:nth-child(n+8){display:none}
 <div class="modecards">
 <button class="modecard" id="pick-cmd"><h3>🎖 總司令</h3><p>你是蔣中正，參謀長白崇禧。逐個擊破吳佩孚、孫傳芳、張作霖，策反易幟。管資源、派將領、應付日蘇英美，1928 年底前統一全國——結局不只一種。</p></button>
 <button class="modecard" id="pick-help"><h3>？ 先看完整介紹</h3><p>背景、兩種模式玩法、勝利條件、資源與操作說明。新手建議先看一遍（約 1 分鐘）。</p></button>
-<button class="modecard" id="pick-lt"><h3>⭐ 少尉從軍</h3><p>你是黃埔軍官，從少尉排長打起。汀泗橋、賀勝橋、龍潭、濟南——靠戰功一路升到上將軍長。戰役之間還要訓練、整肅軍紀、跟同袍競爭、請纓立功。</p></button>
+<button class="modecard" id="pick-lt"><h3>⭐ 少尉從軍</h3><p>你是黃埔軍官，從少尉排長打起。汀泗橋、賀勝橋、龍潭、濟南——傷亡真的扣兵、請纓可能殉國、升階要長官賞識。靠戰功一路爬，上將是極少數人走完的路。</p></button>
 </div></div></div>
 <div class="overlay" id="help"><div class="sheet help">
 <h2>北伐 1926｜介紹與玩法</h2>
@@ -195,8 +195,9 @@ body.cmd .stats:not(.all) .stat:nth-child(n+8){display:none}
 </ul>
 <h3>⭐ 少尉從軍模式</h3>
 <ul>
-<li>你是黃埔軍官，從少尉排長打 10 場歷史戰役（汀泗橋→東北易幟），每場選戰術：正面強攻／側翼包抄／夜襲／死守待援。</li>
-<li>戰功升階至少將、中將、上將軍長；敗仗受傷、屢敗降職。戰役之間有營區日常（訓練／軍紀／同袍競爭／請纓），長官關係與清黨抉擇影響仕途。</li>
+<li>你是黃埔軍官，從少尉排長打 9 場歷史戰役＋1 場東北易幟談判。每場先看戰場線索，可派尖兵偵查確認敵軍弱點（成功率看部隊素質，失敗打草驚蛇），再選戰術克制：正面強攻／側翼包抄／夜襲／死守待援。打中弱點勝算大增，正撞強項傷亡慘重。</li>
+<li>傷亡真的扣兵、不自動補滿，升階也只補六成編制差額；營區日常可招募補員，但抓壯丁拉低素質與軍紀。軍紀&lt;25 開戰會陣前逃兵，素質&lt;30 打不了夜襲與側翼包抄。營區日常另有訓練／整肅軍紀／休整養傷／同袍競爭／主動請纓（戰功×1.6，但傷亡、負傷、殉國風險大增）。</li>
+<li>負傷下一戰戰力下降、升遷順延；單場傷亡率≥40% 或累計負傷≥3次又請纓／正面強攻戰敗，可能殉國。升階要戰功＋該關長官關係≥40，關係不夠只記功不升階；正常通關多落在上校～少將，上將是隱藏結局。最後東北易幟是兩段談判，吃軍階、戰功與蔣中正關係，資格不夠元老不理你。</li>
 </ul>
 <h3>🤖 AI 層（選用，玩家自備 Key）</h3>
 <ul>
@@ -2925,60 +2926,75 @@ function startCmd(fresh){
 const LT_KEY="ne1926_lt_v2";
 const RANKS=[
  {r:"少尉",post:"排長",troops:36,need:0},
- {r:"中尉",post:"連長",troops:130,need:10},
- {r:"上尉",post:"連長",troops:180,need:24},
- {r:"少校",post:"營長",troops:650,need:42},
- {r:"中校",post:"副團長",troops:1200,need:64},
- {r:"上校",post:"團長",troops:2600,need:90},
- {r:"少將",post:"旅長",troops:6500,need:120},
- {r:"中將",post:"師長",troops:14000,need:155},
- {r:"上將",post:"軍長",troops:30000,need:195}
+ {r:"中尉",post:"連長",troops:130,need:12},
+ {r:"上尉",post:"連長",troops:180,need:30},
+ {r:"少校",post:"營長",troops:650,need:50},
+ {r:"中校",post:"副團長",troops:1200,need:76},
+ {r:"上校",post:"團長",troops:2600,need:105},
+ {r:"少將",post:"旅長",troops:6500,need:140},
+ {r:"中將",post:"師長",troops:14000,need:170},
+ {r:"上將",post:"軍長",troops:30000,need:215}
 ];
-/* 戰役：名, 省, 日期, 長官, 敵將, 敵勢力, 敵軍力, 簡述, 我軍控制省份(地圖上色) */
+/* 戰役：名, 省, 日期, 長官, 敵將, 敵勢力, 敵軍力, 簡述, 我軍控制省份, 弱點戰術, 忌用戰術, 歷史線索
+   v8.2：每關有弱點克制，線索寫在戰報裡，懂歷史可推導；派尖兵偵查可確認。 */
 const STAGES=[
- {name:"汀泗橋之戰",prov:"hubei",date:"1926 年 8 月",boss:"葉挺（獨立團團長）",enemy:"陳嘉謨",efac:"wu",power:55,
+ {name:"汀泗橋之戰",prov:"hubei",date:"1926 年 8 月",boss:"葉挺（獨立團團長）",enemy:"陳嘉謨",efac:"wu",power:55,weak:"night",bad:"frontal",
+  hint:"橋頭工事堅固，正面硬啃傷亡必重；守軍夜裡換防，橋頭警戒最鬆。",
   desc:"葉挺獨立團為北伐先鋒，汀泗橋是吳佩孚南下的門戶。橋頭工事堅固，陳嘉謨親自督戰。團長葉挺看著你：「排長，橋拿不下來，全軍都堵在這裡。」",
   held:["guangdong","guangxi","hunan"]},
- {name:"賀勝橋之戰",prov:"hubei",date:"1926 年 8 月",boss:"葉挺（獨立團團長）",enemy:"吳佩孚（親自督戰）",efac:"wu",power:62,
+ {name:"賀勝橋之戰",prov:"hubei",date:"1926 年 8 月",boss:"葉挺（獨立團團長）",enemy:"吳佩孚（親自督戰）",efac:"wu",power:62,weak:"flank",bad:"hold",
+  hint:"吳佩孚斬退兵立威，正面士氣繃到極點；但他的補給線在側後，繞過去他就慌。等援只會等到他的援軍。",
   desc:"吳佩孚親臨賀勝橋督戰，斬殺退兵立威。獨立團連續衝鋒，傷亡慘重。你的部隊被派上第一線。",
   held:["guangdong","guangxi","hunan"]},
- {name:"武昌圍城",prov:"hubei",date:"1926 年 9–10 月",boss:"陳銘樞（第十一軍軍長）",enemy:"劉玉春（死守武昌）",efac:"wu",power:58,
+ {name:"武昌圍城",prov:"hubei",date:"1926 年 9–10 月",boss:"陳銘樞（第十一軍軍長）",enemy:"劉玉春（死守武昌）",efac:"wu",power:58,weak:"hold",bad:"frontal",
+  hint:"城內糧盡，劉玉春只等你強攻送死。圍而不攻、勸降攻心，時間站在你這邊。",
   desc:"劉玉春死守武昌四十餘日，城內糧盡。陳銘樞軍長命你部負責一段城牆的攻堅與勸降。",
   held:["guangdong","guangxi","hunan","jiangxi","fujian"]},
- {name:"德安・馬回嶺之戰",prov:"jiangxi",date:"1926 年 11 月",boss:"李宗仁（第七軍軍長）",enemy:"謝鴻勳、盧香亭（孫傳芳部）",efac:"sun",power:66,
+ {name:"德安・馬回嶺之戰",prov:"jiangxi",date:"1926 年 11 月",boss:"李宗仁（第七軍軍長）",enemy:"謝鴻勳、盧香亭（孫傳芳部）",efac:"sun",power:66,weak:"flank",bad:"night",
+  hint:"孫傳芳主力正面壓境，側翼卻是雜牌部隊；山地夜戰部隊容易迷路自亂。",
   desc:"孫傳芳五省聯軍主力在江西反撲，德安、馬回嶺一線血戰。李宗仁第七軍以少擊眾，你的部隊在側翼。",
   held:["guangdong","guangxi","hunan","jiangxi","fujian","hubei","guizhou"]},
- {name:"南京之戰",prov:"jiangsu",date:"1927 年 3 月",boss:"白崇禧（東路軍前敵總指揮）",enemy:"盧香亭、張宗昌直魯聯軍",efac:"sun",power:70,
+ {name:"南京之戰",prov:"jiangsu",date:"1927 年 3 月",boss:"白崇禧（東路軍前敵總指揮）",enemy:"盧香亭、張宗昌直魯聯軍",efac:"sun",power:70,weak:"frontal",bad:"hold",
+  hint:"直魯聯軍渡江反撲，立足未穩；趁他半渡正面反擊，一鼓作氣。拖下去他的砲兵就上岸了。",
   desc:"白崇禧東路軍兵臨南京。張宗昌直魯聯軍渡江反撲，南京城下砲火連天。白崇禧的命令只有一句：拿下南京，定都！",
   held:["guangdong","guangxi","hunan","jiangxi","fujian","hubei","guizhou","zhejiang","anhui"]},
- {name:"龍潭大戰",prov:"jiangsu",date:"1927 年 8 月",boss:"何應欽（第一軍軍長）",enemy:"孫傳芳（親率主力渡江）",efac:"sun",power:78,
+ {name:"龍潭大戰",prov:"jiangsu",date:"1927 年 8 月",boss:"何應欽（第一軍軍長）",enemy:"孫傳芳（親率主力渡江）",efac:"sun",power:78,weak:"frontal",bad:"flank",
+  hint:"孫傳芳渡江未穩，江岸開闊，迂迴部隊全暴露在艦砲下；正面反擊把他推回江裡才是正解。",
   desc:"孫傳芳傾五省之兵渡江反攻，龍潭一線危急。何應欽親自督戰，這是北伐最兇險的一仗——輸了，南京不保。",
   held:["guangdong","guangxi","hunan","jiangxi","fujian","hubei","guizhou","zhejiang","anhui","jiangsu","henan","shaanxi","shanxi","sichuan","yunnan"]},
- {name:"津浦線北上・徐州之戰",prov:"shandong",date:"1928 年 4 月",boss:"蔣中正（第一集團軍總司令）",enemy:"張宗昌、孫傳芳殘部",efac:"zhang",power:72,
+ {name:"津浦線北上・徐州之戰",prov:"shandong",date:"1928 年 4 月",boss:"蔣中正（第一集團軍總司令）",enemy:"張宗昌、孫傳芳殘部",efac:"zhang",power:72,weak:"flank",bad:"hold",
+  hint:"殘部邊打邊退，退路一斷就全軍潰散；慢慢等只會讓他逃回山東重整。",
   desc:"二次北伐開始。蔣中正、馮玉祥、閻錫山、李宗仁四路北上，你部沿津浦線進攻徐州、濟南方向。",
   held:["guangdong","guangxi","hunan","jiangxi","fujian","hubei","guizhou","zhejiang","anhui","jiangsu","henan","shaanxi","shanxi","sichuan","yunnan","gansu","ningxia","suiyuan","qinghai"]},
- {name:"濟南事件",prov:"shandong",date:"1928 年 5 月",boss:"蔣中正（總司令）",enemy:"日軍福田彥助師團＋張宗昌殘部",efac:"zhang",power:85,
+ {name:"濟南事件",prov:"shandong",date:"1928 年 5 月",boss:"蔣中正（總司令）",enemy:"日軍福田彥助師團＋張宗昌殘部",efac:"zhang",power:85,weak:"hold",bad:"frontal",
+  hint:"日軍師團火力遠勝我軍，正面強攻是送死。死守待援、伺機突圍，保住部隊就是勝利。",
   desc:"日軍進駐濟南阻我北伐，蔡公時特派員被殺。總司令下令繞道，但你的部隊已被日軍包圍在城內——突圍，還是死守待援？",
   held:["guangdong","guangxi","hunan","jiangxi","fujian","hubei","guizhou","zhejiang","anhui","jiangsu","henan","shaanxi","shanxi","sichuan","yunnan","gansu","ningxia","suiyuan","qinghai","shandong"]},
- {name:"京津之戰",prov:"hebei",date:"1928 年 6 月",boss:"白崇禧（第四集團軍前敵總指揮）",enemy:"褚玉璞、張作霖奉軍",efac:"zhang",power:76,
+ {name:"京津之戰",prov:"hebei",date:"1928 年 6 月",boss:"白崇禧（第四集團軍前敵總指揮）",enemy:"褚玉璞、張作霖奉軍",efac:"zhang",power:76,weak:"flank",bad:"night",
+  hint:"奉軍退守京津，城防有探照燈與鐵絲網，夜襲討不了好；迂迴包抄切斷京津聯絡，北京不攻自下。",
   desc:"奉軍退守京津，白崇禧、商震、傅作義分路進攻北京。張作霖已乘車出關——拿下北京，北伐就差最後一步。",
   held:["guangdong","guangxi","hunan","jiangxi","fujian","hubei","guizhou","zhejiang","anhui","jiangsu","henan","shaanxi","shanxi","sichuan","yunnan","gansu","ningxia","suiyuan","qinghai","shandong","chahaer"]},
- {name:"東北易幟談判",prov:"liaoning",date:"1928 年 12 月",boss:"蔣中正（總司令）",enemy:"張學良（東北保安總司令）",efac:"zhang",power:60,
+ {name:"東北易幟談判",prov:"liaoning",date:"1928 年 12 月",boss:"蔣中正（總司令）",enemy:"張學良（東北保安總司令）",efac:"zhang",power:60,weak:"",bad:"",
+  hint:"這一仗不用槍。你的軍階、戰功與總司令的信任，決定東北元老把你當回事的程度。",
   desc:"張作霖在皇姑屯被日軍炸死，張學良繼任。你奉命隨使團赴瀋陽，協助談判東北易幟。張作相、吳俊陞、湯玉麟等元老態度各異，日方也在施壓。這一仗不用槍，用膽識。",
   held:UNIFY_IDS.filter(id=>!["liaoning","jilin","heilongjiang","rehe"].includes(id))}
 ];
 const TACTICS=[
- {name:"⚔️ 正面強攻",mod:0,merit:22,cas:0.22,desc:"火力全開硬啃，戰功最高，傷亡也最重"},
- {name:"↗️ 側翼包抄",mod:10,merit:14,cas:0.13,desc:"迂迴敵後切斷補給，勝算較高"},
- {name:"🌙 夜襲奇襲",mod:6,merit:20,cas:0.16,desc:"乘夜摸營，成則奇功，敗則潰散"},
- {name:"🛡️ 死守待援",mod:-4,merit:10,cas:0.07,desc:"穩紮穩打等友軍，傷亡最低但戰功少"}
+ {id:"frontal",name:"⚔️ 正面強攻",mod:2,merit:24,cas:0.20,desc:"火力全開硬啃，戰功最高，傷亡也最重"},
+ {id:"flank",name:"↗️ 側翼包抄",mod:4,merit:16,cas:0.12,desc:"迂迴敵後切斷補給，勝算較高（素質<30 無法執行）"},
+ {id:"night",name:"🌙 夜襲奇襲",mod:4,merit:22,cas:0.15,desc:"乘夜摸營，成則奇功，敗則潰散（素質<30 無法執行）"},
+ {id:"hold",name:"🛡️ 死守待援",mod:5,merit:10,cas:0.05,desc:"穩紮穩打等友軍，傷亡最低但戰功少"}
 ];
 let L=null;
+function ltBossKey(st){return Object.keys(L.rel).find(k=>st.boss.includes(k))||null}
+function ltMaxTroops(){return RANKS[L.rank].troops}
 function ltNew(){
  L={stage:0,merit:0,rank:0,wounds:0,wins:0,losses:0,over:false,purgeDone:false,phase:"fight",
     quality:50,discipline:50,rival:Math.round(rnd(35,65)),purgeChoice:"",
+    troops:RANKS[0].troops,totalCas:0,wounded:false,promoDelay:false,dead:false,
+    scout:null,negStep:0,negScore:0,negChoice:"",negResult:"",
     stageMods:STAGES.map(()=>Math.round(rnd(-7,8))),
-    rel:{"何應欽":50,"白崇禧":50,"李宗仁":50,"葉挺":60}};
+    rel:{"何應欽":50,"白崇禧":50,"李宗仁":50,"葉挺":60,"蔣中正":50,"陳銘樞":50}};
  $("log").innerHTML="";
  log("黃埔軍校畢業，授少尉排長，編入葉挺獨立團。廣州誓師，出師北伐！","good","1926/7");
 }
@@ -2986,18 +3002,32 @@ function ltSave(){L.log=$("log").innerHTML;try{localStorage.setItem(LT_KEY,JSON.
 function ltLoad(){try{const d=JSON.parse(localStorage.getItem(LT_KEY));
  if(!d||typeof d.stage!=="number"||typeof d.rank!=="number"||!d.rel||!Array.isArray(d.stageMods))return false;
  d.stage=clamp(d.stage,0,STAGES.length);d.rank=clamp(d.rank,0,RANKS.length-1);
+ /* v8.2 舊存檔遷移：補現有兵力等新欄位，不清檔 */
+ if(typeof d.troops!=="number")d.troops=RANKS[d.rank].troops;
+ if(typeof d.totalCas!=="number")d.totalCas=0;
+ if(d.wounded==null)d.wounded=false;
+ if(d.promoDelay==null)d.promoDelay=false;
+ if(d.dead==null)d.dead=false;
+ if(d.scout===undefined)d.scout=null;
+ if(typeof d.negStep!=="number")d.negStep=0;
+ if(typeof d.negScore!=="number")d.negScore=0;
+ if(d.negChoice==null)d.negChoice="";
+ if(d.negResult==null)d.negResult="";
+ if(d.rel["蔣中正"]==null)d.rel["蔣中正"]=50;
+ if(d.rel["陳銘樞"]==null)d.rel["陳銘樞"]=50;
  L=d;$("log").innerHTML=d.log||"";return true}catch(e){return false}}
 function ltRender(){
  $("jump").hidden=true;
  const st=STAGES[Math.min(L.stage,STAGES.length-1)],rk=RANKS[L.rank];
- $("subtitle").textContent="你是黃埔軍官，從少尉排長打起。戰功升階，敗仗受傷降職。1928 年統一時，你能爬到哪一階？";
- statHTML([["🎖 軍階",rk.r+" "+rk.post],["🪖 帶兵",rk.troops.toLocaleString()+" 人"],["🏅 戰功",L.merit],
-  ["🎯 部隊素質",Math.round(L.quality)],["🧭 軍紀",Math.round(L.discipline)],["⚔️ 戰績",L.wins+" 勝 "+L.losses+" 敗"],
-  ["🩹 受傷",L.wounds+" 次"],["🏃 同袍競爭",Math.round(L.rival)],["📍 戰場",L.over?"—":(L.phase==="daily"?"營區日常":st.name)]]);
+ $("subtitle").textContent="你是黃埔軍官，從少尉排長打起。傷亡真的扣兵、負傷影響戰力、請纓可能殉國。1928 年統一時，你能爬到哪一階？";
+ statHTML([["🎖 軍階",rk.r+" "+rk.post],["🪖 兵力",L.troops.toLocaleString()+" / "+rk.troops.toLocaleString()],
+  ["🏅 戰功",L.merit],["🎯 部隊素質",Math.round(L.quality)],["🧭 軍紀",Math.round(L.discipline)],
+  ["⚔️ 戰績",L.wins+" 勝 "+L.losses+" 敗"],["🩹 受傷",L.wounds+" 次"+(L.wounded?"（養傷中）":"")],
+  ["🏃 同袍競爭",Math.round(L.rival)],["📍 戰場",L.over?"—":(L.phase==="daily"?"營區日常":st.name)]]);
  const next=RANKS[L.rank+1];
  $("progress").style.width=(next?clamp((L.merit-rk.need)/(next.need-rk.need)*100,0,100):100)+"%";
  legendHTML(["nra","wu","sun","zhang","local","japan"]);
- const held=new Set(L.over?UNIFY_IDS:st.held);
+ const held=new Set(L.over&&!L.dead?UNIFY_IDS:st.held);
  paintMap(id=>{const f=PDATA.find(a=>a[0]===id)[2];return id==="taiwan"?FACTIONS.japan.color:(held.has(id)?FACTIONS.nra.color:FACTIONS[f==="nra"?"local":f].color)},
   id=>id==="xizang"?"不計入統一":id==="taiwan"?"日治・不計入":DEFENDERS[id],
   id=>id==="xizang"||id==="taiwan"?"非北伐目標":"",
@@ -3005,38 +3035,93 @@ function ltRender(){
  const _cl=document.getElementById("corps-layer");if(_cl)_cl.innerHTML="";
  ltDetail(st,rk,next);ltDock(st);
 }
+function ltRelHTML(){return "<div class='rel'>"+Object.entries(L.rel).map(([k,v])=>"<div>"+k+" 關係<b>"+v+"</b></div>").join("")+"</div>"}
+function ltWarnHTML(){
+ let w="";
+ if(L.discipline<25)w+="<div class='muted' style='color:#ffb0a6;margin-top:8px'>⚠️ 軍紀 "+Math.round(L.discipline)+" 已低於 25：再開戰恐陣前逃兵、譁變，先整肅軍紀。</div>";
+ if(L.quality<30)w+="<div class='muted' style='color:#ffb0a6;margin-top:8px'>⚠️ 部隊素質 "+Math.round(L.quality)+" 低於 30：新兵太多，夜襲與側翼包抄無法執行。</div>";
+ if(L.wounded)w+="<div class='muted' style='color:#ffb0a6;margin-top:8px'>🩹 你負傷未癒：下一戰戰力下降，升遷順延。營區日常可休整養傷。</div>";
+ if(L.troops<ltMaxTroops()*0.5)w+="<div class='muted' style='color:#ffb0a6;margin-top:8px'>⚠️ 兵力只剩編制一半不到（"+L.troops.toLocaleString()+" / "+ltMaxTroops().toLocaleString()+"），考慮招募補員（代價是素質與軍紀）。</div>";
+ return w;
+}
 function ltDetail(st,rk,next){
  const box=$("detail");
  if(L.over){box.innerHTML="<h2>軍旅結算</h2><div class='muted'>"+ltTitle()+"</div>";return}
  if(L.phase==="daily"){
-  box.innerHTML="<h2>營區日常 · "+st.date+"前</h2><div class='muted'>下一戰是<b style='color:var(--gold)'>"+st.name+"</b>，敵將 "+st.enemy+"。開戰前這段日子，你怎麼安排部隊？同袍競爭指數 "+Math.round(L.rival)+"（越高，升遷越要搶功）。</div>"+
-   "<div class='rel'>"+Object.entries(L.rel).map(([k,v])=>"<div>"+k+" 關係<b>"+v+"</b></div>").join("")+"</div><div class='btns' id='lt-btns'></div>";
+  box.innerHTML="<h2>營區日常 · "+st.date+"前</h2><div class='muted'>下一戰是<b style='color:var(--gold)'>"+st.name+"</b>，敵將 "+st.enemy+"。兵力 "+L.troops.toLocaleString()+" / "+ltMaxTroops().toLocaleString()+"，素質 "+Math.round(L.quality)+"、軍紀 "+Math.round(L.discipline)+"。同袍競爭指數 "+Math.round(L.rival)+"。</div>"+
+   ltWarnHTML()+ltRelHTML()+"<div class='btns' id='lt-btns'></div>";
   const bb2=$("lt-btns");
   const daily=[
-   {t:"🎯 嚴格訓練",d:"部隊素質 +9，下一戰勝算上升",fn:()=>{L.quality=clamp(L.quality+9,0,100);return "你帶部隊操練刺槍、射擊與夜間行軍，素質升至 "+Math.round(L.quality)+"。"}},
-   {t:"🧭 整肅軍紀",d:"軍紀 +10，傷亡與潰散減少，長官印象佳",fn:()=>{L.discipline=clamp(L.discipline+10,0,100);Object.keys(L.rel).forEach(k=>L.rel[k]=clamp(L.rel[k]+2,0,100));return "整肅軍紀、清查空額，"+st.boss.split("（")[0]+"巡營時點頭稱許。軍紀 "+Math.round(L.discipline)+"。"}},
-   {t:"🏃 與同袍競爭",d:"搶先請領裝備與表現機會：戰功 +4，但同袍關係緊張",fn:()=>{L.merit+=4;L.rival=clamp(L.rival+8,0,100);return "你在軍官會議上搶先報告訓練成果，戰功 +4。同袍看你的眼神多了幾分較勁。"}},
-   {t:"✋ 主動請纓",d:"向長官請戰先鋒：打贏戰功 ×1.7，傷亡也增加",fn:()=>{L.volunteer=true;const b=Object.keys(L.rel).find(k=>st.boss.includes(k));if(b)L.rel[b]=clamp(L.rel[b]+6,0,100);return "你向"+st.boss.split("（")[0]+"請纓打先鋒。長官：「好，"+st.name+"的先鋒就是你。」打贏戰功大增，傷亡也更重。"}}
+   {t:"🎯 嚴格訓練",d:"部隊素質 +9、軍紀 -2",fn:()=>{L.quality=clamp(L.quality+9,0,100);L.discipline=clamp(L.discipline-2,0,100);return "你帶部隊操練刺槍、射擊與夜間行軍，素質升至 "+Math.round(L.quality)+"。"}},
+   {t:"🧭 整肅軍紀",d:"軍紀 +10，長官印象佳",fn:()=>{L.discipline=clamp(L.discipline+10,0,100);Object.keys(L.rel).forEach(k=>L.rel[k]=clamp(L.rel[k]+2,0,100));return "整肅軍紀、清查空額，"+st.boss.split("（")[0]+"巡營時點頭稱許。軍紀 "+Math.round(L.discipline)+"。"}}
   ];
+  if(L.troops<ltMaxTroops()*0.98)daily.push(
+   {t:"🪖 招募補員",d:"補滿編制 "+ltMaxTroops().toLocaleString()+" 人，但抓壯丁拉低素質 -8、軍紀 -6",fn:()=>{
+     const add=ltMaxTroops()-L.troops;L.troops=ltMaxTroops();
+     L.quality=clamp(L.quality-8,0,100);L.discipline=clamp(L.discipline-6,0,100);
+     return "招募補員 "+add.toLocaleString()+" 人，編制補滿。只是新兵多是抓來的壯丁，素質降至 "+Math.round(L.quality)+"、軍紀 "+Math.round(L.discipline)+"。"}});
+  else daily.push(
+   {t:"🛌 休整養傷",d:"傷勢痊癒，軍紀 +4、素質 +2",fn:()=>{L.wounded=false;L.discipline=clamp(L.discipline+4,0,100);L.quality=clamp(L.quality+2,0,100);return "部隊休整，你的傷也養好了。軍紀 "+Math.round(L.discipline)+"、素質 "+Math.round(L.quality)+"。"}});
+  daily.push(
+   {t:"🏃 與同袍競爭",d:"戰功 +2、軍紀 -3，同袍關係緊張",fn:()=>{L.merit+=2;L.rival=clamp(L.rival+8,0,100);L.discipline=clamp(L.discipline-3,0,100);return "你在軍官會議上搶先報告訓練成果，戰功 +2。同袍看你的眼神多了幾分較勁。"}},
+   {t:"✋ 主動請纓",d:"請戰先鋒：打贏戰功 ×1.6，但傷亡更重、負傷與殉國風險大增",fn:()=>{L.volunteer=true;const b=ltBossKey(st);if(b)L.rel[b]=clamp(L.rel[b]+6,0,100);return "你向"+st.boss.split("（")[0]+"請纓打先鋒。長官：「好，"+st.name+"的先鋒就是你。」戰功大增，命也押上了。"}});
   daily.forEach(x=>{const btn=document.createElement("button");
    btn.innerHTML=x.t+"<br><span style='font-size:12px;color:var(--muted)'>"+x.d+"</span>";
    btn.onclick=()=>{const msg=x.fn();log(msg,"",st.date);L.phase="fight";ltSave();ltRender()};
    bb2.appendChild(btn)});
   return;
  }
+ if(L.stage===STAGES.length-1){ltNegDetail(st,rk,next);return}
  let html="<h2>"+st.name+"</h2><div class='muted'>"+st.date+" · "+prov[st.prov].name+"<br>長官：<b style='color:var(--gold)'>"+st.boss+"</b><br>敵將：<b style='color:#ffb0a6'>"+st.enemy+"</b><br><br>"+st.desc+"</div>";
- html+="<div class='muted' style='margin-top:10px'>你現為 <b style='color:var(--gold)'>"+rk.r+" "+rk.post+"</b>，帶兵 "+rk.troops.toLocaleString()+" 人，戰功 "+L.merit+
-  (next?"，距升"+next.r+"還差 "+Math.max(0,next.need-L.merit)+" 戰功。":"，已至軍階頂點。")+"</div>";
- html+="<div class='rel'>"+Object.entries(L.rel).map(([k,v])=>"<div>"+k+" 關係<b>"+v+"</b></div>").join("")+"</div>";
- html+="<div class='muted' style='margin-top:10px'>選擇戰術：</div><div class='btns' id='lt-btns'></div>";
+ html+="<div class='guide'>🔎 戰場線索："+st.hint+"</div>";
+ html+="<div class='muted' style='margin-top:10px'>你現為 <b style='color:var(--gold)'>"+rk.r+" "+rk.post+"</b>，兵力 "+L.troops.toLocaleString()+" / "+rk.troops.toLocaleString()+" 人，戰功 "+L.merit+
+  (next?"，距升"+next.r+"還差 "+Math.max(0,next.need-L.merit)+" 戰功（長官關係須 ≥40 才升得上去）。":"，已至軍階頂點。")+"</div>";
+ html+=ltWarnHTML()+ltRelHTML();
  box.innerHTML=html;
- const bb=$("lt-btns");
+ const bb=document.createElement("div");bb.className="btns";bb.id="lt-btns";box.appendChild(bb);
+ if(!L.scout){
+  const head=document.createElement("div");head.className="muted";head.style.marginTop="10px";
+  head.textContent="開戰前，先派尖兵摸清敵情？（成功率看部隊素質，失敗會打草驚蛇）";
+  box.insertBefore(head,bb);
+  const p=Math.round(clamp(45+L.quality*0.5,50,90));
+  const b1=document.createElement("button");
+  b1.innerHTML="🔭 派尖兵偵查<br><span style='font-size:12px;color:var(--muted)'>成功率約 "+p+"%：確認敵軍弱點戰術；失敗損兵約2%、敵軍警戒上升</span>";
+  b1.onclick=()=>ltScout(st);
+  const b2=document.createElement("button");
+  b2.innerHTML="⚔️ 不偵查，直接開戰<br><span style='font-size:12px;color:var(--muted)'>靠戰場線索自己判斷弱點</span>";
+  b2.onclick=()=>{L.scout={skip:true};log("你決定不偵查，依線索判斷敵情，直接部署。","",st.date);ltSave();ltRender()};
+  bb.appendChild(b1);bb.appendChild(b2);
+  return;
+ }
+ const head=document.createElement("div");head.className="muted";head.style.marginTop="10px";
+ head.textContent=L.scout.ok?"尖兵回報：敵軍弱點已確認（下方標示）。選擇戰術：":
+  L.scout.skip?"選擇戰術（未偵查，弱點靠自己判斷）：":"尖兵被發現，敵軍已警戒。選擇戰術：";
+ box.insertBefore(head,bb);
  TACTICS.forEach(t=>{
   const btn=document.createElement("button");
-  btn.innerHTML=t.name+"<br><span style='font-size:12px;color:var(--muted)'>"+t.desc+"</span>";
+  const locked=L.quality<30&&(t.id==="night"||t.id==="flank");
+  btn.innerHTML=t.name+(L.scout.ok&&t.id===st.weak?" ⭐敵軍弱點":"")+
+   "<br><span style='font-size:12px;color:var(--muted)'>"+t.desc+(locked?"（素質不足，無法執行）":"")+"</span>";
+  btn.disabled=locked;
   btn.onclick=()=>ltFight(t);
   bb.appendChild(btn);
  });
+}
+function ltScout(st){
+ const p=clamp(45+L.quality*0.5,50,90)/100;
+ if(Math.random()<p){
+  L.scout={ok:true};
+  const weakName=TACTICS.find(t=>t.id===st.weak).name;
+  log("尖兵摸清敵情："+st.name+"的弱點是「"+weakName+"」。","good",st.date);
+  modal("🔭 偵查成功","尖兵回報："+st.hint+"\n\n結論：這一仗用「"+weakName+"」最克敵。",[{t:"部署作戰",primary:true}]);
+ }else{
+  const loss=Math.max(1,Math.round(L.troops*0.02));
+  L.troops=Math.max(1,L.troops-loss);L.totalCas+=loss;
+  L.scout={ok:false,alert:true};
+  log("尖兵被敵軍發現，折損 "+loss+" 人，敵軍警戒上升。","bad",st.date);
+  modal("🔭 偵查失敗","尖兵被發現，折損 "+loss+" 人。敵軍加強警戒，這一仗更難打了——只能靠線索判斷。",[{t:"照打",primary:true}]);
+ }
+ ltSave();ltRender();
 }
 function ltDock(st){
  $("dock").innerHTML='<div class="orders">進度<b>'+(L.over?"完成":"第 "+(L.stage+1)+" / "+STAGES.length+" 戰")+"</b></div>"+
@@ -3045,45 +3130,27 @@ function ltDock(st){
  $("d-map").onclick=()=>{const c=LABEL_OFF[st.prov]||CENT[st.prov];view.w=520;view.h=395;
   view.x=clamp(c[0]-260,0,480);view.y=clamp(c[1]-197,0,365);applyView();toast(st.name+" · "+prov[st.prov].name)};
 }
-function ltFight(t){
- if(L.over)return;
- const st=STAGES[L.stage],rk=RANKS[L.rank];
- const relAvg=Object.values(L.rel).reduce((a,b)=>a+b,0)/4;
- const power=52+L.rank*4+(relAvg-50)*0.15+t.mod+(L.quality-50)*0.22+(L.discipline-50)*0.12+rnd(-8,8);
- const win=power>=st.power+(L.stageMods[L.stage]||0)-18+rnd(0,22);
- const cas=Math.round(rk.troops*t.cas*rnd(0.6,win?1:1.5)*(L.discipline>=65?0.8:1)*(L.volunteer?1.25:1));
- let msg="",cls="",gain=0;
- if(win){
-  L.wins++;
-  gain=Math.round(t.merit*rnd(0.85,1.3)*(L.volunteer?1.7:1)*(L.rival>=65?1.15:1));
-  L.merit+=gain;cls="good";
-  msg=st.name+"：你以「"+t.name.replace(/^\S+\s/,"")+"」擊敗"+st.enemy+"，"+st.boss.split("（")[0]+"通令嘉獎。傷亡 "+cas+" 人，戰功 +"+gain+"。";
- }else{
-  L.losses++;
-  gain=Math.round(t.merit*0.25);
-  L.merit+=gain;cls="bad";
-  msg=st.name+"："+st.enemy+"火力太猛，你部被擊退，傷亡 "+cas+" 人。"+st.boss.split("（")[0]+"：「打得勇敢，但要學會用腦。」戰功 +"+gain+"。";
-  if(Math.random()<0.45){L.wounds++;msg+=" 你負傷送醫，休養數週。";}
-  if(L.losses>=3&&L.rank>0&&Math.random()<0.5){
-   L.rank--;L.merit=Math.min(L.merit,RANKS[L.rank+1].need-8);msg+=" 屢戰不利，降為"+RANKS[L.rank].r+" "+RANKS[L.rank].post+"。";
-  }
+function ltPromote(st,bossName,newWound){
+ /* 晉升：戰功門檻＋長官關係≥40＋負傷順延；升階只補六成編制差額，不自動補滿 */
+ if(L.promoDelay||newWound)return "";
+ const bossRel=bossName?L.rel[bossName]:50;
+ let promoted=false,blocked=false;
+ while(L.rank<RANKS.length-1&&L.merit>=RANKS[L.rank+1].need){
+  if(bossRel<40){blocked=true;break}
+  const oldMax=RANKS[L.rank].troops;L.rank++;promoted=true;
+  L.troops+=Math.round((RANKS[L.rank].troops-oldMax)*0.6);
+  L.quality=clamp(L.quality-4,0,100);
  }
- /* 長官關係 */
- const bossName=Object.keys(L.rel).find(k=>st.boss.includes(k));
- if(bossName)L.rel[bossName]=clamp(L.rel[bossName]+(win?8:-4),0,100);
- log(msg,cls,st.date);
- modal((win?"🏆 大捷 · ":"💥 失利 · ")+st.name,msg,[{t:"繼續",primary:true}]);
- /* 升階 */
- let promoted=false;
- while(L.rank<RANKS.length-1&&L.merit>=RANKS[L.rank+1].need){L.rank++;promoted=true}
+ if(blocked)return " 戰功已夠升"+RANKS[L.rank+1].r+"，但"+(bossName||"長官")+"關係只有 "+bossRel+"（須≥40），只記功不升階——升遷受阻。";
  if(promoted){
   const nr=RANKS[L.rank];
-  modal("晉升！","憑"+st.name+"之功，你晉升為【"+nr.r+" "+nr.post+"】，帶兵 "+nr.troops.toLocaleString()+" 人。\n\n"+(bossName?bossName+"親自為你授階。":"長官親自為你授階。"));
-  log("晉升"+nr.r+" "+nr.post+"，帶兵 "+nr.troops.toLocaleString()+" 人。","good",st.date);
+  modal("晉升！","憑"+st.name+"之功，你晉升為【"+nr.r+" "+nr.post+"】，編制 "+nr.troops.toLocaleString()+" 人，現有兵力 "+L.troops.toLocaleString()+" 人（新編部隊只補六成，缺額要靠招募）。\n\n"+(bossName?bossName+"親自為你授階。":"長官親自為你授階。"));
+  log("晉升"+nr.r+" "+nr.post+"，兵力 "+L.troops.toLocaleString()+" / "+nr.troops.toLocaleString()+"。","good",st.date);
  }
- aiBossTalk(st,win,gain,RANKS[L.rank].r+" "+RANKS[L.rank].post);
- L.volunteer=false;L.rival=clamp(L.rival+rnd(-6,10),0,100);
- L.quality=clamp(L.quality-rnd(2,6),0,100);
+ return "";
+}
+function ltAdvance(st){
+ L.volunteer=false;L.scout=null;L.rival=clamp(L.rival+rnd(-6,10),0,100);
  L.stage++;L.phase=L.stage<STAGES.length?"daily":"fight";
  ltSave();
  if(L.stage===4&&!L.purgeDone){L.purgeDone=true;ltPurge();ltSave()}
@@ -3093,35 +3160,205 @@ function ltFight(t){
  view.w=560;view.h=426;view.x=clamp(c[0]-280,0,440);view.y=clamp(c[1]-213,0,334);applyView();
  toast("先處理營區日常，再打："+ns.name);
 }
+function ltFight(t){
+ if(L.over)return;
+ const st=STAGES[L.stage],rk=RANKS[L.rank];
+ const bossName=ltBossKey(st),bossRel=bossName?L.rel[bossName]:50;
+ const ratio=L.troops/rk.troops;
+ let mutinyMsg="",mutinyPen=0;
+ if(L.discipline<25){
+  const fled=Math.round(L.troops*0.15);
+  L.troops=Math.max(1,L.troops-fled);
+  if(bossName)L.rel[bossName]=clamp(L.rel[bossName]-12,0,100);
+  L.discipline=28;mutinyPen=8;
+  mutinyMsg="開戰前軍紀崩壞，"+fled.toLocaleString()+" 人陣前逃散，你槍斃逃兵才穩住部隊。";
+ }
+ const scoutBonus=L.scout&&L.scout.ok?3:0,alertPen=L.scout&&L.scout.alert?4:0;
+ const power=56+L.rank*3.5+(bossRel-50)*0.2+t.mod+(t.id===st.weak?11:t.id===st.bad?-8:0)
+  +(L.quality-50)*0.35+(L.discipline-50)*0.2+(ratio-1)*18+(L.volunteer?3:0)
+  +scoutBonus-alertPen-mutinyPen-(L.wounded?8:0)+rnd(-7,7);
+ const win=power>=st.power+(L.stageMods[L.stage]||0)-6+rnd(-5,5);
+ let casRate=t.cas*rnd(0.7,win?1.3:1.6)*(L.discipline>=65?0.8:L.discipline<35?1.25:1)
+  *(L.volunteer?1.35:1)*(L.quality<35?1.2:1);
+ casRate=Math.min(casRate,0.45);
+ const cas=Math.min(L.troops,Math.round(L.troops*casRate));
+ const realRate=L.troops?cas/L.troops:0;
+ L.troops-=cas;L.totalCas+=cas;
+ let msg=mutinyMsg,cls="",gain=0;
+ const weakNote=t.id===st.weak?"（正中敵軍弱點）":t.id===st.bad?"（正撞敵軍強項）":"";
+ if(win){
+  L.wins++;
+  gain=Math.max(0,Math.round(t.merit*rnd(0.85,1.2)*(L.volunteer?1.6:1)-realRate*15));
+  L.merit+=gain;cls="good";
+  msg+=st.name+"：你以「"+t.name.replace(/^\S+\s/,"")+"」"+weakNote+"擊敗"+st.enemy+"，"+st.boss.split("（")[0]+"通令嘉獎。傷亡 "+cas.toLocaleString()+" 人（現有兵力 "+L.troops.toLocaleString()+"），戰功 +"+gain+"。";
+ }else{
+  L.losses++;
+  gain=Math.max(0,Math.round(t.merit*0.15-realRate*10));
+  L.merit+=gain;cls="bad";
+  msg+=st.name+"："+st.enemy+"火力太猛，你以「"+t.name.replace(/^\S+\s/,"")+"」"+weakNote+"仍被擊退，傷亡 "+cas.toLocaleString()+" 人（現有兵力 "+L.troops.toLocaleString()+"）。"+st.boss.split("（")[0]+"：「打得勇敢，但要學會用腦。」戰功 +"+gain+"。";
+ }
+ /* 陣亡判定：單場傷亡率≥40%，或累計負傷≥3次又請纓/正面強攻戰敗 */
+ const deathRisk=(realRate>=0.40&&Math.random()<0.5)||
+  (L.wounds>=3&&(t.id==="frontal"||L.volunteer)&&!win&&Math.random()<0.35);
+ if(deathRisk){
+  L.dead=true;L.over=true;
+  msg+=" 你身先士卒，身中數彈，倒在"+st.name+"的陣地上，再也沒有起來。";
+  if(bossName)L.rel[bossName]=clamp(L.rel[bossName]+(win?10:-4),0,100);
+  log(msg,"bad",st.date);
+  modal("🕯️ 殉國 · "+st.name,msg,[{t:"看結算",primary:true,fn:()=>ltFinal()}]);
+  ltSave();ltRender();return;
+ }
+ /* 負傷：敗仗或高傷亡勝仗可能負傷，下一戰戰力下降、升遷順延 */
+ let newWound=false;
+ if((!win&&Math.random()<0.25)||(win&&(t.id==="frontal"||L.volunteer)&&realRate>0.18&&Math.random()<0.2)){
+  L.wounds++;L.wounded=true;newWound=true;
+  msg+=" 你負傷送醫，下一戰帶傷指揮、升遷順延。";
+ }else if(L.wounded&&Math.random()<0.6){L.wounded=false;msg+=" 你的舊傷在這一仗後痊癒了。"}
+ if(bossName)L.rel[bossName]=clamp(L.rel[bossName]+(win?10:-4),0,100);
+ if(!win&&L.losses>=3&&L.rank>0&&Math.random()<0.5){
+  L.rank--;L.merit=Math.min(L.merit,RANKS[L.rank+1].need-8);
+  L.troops=Math.min(L.troops,RANKS[L.rank].troops);
+  msg+=" 屢戰不利，降為"+RANKS[L.rank].r+" "+RANKS[L.rank].post+"。";
+ }
+ const promoMsg=ltPromote(st,bossName,newWound);
+ if(promoMsg)msg+=promoMsg;
+ L.promoDelay=newWound;
+ log(msg,cls,st.date);
+ modal((win?"🏆 大捷 · ":"💥 失利 · ")+st.name,msg,[{t:"繼續",primary:true}]);
+ aiBossTalk(st,win,gain,RANKS[L.rank].r+" "+RANKS[L.rank].post);
+ L.quality=clamp(L.quality-rnd(2,4)-(realRate>0.15?3:0),0,100);
+ if(realRate>0.20)L.discipline=clamp(L.discipline-5,0,100);
+ ltAdvance(st);
+}
+/* ===== 東北易幟談判（外交多段，吃軍階/戰功/關係） ===== */
+function ltNegDetail(st,rk,next){
+ const box=$("detail");
+ let html="<h2>"+st.name+"</h2><div class='muted'>"+st.date+" · "+prov[st.prov].name+"<br>長官：<b style='color:var(--gold)'>"+st.boss+"</b><br>對手：<b style='color:#ffb0a6'>"+st.enemy+"</b><br><br>"+st.desc+"</div>";
+ html+="<div class='guide'>🔎 "+st.hint+"</div>";
+ html+="<div class='muted' style='margin-top:10px'>你現為 <b style='color:var(--gold)'>"+rk.r+" "+rk.post+"</b>，戰功 "+L.merit+"，蔣中正關係 "+L.rel["蔣中正"]+
+  (next?"，距升"+next.r+"還差 "+Math.max(0,next.need-L.merit)+" 戰功。":"，已至軍階頂點。")+"</div>";
+ html+=ltRelHTML();
+ box.innerHTML=html;
+ const bb=document.createElement("div");bb.className="btns";box.appendChild(bb);
+ const head=document.createElement("div");head.className="muted";head.style.marginTop="10px";
+ if(L.negStep===0){
+  head.textContent="談判第一段：你以什麼姿態進瀋陽？";
+  box.insertBefore(head,bb);
+  const canDeal=L.rank>=6||L.rel["蔣中正"]>=65;
+  const opts=[
+   {id:"pressure",t:"💢 硬性施壓",d:"限期易幟，否則兵戎相見。聲勢強，但日方可能介入翻臉",ok:true},
+   {id:"deal",t:"🤝 利益交換",d:"承諾保留東北軍編制與張學良地位（須少將以上，或蔣中正關係≥65）",ok:canDeal},
+   {id:"righteous",t:"📜 曉以大義",d:"以民族大義勸進（戰功≥120 才有分量，否則被元老敷衍）",ok:true},
+   {id:"lowkey",t:"🕊️ 低調聯絡",d:"只做聯絡紀錄，不求主導。最安全，戰功也最少",ok:true}
+  ];
+  opts.forEach(o=>{
+   const btn=document.createElement("button");
+   btn.innerHTML=o.t+"<br><span style='font-size:12px;color:var(--muted)'>"+o.d+(o.ok?"":"（資格不足，元老不會理你）")+"</span>";
+   btn.disabled=!o.ok;
+   btn.onclick=()=>ltNegotiate1(o.id);
+   bb.appendChild(btn);
+  });
+ }else{
+  head.textContent="談判第二段：張作相、湯玉麟等元老反對，日方領事也放話施壓。你怎麼應對？";
+  box.insertBefore(head,bb);
+  const canAsk=L.rel["蔣中正"]>=60;
+  const opts=[
+   {id:"insist",t:"🧱 堅持到底",d:"不退讓，賭張學良本人想易幟",ok:true},
+   {id:"concede",t:"🎁 讓步保留編制",d:"東北軍全體保留、軍餉照發，換元老點頭",ok:true},
+   {id:"askboss",t:"📞 請總司令親自出面",d:"蔣中正親電張學良（須蔣中正關係≥60）",ok:canAsk}
+  ];
+  opts.forEach(o=>{
+   const btn=document.createElement("button");
+   btn.innerHTML=o.t+"<br><span style='font-size:12px;color:var(--muted)'>"+o.d+(o.ok?"":"（關係不足，總司令不會為你出面）")+"</span>";
+   btn.disabled=!o.ok;
+   btn.onclick=()=>ltNegotiate2(o.id);
+   bb.appendChild(btn);
+  });
+ }
+}
+function ltNegotiate1(id){
+ const st=STAGES[L.stage];
+ L.negChoice=id;L.negStep=1;
+ let score=L.rank*6+L.merit/8+L.rel["蔣中正"]*0.3+L.quality*0.1+rnd(-8,8);
+ if(id==="pressure")score+=10;
+ else if(id==="deal")score+=14;
+ else if(id==="righteous")score+=L.merit>=120?8:-6;
+ L.negScore=score;
+ const names={pressure:"硬性施壓",deal:"利益交換",righteous:"曉以大義",lowkey:"低調聯絡"};
+ log("瀋陽談判：你以「"+names[id]+"」開場，張學良不置可否，元老們臉色各異。","",st.date);
+ ltSave();ltRender();
+}
+function ltNegotiate2(id){
+ const st=STAGES[L.stage];
+ let score=L.negScore;
+ if(id==="insist")score+=L.negChoice==="pressure"?2:6;
+ else if(id==="concede")score+=8;
+ else if(id==="askboss")score+=10;
+ if(L.negChoice==="pressure"&&Math.random()<0.3)score-=12; /* 日方介入翻臉 */
+ let gain=0,result="",msg="";
+ if(score>=92){result="大成功";gain=30;L.wins++;
+  msg="張學良當場拍板：東北易幟，通電全國。你主導談判的消息傳回南京，總司令親自嘉獎。戰功 +30。";}
+ else if(score>=80){result="成功";gain=20;L.wins++;
+  msg="幾番折衝，張學良同意易幟，元老們默認。你在談判桌上的表現，長官都看在眼裡。戰功 +20。";}
+ else if(score>=66){result="僵持";gain=10;
+  msg="談判僵持數日，最後靠總司令與張學良直接通電才定案。你跑前跑後，沒有功勞也有苦勞。戰功 +10。";}
+ else{result="破裂";gain=4;L.losses++;
+  msg="元老翻臉、日方施壓，你被請出瀋陽。易幟靠的是大勢與總司令親自交涉，與你無關。戰功 +4。";}
+ L.negResult=result;L.merit+=gain;
+ L.rel["蔣中正"]=clamp(L.rel["蔣中正"]+(result==="大成功"||result==="成功"?8:result==="僵持"?2:-4),0,100);
+ const promoMsg=ltPromote(st,"蔣中正",false);
+ if(promoMsg)msg+=promoMsg;
+ log("東北易幟談判"+result+"："+msg,result==="破裂"?"bad":"good",st.date);
+ modal("🕊️ 談判"+result+" · 東北易幟",msg,[{t:"看結算",primary:true}]);
+ aiBossTalk(st,result==="大成功"||result==="成功",gain,RANKS[L.rank].r+" "+RANKS[L.rank].post);
+ ltAdvance(st);
+}
 function ltPurge(){
  modal("清黨抉擇 · 1927 年 4 月",
   "蔣中正發動清黨，汪精衛在武漢與之決裂。葉挺的部隊被盯上，何應欽、白崇禧、李宗仁都通電擁蔣。你是黃埔出身，站哪邊？",
-  [{t:"跟隨蔣中正清黨（何應欽/白崇禧/李宗仁 +12，葉挺 -25）",primary:true,fn:()=>{
-     L.rel["何應欽"]=clamp(L.rel["何應欽"]+12,0,100);L.rel["白崇禧"]=clamp(L.rel["白崇禧"]+12,0,100);
-     L.rel["李宗仁"]=clamp(L.rel["李宗仁"]+12,0,100);L.rel["葉挺"]=clamp(L.rel["葉挺"]-25,0,100);
+  [{t:"跟隨蔣中正清黨（何應欽/白崇禧/李宗仁 +8，葉挺 -25，軍紀 +5）",primary:true,fn:()=>{
+     L.rel["何應欽"]=clamp(L.rel["何應欽"]+8,0,100);L.rel["白崇禧"]=clamp(L.rel["白崇禧"]+8,0,100);
+     L.rel["李宗仁"]=clamp(L.rel["李宗仁"]+8,0,100);L.rel["葉挺"]=clamp(L.rel["葉挺"]-25,0,100);
+     L.discipline=clamp(L.discipline+5,0,100);
      L.purgeChoice="qingdang";log("清黨之後，你被調入何應欽第一軍系統，仕途看漲。只是再也沒見過葉挺團長。","","1927/4");ltSave();ltRender();}},
-   {t:"保持中立，只管打仗（各方 -3）",fn:()=>{
+   {t:"保持中立，只管打仗（各方 -3，部隊素質 +4）",fn:()=>{
      Object.keys(L.rel).forEach(k=>L.rel[k]=clamp(L.rel[k]-3,0,100));
+     L.quality=clamp(L.quality+4,0,100);
      L.purgeChoice="neutral";log("你埋頭整訓部隊，兩邊都不靠。長官們覺得你「不識時務」，但也挑不出錯。","","1927/4");ltSave();ltRender();}},
    {t:"同情左派，暗中掩護同志（葉挺 +15，何應欽 -15，有降職風險）",fn:()=>{
      L.rel["葉挺"]=clamp(L.rel["葉挺"]+15,0,100);L.rel["何應欽"]=clamp(L.rel["何應欽"]-15,0,100);
      L.purgeChoice="left";
-     if(Math.random()<0.4&&L.rank>0){L.rank--;L.merit=Math.min(L.merit,RANKS[L.rank+1].need-8);log("掩護同志的事被查到，你被降為"+RANKS[L.rank].r+" "+RANKS[L.rank].post+"，調離主力。","bad","1927/4");}
+     if(Math.random()<0.4&&L.rank>0){L.rank--;L.merit=Math.min(L.merit,RANKS[L.rank+1].need-8);
+       L.troops=Math.min(L.troops,RANKS[L.rank].troops);
+       log("掩護同志的事被查到，你被降為"+RANKS[L.rank].r+" "+RANKS[L.rank].post+"，調離主力。","bad","1927/4");}
      else log("你暗中放走了幾位同志，無人知曉。葉挺託人帶話：謝謝。","","1927/4");
      ltSave();ltRender();}}]);
 }
 function ltTitle(){
  const rk=RANKS[L.rank];
- if(L.rank>=8)return "【北伐名將】上將軍長——從少尉排長到軍長，你的名字寫進了北伐戰史。";
+ if(L.dead)return "【殉國】"+rk.r+" "+rk.post+"——你倒在北伐的路上。部隊為你立了碑，名字刻在汀泗橋畔。";
+ if(L.rank>=8)return "【北伐名將】上將軍長——從少尉排長到軍長，你的名字寫進了北伐戰史。這是極少數人走完的路。";
  if(L.rank>=6)return "【"+rk.r+" "+rk.post+"】獨當一面的將領，黃埔同學中出類拔萃。";
  if(L.rank>=4)return "【"+rk.r+" "+rk.post+"】中堅軍官，北伐的功勞簿上有你一筆。";
- if(L.rank>=2)return "【"+rk.r+" "+rk.post+"】基層骨幹，仗打得踏實，升遷差了點運氣。";
+ if(L.rank>=2)return "【"+rk.r+" "+rk.post+"】基層骨幹，仗打得踏實，升遷差了點運氣或關係。";
  return "【"+rk.r+" "+rk.post+"】九死一生活到統一，雖未飛黃騰達，也對得起這身軍裝。";
 }
 function ltFinal(){
+ const st=STAGES[Math.min(L.stage,STAGES.length-1)];
+ const summary="你的軍旅：少尉排長 → "+RANKS[L.rank].r+" "+RANKS[L.rank].post+
+  "\n戰績 "+L.wins+" 勝 "+L.losses+" 敗，戰功 "+L.merit+"，負傷 "+L.wounds+" 次，累計傷亡 "+L.totalCas.toLocaleString()+" 人，現有兵力 "+L.troops.toLocaleString()+" / "+ltMaxTroops().toLocaleString()+
+  "，部隊素質 "+Math.round(L.quality)+"、軍紀 "+Math.round(L.discipline)+"。\n\n"+ltTitle()+
+  (L.purgeChoice==="left"?"\n清黨那年你掩護過同志——這段往事，將在日後某個年代再次找上你。":L.purgeChoice==="qingdang"?"\n清黨之後你仕途順遂，只是偶爾想起葉挺團長。":"");
+ if(L.dead){
+  modal("🕯️ 殉國 · "+st.name+" 【為國捐軀】",
+   "北伐還在繼續，你的軍旅停在了"+st.date+"。\n\n"+summary,
+   [{t:"再從少尉打起",primary:true,fn:()=>startLt(true)},{t:"換總司令模式",fn:()=>startCmd(false)}]);
+  return;
+ }
  const ending=L.losses>=6?"【屢敗屢戰】":L.purgeChoice==="left"?"【暗流中的軍官】":L.rank>=7?"【北伐名將】":"【統一的見證者】";
  modal("1928 年 12 月 · 東北易幟 "+ending,
-  "張學良通電全國，東北易幟，青天白日滿地紅旗插遍全國。北伐成功，全國統一。\n\n你的軍旅：少尉排長 → "+RANKS[L.rank].r+" "+RANKS[L.rank].post+"\n戰績 "+L.wins+" 勝 "+L.losses+" 敗，戰功 "+L.merit+"，負傷 "+L.wounds+" 次，部隊素質 "+Math.round(L.quality)+"、軍紀 "+Math.round(L.discipline)+"。\n\n"+ltTitle()+(L.purgeChoice==="left"?"\n清黨那年你掩護過同志——這段往事，將在日後某個年代再次找上你。":L.purgeChoice==="qingdang"?"\n清黨之後你仕途順遂，只是偶爾想起葉挺團長。":""),
+  "張學良通電全國，東北易幟，青天白日滿地紅旗插遍全國。北伐成功，全國統一。"+
+  (L.negResult?"\n談判結果："+L.negResult+"。":"")+"\n\n"+summary,
   [{t:"再從少尉打起",primary:true,fn:()=>startLt(true)},{t:"換總司令模式",fn:()=>startCmd(false)}]);
 }
 function startLt(fresh){
@@ -3130,7 +3367,7 @@ function startLt(fresh){
  const isNewLt=fresh||!ltLoad();
  if(isNewLt){ltNew();ltSave()}
  if(isNewLt)modal("新手引導 · 少尉的第一戰",
-  "排長，這樣打：\n\n1️⃣ 每場戰役先看長官與敵將，再選戰術：正面強攻戰功高傷亡重，側翼包抄勝算高，夜襲奇功，死守待援最穩。\n2️⃣ 戰役之間有營區日常：訓練、軍紀、同袍競爭、請纓，影響下一戰。\n3️⃣ 戰功夠了自動晉升，從少尉一路爬到上將軍長；敗仗受傷，屢敗降職。\n4️⃣ 長官關係與清黨抉擇影響仕途。右上「？ 說明」可查完整玩法。",
+  "排長，這樣打：\n\n1️⃣ 每場戰役先看戰場線索，可派尖兵偵查確認敵軍弱點，再選戰術克制。打錯戰術、正撞強項，傷亡會很慘。\n2️⃣ 傷亡真的扣兵，不自動補滿；營區日常可招募補員，但抓壯丁拉低素質與軍紀。軍紀太低會逃兵，素質太低打不了夜襲與包抄。\n3️⃣ 請纓戰功高，但傷亡、負傷、殉國風險都大。負傷下一戰戰力下降、升遷順延。\n4️⃣ 升階要戰功＋長官關係（≥40），上將是極少數人走完的路。最後一關東北易幟是談判，吃軍階與關係。",
   [{t:"知道了，打汀泗橋！",primary:true}]);
  ltRender();
  const st=STAGES[Math.min(L.stage,STAGES.length-1)],c=LABEL_OFF[st.prov]||CENT[st.prov];
