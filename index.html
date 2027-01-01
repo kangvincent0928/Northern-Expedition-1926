@@ -49,7 +49,7 @@ button.primary{background:linear-gradient(180deg,#b98a2e,#8f671c);border-color:#
 #log b{color:var(--gold)}#log .good{color:#9fe6b0}#log .bad{color:#ffb0a6}
 #dock{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:8px;align-items:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(8,16,32,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
 #dock .orders{font-size:12px;color:var(--muted);white-space:nowrap}#dock .orders b{display:block;color:var(--gold);font-size:16px}
-#dock button{flex:1}
+#dock button{flex:1;white-space:nowrap;padding:8px 4px;font-size:13.5px}
 #toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(16px);background:#1d2f4f;border:1px solid var(--gold);color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:40;max-width:92vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%)}
 .overlay{position:fixed;inset:0;z-index:50;background:rgba(4,9,18,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
@@ -72,12 +72,25 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:6px 12px 18px
 .adv{display:grid;gap:6px;margin-top:8px}
 .adv div{background:rgba(255,255,255,.05);border-radius:10px;padding:7px 10px;font-size:13px}
 .adv b{color:var(--gold)}
+.ai-input{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0a1628;color:var(--text);font:inherit;margin:8px 0}
+.ai-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0;font-size:14px}
 .guide{border:1px solid var(--gold);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:13px;line-height:1.7;background:rgba(236,189,85,.08)}.topbtns button{min-height:36px;padding:6px 12px;font-size:13px}
+.overlay.show{animation:fade .25s}.overlay.show .sheet{animation:rise .28s}
+@keyframes fade{from{opacity:0}}@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+#log div:first-child{animation:rise .35s}
+.far .pgen,.far .pnum{display:none}.far .plabel{font-size:25px}
+#close{display:none}
+@media(max-width:899px){
+ body.cmd #detail.open{position:fixed;left:8px;right:8px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:19;max-height:48vh;overflow:auto;margin:0;box-shadow:0 -10px 40px rgba(0,0,0,.6);animation:rise .3s}
+ body.cmd #detail.open #close{display:block;float:right;width:36px;min-height:36px;padding:0}
+ body.lt #side{display:contents}body.lt #detail{order:-1;margin:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <header>
 <h1>北伐 <span class="yr">1926</span>｜統一兵推</h1>
 <div class="sub" id="subtitle"></div>
-<div class="topbtns"><button id="btn-mode">⇄ 切換模式</button><button id="btn-help">？ 說明</button><button id="btn-staff">🧭 參謀會議</button><button id="btn-edict">📜 親令</button><button id="btn-reset">↺ 重新開局</button></div>
+<div class="topbtns"><button id="btn-mode">⇄ 切換模式</button><button id="btn-help">？ 說明</button><button id="btn-staff">🧭 參謀會議</button><button id="btn-edict">📜 親令</button><button id="btn-ai">🤖 AI</button><button id="btn-reset">↺ 重新開局</button></div>
 <div class="stats" id="stats"></div>
 <div class="bar"><i id="progress"></i></div>
 </header>
@@ -93,7 +106,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:6px 12px 18px
 <div class="muted" style="margin-top:8px">進度自動存在這個瀏覽器。地圖為真實省份邊界，依 1926 年省制標示（直隸、綏遠、察哈爾、熱河）。</div></section>
 </div>
 </main>
-<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟</footer>
+<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v4 AI 參謀層</footer>
 <nav id="dock"></nav>
 <div id="toast"></div>
 <div class="overlay" id="modal"><div class="sheet"><h2 id="m-title"></h2><p id="m-body"></p><div class="btns" id="m-btns"></div></div></div>
@@ -101,6 +114,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:6px 12px 18px
 <h2>北伐 1926</h2>
 <p>1926 年 7 月，國民革命軍自廣州誓師北伐。敵軍總兵力數倍於你，卻各懷鬼胎、互不救援——逐個擊破、策反易幟，才是北伐成功的關鍵。</p>
 <p><b>怎麼玩（30 秒上手）</b>：點地圖上的省份看守將與勝算 → 用每月 3 道軍令進攻／策反／宣傳／休整 → 看參謀提案，批准、減半或否決 → 關鍵時刻下親令（耗威望）。1928 年底前統一全國獲勝；拖太久或惹怒日本，結局會不一樣。</p>
+<p><b>🤖 v4 AI 層（選用）</b>：點上方「🤖 AI」填你自己的 Gemini API Key，參謀提案、敵將電文、本月頭條、少尉版長官訓話會由 AI 依戰局即時生成。沒填 Key 完全照舊玩內建劇本；AI 只寫台詞與提案文字，勝負與數值仍由遊戲規則決定。</p>
 <div class="modecards">
 <button class="modecard" id="pick-cmd"><h3>🎖 總司令</h3><p>你是蔣中正，參謀長白崇禧。逐個擊破吳佩孚、孫傳芳、張作霖，策反易幟。管資源、派將領、應付日蘇英美，1928 年底前統一全國——結局不只一種。</p></button>
 <button class="modecard" id="pick-help"><h3>？ 先看完整介紹</h3><p>背景、兩種模式玩法、勝利條件、資源與操作說明。新手建議先看一遍（約 1 分鐘）。</p></button>
@@ -124,6 +138,14 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:6px 12px 18px
 <li>你是黃埔軍官，從少尉排長打 10 場歷史戰役（汀泗橋→東北易幟），每場選戰術：正面強攻／側翼包抄／夜襲／死守待援。</li>
 <li>戰功升階至少將、中將、上將軍長；敗仗受傷、屢敗降職。戰役之間有營區日常（訓練／軍紀／同袍競爭／請纓），長官關係與清黨抉擇影響仕途。</li>
 </ul>
+<h3>🤖 AI 層（v4，選用）</h3>
+<ul>
+<li><b>怎麼開</b>：點畫面最上方「🤖 AI」，貼上你自己的 Gemini API Key（與生化複習網站同一把即可），存好就生效；可隨時關閉 AI 開關或清除 Key。</li>
+<li><b>Key 存放</b>：Key 只存你這台裝置的瀏覽器（localStorage），不上傳任何伺服器；呼叫時直接由你的瀏覽器送往 Google Gemini。換裝置要重新填。</li>
+<li><b>沒 Key 照舊</b>：不填 Key、關掉開關、或 AI 連不上時，全部自動用內建劇本，遊戲照常進行，不會卡住。</li>
+<li><b>AI 做什麼</b>：總司令模式的每月參謀提案（標「🤖 AI 參謀」）、攻下省份或策反成功後的敵將電文、每月報紙頭條；少尉模式每場戰役後的長官訓話。</li>
+<li><b>AI 不做什麼</b>：AI 只寫台詞與提案文字，並在既有選項（進攻／策反／宣傳／休整／籌款／外交）中挑一個；所有效果數值、勝算、戰功與升階都由遊戲規則決定，AI 改不了。提案不合規則會被整份丟棄、改用內建提案。</li>
+</ul>
 <h3>操作小提示</h3>
 <ul>
 <li>地圖可拖曳、雙指縮放；右上 ＋／－／⤢ 也可縮放回全圖。輕點省份開詳情。</li>
@@ -132,6 +154,20 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:6px 12px 18px
 </ul>
 <div class="btns"><button class="primary" id="help-close">知道了，開始北伐</button></div>
 </div></div>
+<div class="overlay" id="ai-settings"><div class="sheet">
+<h2>🤖 AI 設定（v4）</h2>
+<p>填你自己的 Gemini API Key，參謀提案、敵將電文、本月頭條與少尉版長官訓話會由 AI 依當前戰局生成。</p>
+<p>Key 只存你這台裝置的瀏覽器（localStorage），不上傳伺服器；沒填 Key 完全照舊玩內建劇本。AI 只寫台詞與提案文字，數值由遊戲規則決定；AI 連不上時自動用內建劇本，不會卡住遊戲。</p>
+<label for="ai-key" style="font-size:14px">Gemini API Key</label>
+<input class="ai-input" id="ai-key" type="password" autocomplete="off" placeholder="貼上你的 Gemini API Key">
+<div class="ai-row"><label><input type="checkbox" id="ai-show"> 顯示 Key</label>
+<label><input type="checkbox" id="ai-on"> 啟用 AI</label></div>
+<div class="muted" id="ai-status"></div>
+<div class="btns">
+<button class="primary" id="ai-save">儲存</button>
+<button id="ai-clear">清除 Key</button>
+<button id="ai-close">關閉</button>
+</div></div></div>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -195,7 +231,7 @@ const PDATA=[
 ["henan","河南","wu",8,["hebei","shanxi","shaanxi","hubei","anhui","shandong"]],
 ["sichuan","四川","local",7,["xizang","qinghai","gansu","shaanxi","hubei","hunan","guizhou","yunnan"]],
 ["hubei","湖北","wu",10,["henan","shaanxi","sichuan","hunan","jiangxi","anhui"]],
-["anhui","安徽","sun",6,["henan","shandong","jiangsu","zhejiang","jiangxi","hubei","henan"]],
+["anhui","安徽","sun",6,["henan","shandong","jiangsu","zhejiang","jiangxi","hubei"]],
 ["jiangsu","江蘇","sun",10,["shandong","anhui","zhejiang"]],
 ["hunan","湖南","tang",7,["hubei","sichuan","guizhou","guangxi","guangdong","jiangxi"]],
 ["jiangxi","江西","sun",6,["hubei","anhui","zhejiang","fujian","guangdong","hunan"]],
@@ -217,7 +253,8 @@ const NS="http://www.w3.org/2000/svg";
 let view={x:0,y:0,w:1000,h:760};
 function applyView(){const m=$("map");m.setAttribute("viewBox",view.x+" "+view.y+" "+view.w+" "+view.h);
  /* 全圖時允許頁面上下捲動（手機滑過地圖不會卡住），放大後才攔截拖曳 */
- m.style.touchAction=view.w>=999?"pan-y pinch-zoom":"none"}
+ m.style.touchAction=view.w>=999?"pan-y pinch-zoom":"none";
+ m.classList.toggle("far",(m.clientWidth||innerWidth)/view.w<.62)}
 function zoom(f,cx,cy){
  const nw=clamp(view.w*f,260,1000),nh=nw*0.76;
  cx=cx==null?view.x+view.w/2:cx; cy=cy==null?view.y+view.h/2:cy;
@@ -317,15 +354,18 @@ $("z-fit").onclick=()=>{view={x:0,y:0,w:1000,h:760};applyView()};
 /* ===== 共用 UI ===== */
 let MODE=null,toastTimer;
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2600)}
+function escHtml(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
 function log(msg,cls,dateStr){
  const d=document.createElement("div");if(cls)d.className=cls;
- d.innerHTML="<b>"+dateStr+"</b> "+msg;$("log").prepend(d);
+ const b=document.createElement("b");b.textContent=dateStr;
+ d.appendChild(b);d.appendChild(document.createTextNode(" "+msg));$("log").prepend(d);
 }
 let modalQueue=[];
 function modal(title,body,btns){modalQueue.push({title,body,btns});if(modalQueue.length===1)showModal()}
 function showModal(){
  const m=modalQueue[0];if(!m){$("modal").classList.remove("show");return}
  $("m-title").textContent=m.title;$("m-body").textContent=m.body;
+ try{if(m.title.indexOf("參謀會議")>=0&&S&&S.proposal)renderProposalModal(S.proposal)}catch(e){} /* AI 已替換時顯示最新提案，避免看 A 案決 B 案 */
  const box=$("m-btns");box.innerHTML="";
  (m.btns&&m.btns.length?m.btns:[{t:"知道了"}]).forEach(b=>{
   const btn=document.createElement("button");btn.textContent=b.t;if(b.primary)btn.className="primary";
@@ -341,11 +381,147 @@ function legendHTML(facs){
 function paintMap(colorOf,genOf,numOf,clsOf){
  document.querySelectorAll(".prov").forEach(el=>{
   const id=el.dataset.id;
-  el.setAttribute("fill",colorOf(id));
+  el.style.fill=colorOf(id);
   el.setAttribute("class","prov"+(clsOf(id)?" "+clsOf(id):""));
  });
  document.querySelectorAll("[data-gen]").forEach(el=>{el.textContent=genOf(el.dataset.gen)||""});
  document.querySelectorAll("[data-num]").forEach(el=>{el.textContent=numOf(el.dataset.num)||""});
+}
+
+/* ===== v4 AI 層（玩家自備 Gemini Key；沒 Key / 失敗一律內建劇本） =====
+   安全原則：AI 只產文字與白名單內的選擇；效果數值全走既有 decideProposal 等邏輯。
+   AI 文字一律經 log()/textContent 純文字插入，永不 innerHTML 直插。 */
+const AI_KEY_LS="northern1926_gemini_key",AI_ON_LS="northern1926_ai_on";
+const AI_TYPES=["attack","persuade","propaganda","rest","finance","diplomacy"];
+const AI_PERSUADABLE=["tang","li","feng","yan","local","zhang","wu","sun"];
+function aiGetKey(){try{return (localStorage.getItem(AI_KEY_LS)||"").trim()}catch(e){return ""}}
+function aiIsOn(){try{return localStorage.getItem(AI_ON_LS)!=="0"}catch(e){return true}}
+function aiAvailable(){return aiIsOn()&&!!aiGetKey()}
+let aiFailToastAt=0;
+function aiFailToast(){const now=Date.now();if(now-aiFailToastAt>60000){aiFailToastAt=now;toast("AI 連不上，本月用內建參謀")}}
+async function callGemini(prompt){
+ const key=aiGetKey();if(!key||!aiIsOn())throw new Error("ai-off");
+ const ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+ const timer=ctrl?setTimeout(()=>{try{ctrl.abort()}catch(e){}},15000):null;
+ try{
+  const res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key="+encodeURIComponent(key),{
+   method:"POST",headers:{"Content-Type":"application/json"},
+   signal:ctrl?ctrl.signal:undefined,
+   body:JSON.stringify({contents:[{parts:[{text:prompt}]}],
+    generationConfig:{temperature:0.8,maxOutputTokens:700}})});
+  if(!res.ok)throw new Error("http-"+res.status);
+  const data=await res.json();
+  const parts=(((data.candidates||[])[0]||{}).content||{}).parts||[];
+  const text=parts.map(x=>x.text||"").join("").trim();
+  if(!text)throw new Error("empty");
+  return text;
+ }finally{if(timer)clearTimeout(timer)}
+}
+function aiClip(t,max){t=String(t==null?"":t).trim();return t.length>max?t.slice(0,max):t}
+/* 白名單驗證：任何欄位不合法整份丟棄（回 null），呼叫端 fallback 內建提案 */
+function validateAiProposal(o){
+ try{
+  if(!o||typeof o!=="object"||Array.isArray(o))return null;
+  if(!ADV_NAMES.includes(o.advisor))return null;
+  if(!AI_TYPES.includes(o.type))return null;
+  const title=aiClip(o.title,60),body=aiClip(o.body,600),dissent=aiClip(o.dissent,300);
+  if(!title||!body)return null;
+  const pr={advisor:o.advisor,type:o.type,title:title,body:body,
+   dissent:dissent||"（其他顧問無異議）",ai:true};
+  if(o.type==="attack"||o.type==="propaganda"){
+   const p=prov[o.target];if(!p||!attackable(p))return null;pr.target=p.id;
+  }else if(o.type==="persuade"){
+   const p=prov[o.target];if(!p||!AI_PERSUADABLE.includes(p.fac)||!canPersuade(p))return null;
+   if(!Object.values(prov).some(x=>x.fac===p.fac))return null;
+   pr.target=p.id;pr.fac=p.fac;
+  }else if(o.type==="diplomacy"){
+   if(!["jp","su","west"].includes(o.dip))return null;pr.dip=o.dip;
+  }
+  pr.quality=advQuality(pr.advisor);pr.month=S.y+"/"+S.m;
+  return pr;
+ }catch(e){return null}
+}
+function aiSituation(){
+ const atk=Object.values(prov).filter(p=>attackable(p))
+  .map(p=>p.id+"="+p.name+"（守將"+p.defender+"，"+FACTIONS[p.fac].leader+"部，勝算約"+Math.round(winChance(p)*100)+"%）").join("；")||"無";
+ const per=AI_PERSUADABLE.filter(persuadeTarget)
+  .map(f=>{const tp=persuadeTarget(f);
+   return tp.id+"="+tp.name+"（可策反"+(PERSUADE_NAMES[f]||FACTIONS[f].leader)+"）"}).join("；")||"無";
+ return "時間 "+S.y+"年"+S.m+"月；我方已統一 "+unified()+"/"+UNIFY_IDS.length+" 省，總兵力約 "+totalTroops().toFixed(0)+" 萬，主將 "+S.general+
+  "；軍費 "+Math.round(S.funds)+"、彈藥 "+Math.round(S.ammo)+"、糧草 "+Math.round(S.food)+"、政治點 "+S.pol+"、民心 "+Math.round(S.morale)+"、威望 "+Math.round(S.prestige||62)+
+  "、蘇聯援助 "+(S.soviet?Math.round(S.sovietAid):"已斷絕")+
+  "；外交 日本 "+Math.round(S.dip.jp)+"、蘇聯 "+Math.round(S.dip.su)+"、英美 "+Math.round(S.dip.west)+
+  "；顧問信任 "+ADV_NAMES.map(n=>n+" "+Math.round(S.advTrust[n])).join("、")+
+  "。可進攻/宣傳省份（target 只能填等號前的 id）："+atk+
+  "。可策反（target 只能填等號前的 id）："+per+"。";
+}
+/* 非同步提案策略：先用內建提案確保可玩，AI 在背景生成；
+   回來時若該月提案尚未決策才替換。提案視窗正開著時同步刷新視窗內容、
+   短暫鎖住按鈕 1.5 秒並 toast 提醒重看，避免誤按到剛換上的提案。 */
+let aiProposalSeq=0;
+function scheduleAiProposal(builtin){
+ if(!aiAvailable()||!S||S.over)return;
+ const seq=++aiProposalSeq,month=S.y+"/"+S.m,builtinId=builtin&&builtin._id;
+ const prompt="你是歷史兵推遊戲《北伐1926》的參謀系統。依局勢，以五位顧問之一的口吻提出本月提案。"+
+  "顧問：白崇禧（參謀長，穩打奇謀）、加倫（蘇聯顧問，主速進）、鄧演達（政治部主任，宣傳策反）、宋子文（財政，籌款）、顧維鈞（外交，周旋日蘇英美）。"+
+  "局勢："+aiSituation()+
+  "只回一個 JSON 物件，不要 markdown、不要其他文字，格式："+
+  '{"advisor":"五位顧問之一","type":"attack|persuade|propaganda|rest|finance|diplomacy 之一","target":"省份id（attack/persuade/propaganda 必填，且只能用局勢中列出的 id；rest/finance 省略）","dip":"jp|su|west（只有 diplomacy 填）","title":"提案標題，20字內","body":"顧問發言，含其姓名開頭，150字內，繁體中文，1926年口吻","dissent":"另一位顧問的異議，60字內"}'+
+  "依局勢挑最合理的一項：資源吃緊就 rest/finance，日本態度低就 diplomacy jp，可策反且划算就 persuade。不要捏造局勢外的省份或數字。";
+ callGemini(prompt).then(text=>{
+  if(seq!==aiProposalSeq||!S||S.over)return;
+  if(!S.proposal||S.proposal._id!==builtinId||S.proposal.month!==month)return; /* 已決策或已換月，不替換 */
+  let obj=null;try{obj=JSON.parse(text.replace(/^```(?:json)?\s*/i,"").replace(/```\s*$/,""))}catch(e){return}
+  const pr=validateAiProposal(obj);if(!pr)return; /* 不合法整份丟棄，保留內建 */
+  pr._id=builtinId;S.proposal=pr;cmdSave();
+  if($("modal").classList.contains("show")&&$("m-title").textContent.indexOf("參謀會議")>=0){
+   renderProposalModal(pr);
+   const btns=$("m-btns").querySelectorAll("button");
+   btns.forEach(b=>b.disabled=true);
+   setTimeout(()=>btns.forEach(b=>b.disabled=false),1500);
+   toast("🤖 AI 參謀提案已到，請重新看一眼再決策");
+  }else{
+   toast("🤖 AI 參謀提案已到，點「參謀」查看");
+   if(MODE==="cmd")cmdRender();
+  }
+ }).catch(()=>{if(seq===aiProposalSeq)aiFailToast()});
+}
+function aiEnemyLetter(fac,place,kind){
+ if(!aiAvailable()||!FACTIONS[fac]||fac==="nra"||fac==="japan")return;
+ const leader=FACTIONS[fac].leader,month=S.y+"/"+S.m;
+ const prompt="你是1926-1928年北伐戰爭中的軍閥領袖"+leader+"（"+FACTIONS[fac].name+"）。"+
+  (kind==="persuade"?"你的部隊剛宣布易幟歸順國民政府（"+place+"）。":"北伐軍剛攻下你的"+place+"。")+
+  "當前局勢："+aiSituation()+
+  "以"+leader+"的口吻寫一段反應電文，2-4句，繁體中文，符合其性格（吳佩孚驕傲、孫傳芳圓滑、張作霖粗豪、唐生智反覆、馮玉祥務實、閻錫山精算、李宗仁沉穩）。只回電文本身，不要標題、不要解釋，120字內。";
+ callGemini(prompt).then(t=>{log("🤖 敵將電文（"+leader+"）："+aiClip(t,300),"",month)})
+  .catch(()=>{});
+}
+function aiMonthlyHeadline(){
+ if(!aiAvailable()||!S||S.over)return;
+ const month=S.y+"/"+S.m;
+ const prompt="你是1926-1928年中國報紙的編輯。依局勢寫一句本月頭條（報紙大標題風格，繁體中文，40字內，可帶副題一句）。"+
+  "局勢："+aiSituation()+"只回頭條本身，不要引號、不要解釋。";
+ callGemini(prompt).then(t=>{log("🤖 本月頭條："+aiClip(t,160),"good",month)})
+  .catch(()=>{});
+}
+function aiBossTalk(stage,win,gain,rankName){
+ if(!aiAvailable())return;
+ const boss=stage.boss,date=stage.date;
+ const prompt="你是北伐戰爭中的長官"+boss+"。你的部下剛打完「"+stage.name+"」（"+date+"，敵將"+stage.enemy+"），結果"+(win?"獲勝":"敗退")+
+  "，戰功 +"+gain+"，現為"+rankName+"。以長官口吻訓話2-3句，繁體中文，嚴厲或嘉勉依表現，符合該將領性格。只回訓話本身，100字內，不要標題。";
+ callGemini(prompt).then(t=>{log("🤖 長官訓話（"+boss.split("（")[0]+"）："+aiClip(t,260),win?"good":"",date)})
+  .catch(()=>{});
+}
+function aiStatusText(){
+ const k=aiGetKey();
+ return k?("目前狀態：已儲存 Key（••••"+k.slice(-4)+"），AI "+(aiIsOn()?"開啟":"關閉")+"。")
+        :"目前狀態：尚未填 Key，使用內建劇本。";
+}
+function openAiSettings(){
+ try{$("ai-key").value=aiGetKey()}catch(e){}
+ $("ai-key").type="password";$("ai-show").checked=false;
+ $("ai-on").checked=aiIsOn();$("ai-status").textContent=aiStatusText();
+ $("ai-settings").classList.add("show");
 }
 /* ===== 總司令模式 ===== */
 let S=null;
@@ -375,11 +551,20 @@ function myProvs(){return Object.values(prov).filter(p=>p.fac==="nra")}
 function totalTroops(){return myProvs().reduce((s,p)=>s+p.troops,0)}
 function unified(){return UNIFY_IDS.filter(id=>prov[id].fac==="nra").length}
 function attackable(p){return p.fac!=="nra"&&p.fac!=="japan"&&p.adj.some(id=>prov[id].fac==="nra")}
-function cmdSave(){try{localStorage.setItem(CMD_KEY,JSON.stringify({S,provs:PDATA.map(a=>{const p=prov[a[0]];return[p.fac,p.troops,p.resist,p.defender]})}))}catch(e){}}
+const NE_IDS=["liaoning","jilin","heilongjiang","rehe"];
+function canPersuade(p){
+ if(!p||!PERSUADE_NAMES[p.fac])return false;
+ if(p.fac==="zhang")return !!S.flags.negotiate&&(attackable(p)||NE_IDS.includes(p.id));
+ if(!attackable(p))return false;
+ if(p.fac==="wu"||p.fac==="sun")return Object.values(prov).filter(x=>x.fac===p.fac).length<=2;
+ return true;
+}
+function persuadeTarget(fac){return Object.values(prov).find(p=>p.fac===fac&&canPersuade(p))}
+function cmdSave(){try{localStorage.setItem(CMD_KEY,JSON.stringify({S,log:$("log").innerHTML,provs:PDATA.map(a=>{const p=prov[a[0]];return[p.fac,p.troops,p.resist,p.defender]})}))}catch(e){}}
 function cmdLoad(){
  try{const d=JSON.parse(localStorage.getItem(CMD_KEY));
   if(!d||!d.S||!Array.isArray(d.provs)||d.provs.length!==PDATA.length||!d.S.flags||!d.S.stats||!d.S.dip||!d.S.trust)return false;
-  S=d.S;PDATA.forEach((a,i)=>{const p=prov[a[0]],v=d.provs[i];
+  S=d.S;S.sel=null;$("log").innerHTML=d.log||"";PDATA.forEach((a,i)=>{const p=prov[a[0]],v=d.provs[i];
    p.fac=FACTIONS[v[0]]?v[0]:a[2];p.troops=+v[1]||a[3];p.resist=+v[2]||50;p.defender=v[3]||DEFENDERS[a[0]]});
   return true}catch(e){return false}
 }
@@ -417,8 +602,8 @@ function makeProposal(){
    title:"穩打"+atk.name+"，先宣傳後進攻",
    body:"白崇禧：「"+atk.name+"守將"+atk.defender+"並非庸才。先以宣傳動搖其軍心，再以主將"+S.general+"穩打，勝算約 "+Math.round(winChance(atk)*100)+"%，傷亡可控。」",
    dissent:"加倫異議：戰機稍縱即逝，宣傳太慢，敵援兵一到更難打。"});}
- const persuadable=["tang","li","feng","yan","local","zhang","wu","sun"].filter(f=>Object.values(prov).some(p=>p.fac===f));
- if(persuadable.length){const fac=persuadable[0];const tp=Object.values(prov).find(p=>p.fac===fac);
+ const persuadable=["tang","li","feng","yan","local","zhang","wu","sun"].filter(persuadeTarget);
+ if(persuadable.length){const fac=persuadable[0];const tp=persuadeTarget(fac);
   opts.push({advisor:"鄧演達",type:"persuade",target:tp.id,fac:fac,
    title:"政治攻勢：策反"+(PERSUADE_NAMES[fac]||FACTIONS[fac].leader),
    body:"鄧演達：「北伐不只靠槍。派員策反"+(PERSUADE_NAMES[fac]||FACTIONS[fac].leader)+"，工農運動已在當地鋪開，成功則數省不戰而定，比攻城划算。」",
@@ -440,23 +625,49 @@ function makeProposal(){
    title:"宣傳開路：動搖"+atk.name+"軍心",
    body:"鄧演達：「先派宣傳隊深入"+atk.name+"，工農運動風起雲湧，"+atk.defender+"部軍心先垮一半，再打就容易了。」",
    dissent:"宋子文異議：宣傳也要花錢，成效又慢，不如把錢留給彈藥。"});
- const pr=pick(opts);pr.quality=advQuality(pr.advisor);pr.month=S.y+"/"+S.m;
- S.proposal=pr;return pr;
+ const pr=pick(opts);pr.quality=advQuality(pr.advisor);pr.month=S.y+"/"+S.m;pr.ai=false;
+ pr._id="p"+Date.now()+"_"+Math.floor(Math.random()*1e6);
+ S.proposal=pr;scheduleAiProposal(pr);return pr;
+}
+function proposalModalText(pr){
+ const adv=ADVISORS[pr.advisor];
+ return "【"+(pr.ai?"🤖 AI 參謀":"內建參謀")+" · "+pr.advisor+"（"+adv.role+"・"+adv.style+"，提案品質 "+pr.quality+"，信任 "+Math.round(S.advTrust[pr.advisor])+"）】\n"+pr.title+"\n\n"+pr.body+"\n\n"+pr.dissent+"\n\n總司令，批准、減半執行，還是擱置？（批准或減半各用 1 道軍令，減半效果與花費減半，否決傷顧問信任）";
+}
+function renderProposalModal(pr){
+ $("m-title").textContent="🧭 參謀會議 · "+pr.month+(pr.ai?" · 🤖 AI 參謀":" · 內建參謀");
+ $("m-body").textContent=proposalModalText(pr);
 }
 function showProposal(){
  ensureCmdState();
  if(S.over)return;
  if(!S.proposal)makeProposal();
- const pr=S.proposal,adv=ADVISORS[pr.advisor];
- modal("🧭 參謀會議 · "+pr.month,
-  "【"+pr.advisor+"（"+adv.role+"・"+adv.style+"，提案品質 "+pr.quality+"，信任 "+Math.round(S.advTrust[pr.advisor])+"）】\n"+pr.title+"\n\n"+pr.body+"\n\n"+pr.dissent+"\n\n總司令，批准、減半執行，還是擱置？（批准多耗 1 道軍令，減半效果與花費減半，否決傷顧問信任）",
+ const pr=S.proposal;
+ modal("🧭 參謀會議 · "+pr.month+(pr.ai?" · 🤖 AI 參謀":" · 內建參謀"),
+  proposalModalText(pr),
   [{t:"✅ 批准提案",primary:true,fn:()=>decideProposal(1)},
    {t:"➗ 減半執行",fn:()=>decideProposal(0.5)},
    {t:"✋ 擱置否決",fn:()=>decideProposal(0)}]);
 }
+function proposalBlock(pr,scale){
+ const full=scale===1,t=pr.type,p=prov[pr.target];
+ if((t==="attack"||t==="propaganda")&&(!p||!attackable(p))){S.proposal=null;return "局勢已變，這份提案作廢"}
+ if(t==="persuade"&&!canPersuade(p)){S.proposal=null;return "局勢已變，這份提案作廢"}
+ if(S.orders<=0)return "本月軍令用完，提案保留到結束本月前";
+ if(t==="attack"&&S.ammo<(full?14:7))return "彈藥不足，提案先保留";
+ if(t==="attack"&&full&&S.blocked===S.general)return S.general+"本月抗命，請換主將";
+ if(t==="persuade"&&(full?(S.pol<(p.fac==="local"?4:6)||S.funds<26):(S.pol<2||S.funds<13)))return "政治點或軍費不足，提案先保留";
+ if(t==="propaganda"&&S.funds<(full?6:3))return "軍費不足，提案先保留";
+ if(t==="rest"&&S.funds<(full?8:4))return "軍費不足，提案先保留";
+ return "";
+}
 function decideProposal(scale){
- const pr=S.proposal;if(!pr)return;S.proposal=null;
+ const pr=S.proposal;if(!pr)return;
  const name=pr.advisor;
+ if(scale!==0){
+  const why=proposalBlock(pr,scale);
+  if(why){toast(why);cmdRender();return}
+ }
+ S.proposal=null;
  if(scale===0){S.advTrust[name]=clamp(S.advTrust[name]-5,0,100);
   log("總司令擱置"+name+"的提案「"+pr.title+"」。"+name+"默默收起計畫書，信任下降。","",S.y+"/"+S.m);
   cmdRender();cmdSave();return}
@@ -491,11 +702,13 @@ function decideProposal(scale){
      log("半休整：前線部隊輪換補給，彈藥糧草小幅回升。","",S.y+"/"+S.m)}
    cmdRender();cmdSave()}
  else if(pr.type==="finance"){
+   if(!useOrder())return;
    const gain=scale===1?26:13;S.funds=clamp(S.funds+gain,0,220);
    S.morale=clamp(S.morale-(scale===1?3:1),0,100);S.dip.west=clamp(S.dip.west+4,0,100);
    log("宋子文向江浙財閥籌得軍費 +"+gain+"，英美態度轉好，但工農議論紛紛，民心微降。","good",S.y+"/"+S.m);
    cmdRender();cmdSave()}
  else if(pr.type==="diplomacy"){
+   if(!useOrder())return;
    const gain=scale===1?13:7;S.dip[pr.dip]=clamp(S.dip[pr.dip]+gain,0,100);
    if(pr.dip==="su"&&S.soviet)S.sovietAid=clamp(S.sovietAid+16,0,120);
    log("顧維鈞外交周旋奏效，"+({jp:"日本",su:"蘇聯",west:"英美"}[pr.dip])+"態度 +"+gain+"（現 "+Math.round(S.dip[pr.dip])+"）。","good",S.y+"/"+S.m);
@@ -506,7 +719,7 @@ function showEdicts(){
  if(MODE!=="cmd"||!S){toast("親令是總司令模式的功能");return}
  if(S.over){toast("戰局已結束");return}
  const keyProv=["hubei","jiangsu","hebei","liaoning"].map(id=>prov[id]).find(p=>p.fac!=="nra"&&p.fac!=="japan");
- const perFac=["tang","li","feng","yan","zhang"].find(f=>Object.values(prov).some(p=>p.fac===f));
+ const perFac=["tang","li","feng","yan","zhang"].find(persuadeTarget);
  const cd=S.edictCd>0;
  const mk=(t,body,fn)=>({t:t+(cd?"（冷卻中，還剩 "+S.edictCd+" 月）":""),fn:()=>{if(cd){toast("親令冷卻中，還剩 "+S.edictCd+" 個月");return}fn()}});
  modal("📜 總司令親令（威望 "+Math.round(S.prestige)+"）",
@@ -572,9 +785,10 @@ function cmdDock(){
 }
 function cmdDetail(){
  const box=$("detail"),p=S.sel?prov[S.sel]:null;
+ box.classList.toggle("open",!!p);
  if(!p){box.innerHTML="<h2>點一省看詳情</h2><div class='muted'>金色流動虛線＝與我軍接壤、可進攻的省份。省名下金字是駐守將領。先打湖南的唐生智，他是可以談的。<br><br>主將：<b style='color:var(--gold)'>"+S.general+"</b>（"+GENERALS[S.general].trait+"："+GENERALS[S.general].desc+"）信任 "+Math.round(S.trust[S.general])+"<br>蘇聯援助存量 "+Math.round(S.sovietAid)+"（休整時轉成彈藥）· 外交：日本 "+Math.round(S.dip.jp)+"、蘇聯 "+Math.round(S.dip.su)+"、英美 "+Math.round(S.dip.west)+"</div><div class='btns' id='detail-btns'></div>";
   box.innerHTML+="<div class='adv'>"+ADV_NAMES.map(n=>"<div>"+n+"（"+ADVISORS[n].role+"・"+ADVISORS[n].style+"）信任<b style='float:right;color:var(--gold)'>"+Math.round(S.advTrust[n])+"</b><br><span class='muted'>"+ADVISORS[n].desc+"</span></div>").join("")+"</div>"+
-   (S.proposal?"<div class='guide'>🧭 參謀提案待決："+S.proposal.advisor+"「"+S.proposal.title+"」——點下方或底部「參謀」批准／減半／否決。</div>":"")+
+   (S.proposal?"<div class='guide'>🧭 參謀提案待決（"+(S.proposal.ai?"🤖 AI 參謀":"內建參謀")+"）："+escHtml(S.proposal.advisor)+"「"+escHtml(S.proposal.title)+"」——點下方或底部「參謀」批准／減半／否決。</div>":"")+
    (S.edictBuff?"<div class='guide'>📜 親令進行中：限期攻克"+prov[S.edictBuff.target].name+"（還剩 "+S.edictBuff.months+" 個月）</div>":"")+
    "<div class='btns' id='detail-btns2'></div>";
   const bb2=$("detail-btns2");
@@ -584,7 +798,7 @@ function cmdDetail(){
   gb.onclick=()=>{const i=GEN_NAMES.indexOf(S.general);S.general=GEN_NAMES[(i+1)%GEN_NAMES.length];toast("主將換為 "+S.general+"（"+GENERALS[S.general].trait+"）信任 "+Math.round(S.trust[S.general]));cmdRender();cmdSave()};
   bb0.appendChild(gb);return}
  const f=FACTIONS[p.fac];
- let html="<h2>"+p.name+"</h2><div class='muted'>勢力："+f.name+"（首領 "+f.leader+"）<br>駐守將領：<b style='color:var(--gold)'>"+p.defender+"</b>"+
+ let html="<button id='close' aria-label='關閉'>✕</button><h2>"+p.name+"</h2><div class='muted'>勢力："+f.name+"（首領 "+f.leader+"）<br>駐守將領：<b style='color:var(--gold)'>"+p.defender+"</b>"+
   (DEF_NOTE[p.id]?"（"+DEF_NOTE[p.id]+"）":"")+"<br>兵力："+p.troops.toFixed(1)+" 萬 · 抵抗意志："+Math.round(p.resist)+"</div>";
  const btns=[];
  if(p.fac==="nra"){
@@ -599,14 +813,15 @@ function cmdDetail(){
    btns.push({t:"⚔️ 進攻"+p.name+"（主將 "+S.general+"・"+GENERALS[S.general].trait+"，耗彈藥 14）",primary:true,fn:()=>cmdAttack(p)});
    btns.push({t:"🔀 換主將（現："+S.general+"，信任 "+Math.round(S.trust[S.general])+"）",fn:()=>{const i=GEN_NAMES.indexOf(S.general);S.general=GEN_NAMES[(i+1)%GEN_NAMES.length];cmdRender();cmdSave()}});
   }else html+="<div class='muted' style='margin-top:6px'>未與我軍接壤，先打通鄰省。</div>";
-  if(PERSUADE_NAMES[p.fac]){
+  if(canPersuade(p)){
    const cost=p.fac==="local"?4:6;
    btns.push({t:"🤝 策反"+(PERSUADE_NAMES[p.fac]||f.leader)+"（政治點 "+cost+"＋軍費 26）",fn:()=>cmdPersuade(p,cost)});
   }
-  btns.push({t:"📣 宣傳攻勢（軍費 6，降抵抗意志）",fn:()=>cmdPropaganda(p)});
+  if(attackable(p))btns.push({t:"📣 宣傳攻勢（軍費 6，降抵抗意志）",fn:()=>cmdPropaganda(p)});
  }
  box.innerHTML=html+'<div class="btns" id="detail-btns"></div>';
  const bb=$("detail-btns");
+ $("close").onclick=()=>{S.sel=null;cmdRender()};
  btns.forEach(b=>{const btn=document.createElement("button");btn.textContent=b.t;if(b.primary)btn.className="primary";btn.onclick=b.fn;bb.appendChild(btn)});
 }
 function useOrder(){
@@ -615,6 +830,7 @@ function useOrder(){
  S.orders--;return true;
 }
 function cmdAttack(p){
+ if(S.blocked===S.general){toast(S.general+"本月抗命不前，請換主將或下月再攻");return}
  if(S.ammo<14){toast("彈藥不足（需 14），先休整補給或等蘇聯援助");return}
  if(!useOrder())return;
  S.ammo-=14;S.food=Math.max(0,S.food-4);
@@ -637,6 +853,7 @@ function cmdAttack(p){
    GEN_NAMES.forEach(n=>S.trust[n]=clamp(S.trust[n]+5,0,100));
    log("📜 親令達成：限期攻克"+p.name+"！總司令威望大漲（現 "+Math.round(S.prestige)+"），諸將拜服。","good",S.y+"/"+S.m)}
   captureEvents(p);
+  aiEnemyLetter(defFac,p.name,"capture");
  }else{
   p.troops=Math.max(1,p.troops*rnd(0.82,0.95));p.resist=clamp(p.resist+6,0,100);
   log(flavor+"主將"+S.general+"率"+atkName+"進攻"+p.name+"，被守將"+defName+"擋回，傷亡 "+lossA+" 萬。白崇禧：勿戀戰，休整再圖。","bad",S.y+"/"+S.m);
@@ -653,6 +870,7 @@ function captureEvents(p){
   S.pol+=4;}
 }
 function cmdPersuade(p,cost){
+ if(!canPersuade(p)){toast("目前無法策反此省");return}
  if(S.pol<cost){toast("政治點不足（需 "+cost+"）");return}
  if(S.funds<26){toast("軍費不足（策反需 26），先休整或等稅收");return}
  if(!useOrder())return;
@@ -664,12 +882,13 @@ function cmdPersuade(p,cost){
   S.stats.persuade++;
   const names=PERSUADE_NAMES[fac];
   let n=0;
-  Object.values(prov).forEach(x=>{if(x.fac===fac){x.fac="nra";x.resist=25;n++}});
+  Object.values(prov).forEach(x=>{if(x.fac===fac&&(fac!=="local"||x.id===p.id)&&(fac!=="zhang"||!NE_IDS.includes(p.id)||NE_IDS.includes(x.id))){x.fac="nra";x.resist=25;n++}});
   log(names+"宣布易幟，歸順國民政府！"+n+" 省不戰而定。","good",S.y+"/"+S.m);
   toast(names+"易幟！");
   S.morale=clamp(S.morale+4,0,100);
   if(S.persuadeBuff&&S.persuadeBuff.fac===fac){S.persuadeBuff=null;S.prestige=clamp(S.prestige+15,0,100);
    log("📜 親令策反成功，總司令威望大漲（現 "+Math.round(S.prestige)+"）！","good",S.y+"/"+S.m)}
+  aiEnemyLetter(fac,names,"persuade");
  }else{
   log("派往"+FACTIONS[fac].leader+"處的說客被拒。"+FACTIONS[fac].leader+"：條件未到，再談。","bad",S.y+"/"+S.m);
  }
@@ -761,6 +980,7 @@ function randomEvent(){
  for(let i=0;i<4;i++){if(pick(pool)())return}
 }
 function generalRisks(){
+ S.blocked=null;
  GEN_NAMES.forEach(n=>{
   const g=GENERALS[n],trust=S.trust[n];
   if(trust<32&&Math.random()<g.rebel*2.2*((S.prestige||62)<30?1.8:(S.prestige||62)>75?0.5:1)){
@@ -768,7 +988,7 @@ function generalRisks(){
     prov.hunan.fac="tang";prov.hunan.defender="唐生智";prov.hunan.resist=60;
     log("唐生智反覆無常，宣布湖南「獨立」，第八軍倒戈！信任太低的代價。","bad",S.y+"/"+S.m);
     S.morale=clamp(S.morale-6,0,100);
-   }else log(n+"（"+g.trait+"）抗命不前，聲稱餉彈未到，本月進攻受阻。信任 "+Math.round(trust)+"，請休整安撫或換將。","bad",S.y+"/"+S.m);
+   }else if((S.blocked=n))log(n+"（"+g.trait+"）抗命不前，聲稱餉彈未到，本月進攻受阻。信任 "+Math.round(trust)+"，請休整安撫或換將。","bad",S.y+"/"+S.m);
    S.trust[n]=clamp(S.trust[n]+8,0,100);
   }
  });
@@ -797,8 +1017,9 @@ function cmdEndMonth(){
  Object.values(prov).forEach(p=>{if(p.fac!=="nra"&&p.fac!=="japan")p.troops+=0.42});
  timedEvents();
  log("進入 "+S.y+" 年 "+S.m+" 月。已統一 "+unified()+" 省，總兵力 "+totalTroops().toFixed(0)+" 萬。","",S.y+"/"+S.m);
- if(!S.over){makeProposal();showProposal()}
- cmdRender();cmdSave();checkCmdEnd();
+ checkCmdEnd();
+ if(!S.over){aiMonthlyHeadline();makeProposal();showProposal()}
+ cmdRender();cmdSave();
 }
 function cmdEnding(){
  const u=unified(),north=["liaoning","jilin","heilongjiang","rehe","hebei","shandong"].filter(id=>prov[id].fac!=="nra").length;
@@ -812,7 +1033,7 @@ function cmdEnding(){
 function checkCmdEnd(){
  if(S.over)return;
  const done=unified()>=UNIFY_IDS.length||prov.guangdong.fac!=="nra"||totalTroops()<2||S.flags.japanWar||
-  S.y>1928||(S.y===1928&&S.m===12&&unified()<UNIFY_IDS.length);
+  S.y>1928;
  if(done){
   S.over=true;const e=cmdEnding();
   modal(e[0],e[1],[{t:"再打一局（新局勢）",primary:true,fn:()=>startCmd(true)},{t:"換少尉模式",fn:()=>startLt(false)}]);
@@ -820,7 +1041,8 @@ function checkCmdEnd(){
  cmdSave();
 }
 function startCmd(fresh){
- MODE="cmd";$("home").classList.remove("show");
+ modalQueue=[];$("modal").classList.remove("show");
+ MODE="cmd";document.body.className="cmd";$("home").classList.remove("show");
  const isNew=fresh||!cmdLoad();
  if(isNew){cmdNew();cmdSave()}
  ensureCmdState();cmdRender();
@@ -878,7 +1100,7 @@ const STAGES=[
   held:UNIFY_IDS.filter(id=>!["liaoning","jilin","heilongjiang","rehe"].includes(id))}
 ];
 const TACTICS=[
- {name:"⚔️ 正面強攻",mod:0,merit:16,cas:0.22,desc:"火力全開硬啃，戰功最高，傷亡也最重"},
+ {name:"⚔️ 正面強攻",mod:0,merit:22,cas:0.22,desc:"火力全開硬啃，戰功最高，傷亡也最重"},
  {name:"↗️ 側翼包抄",mod:10,merit:14,cas:0.13,desc:"迂迴敵後切斷補給，勝算較高"},
  {name:"🌙 夜襲奇襲",mod:6,merit:20,cas:0.16,desc:"乘夜摸營，成則奇功，敗則潰散"},
  {name:"🛡️ 死守待援",mod:-4,merit:10,cas:0.07,desc:"穩紮穩打等友軍，傷亡最低但戰功少"}
@@ -892,11 +1114,11 @@ function ltNew(){
  $("log").innerHTML="";
  log("黃埔軍校畢業，授少尉排長，編入葉挺獨立團。廣州誓師，出師北伐！","good","1926/7");
 }
-function ltSave(){try{localStorage.setItem(LT_KEY,JSON.stringify(L))}catch(e){}}
+function ltSave(){L.log=$("log").innerHTML;try{localStorage.setItem(LT_KEY,JSON.stringify(L))}catch(e){}}
 function ltLoad(){try{const d=JSON.parse(localStorage.getItem(LT_KEY));
  if(!d||typeof d.stage!=="number"||typeof d.rank!=="number"||!d.rel||!Array.isArray(d.stageMods))return false;
  d.stage=clamp(d.stage,0,STAGES.length);d.rank=clamp(d.rank,0,RANKS.length-1);
- L=d;return true}catch(e){return false}}
+ L=d;$("log").innerHTML=d.log||"";return true}catch(e){return false}}
 function ltRender(){
  const st=STAGES[Math.min(L.stage,STAGES.length-1)],rk=RANKS[L.rank];
  $("subtitle").textContent="你是黃埔軍官，從少尉排長打起。戰功升階，敗仗受傷降職。1928 年統一時，你能爬到哪一階？";
@@ -907,7 +1129,7 @@ function ltRender(){
  $("progress").style.width=(next?clamp((L.merit-rk.need)/(next.need-rk.need)*100,0,100):100)+"%";
  legendHTML(["nra","wu","sun","zhang","local","japan"]);
  const held=new Set(L.over?UNIFY_IDS:st.held);
- paintMap(id=>id==="taiwan"?FACTIONS.japan.color:(held.has(id)?FACTIONS.nra.color:FACTIONS[prov[id].fac==="nra"?"local":prov[id].fac].color),
+ paintMap(id=>{const f=PDATA.find(a=>a[0]===id)[2];return id==="taiwan"?FACTIONS.japan.color:(held.has(id)?FACTIONS.nra.color:FACTIONS[f==="nra"?"local":f].color)},
   id=>DEFENDERS[id],
   id=>"",
   id=>(!L.over&&id===st.prov)?"battle":"");
@@ -924,7 +1146,7 @@ function ltDetail(st,rk,next){
    {t:"🎯 嚴格訓練",d:"部隊素質 +9，下一戰勝算上升",fn:()=>{L.quality=clamp(L.quality+9,0,100);return "你帶部隊操練刺槍、射擊與夜間行軍，素質升至 "+Math.round(L.quality)+"。"}},
    {t:"🧭 整肅軍紀",d:"軍紀 +10，傷亡與潰散減少，長官印象佳",fn:()=>{L.discipline=clamp(L.discipline+10,0,100);Object.keys(L.rel).forEach(k=>L.rel[k]=clamp(L.rel[k]+2,0,100));return "整肅軍紀、清查空額，"+st.boss.split("（")[0]+"巡營時點頭稱許。軍紀 "+Math.round(L.discipline)+"。"}},
    {t:"🏃 與同袍競爭",d:"搶先請領裝備與表現機會：戰功 +4，但同袍關係緊張",fn:()=>{L.merit+=4;L.rival=clamp(L.rival+8,0,100);return "你在軍官會議上搶先報告訓練成果，戰功 +4。同袍看你的眼神多了幾分較勁。"}},
-   {t:"✋ 主動請纓",d:"向長官請戰先鋒：下一戰戰功加倍，風險也加倍",fn:()=>{L.volunteer=true;const b=Object.keys(L.rel).find(k=>st.boss.includes(k));if(b)L.rel[b]=clamp(L.rel[b]+6,0,100);return "你向"+st.boss.split("（")[0]+"請纓打先鋒。長官：「好，"+st.name+"的先鋒就是你。」戰功與風險都加倍。"}}
+   {t:"✋ 主動請纓",d:"向長官請戰先鋒：打贏戰功 ×1.7，傷亡也增加",fn:()=>{L.volunteer=true;const b=Object.keys(L.rel).find(k=>st.boss.includes(k));if(b)L.rel[b]=clamp(L.rel[b]+6,0,100);return "你向"+st.boss.split("（")[0]+"請纓打先鋒。長官：「好，"+st.name+"的先鋒就是你。」打贏戰功大增，傷亡也更重。"}}
   ];
   daily.forEach(x=>{const btn=document.createElement("button");
    btn.innerHTML=x.t+"<br><span style='font-size:12px;color:var(--muted)'>"+x.d+"</span>";
@@ -960,26 +1182,27 @@ function ltFight(t){
  const power=52+L.rank*4+(relAvg-50)*0.15+t.mod+(L.quality-50)*0.22+(L.discipline-50)*0.12+rnd(-8,8);
  const win=power>=st.power+(L.stageMods[L.stage]||0)-18+rnd(0,22);
  const cas=Math.round(rk.troops*t.cas*rnd(0.6,win?1:1.5)*(L.discipline>65?0.8:1)*(L.volunteer?1.25:1));
- let msg="",cls="";
+ let msg="",cls="",gain=0;
  if(win){
   L.wins++;
-  const gain=Math.round(t.merit*rnd(0.85,1.3)*(L.volunteer?1.7:1)*(L.rival>65?1.15:1));
+  gain=Math.round(t.merit*rnd(0.85,1.3)*(L.volunteer?1.7:1)*(L.rival>65?1.15:1));
   L.merit+=gain;cls="good";
   msg=st.name+"：你以「"+t.name.replace(/^\S+\s/,"")+"」擊敗"+st.enemy+"，"+st.boss.split("（")[0]+"通令嘉獎。傷亡 "+cas+" 人，戰功 +"+gain+"。";
  }else{
   L.losses++;
-  const gain=Math.round(t.merit*0.25);
+  gain=Math.round(t.merit*0.25);
   L.merit+=gain;cls="bad";
   msg=st.name+"："+st.enemy+"火力太猛，你部被擊退，傷亡 "+cas+" 人。"+st.boss.split("（")[0]+"：「打得勇敢，但要學會用腦。」戰功 +"+gain+"。";
   if(Math.random()<0.45){L.wounds++;msg+=" 你負傷送醫，休養數週。";}
   if(L.losses>=3&&L.rank>0&&Math.random()<0.5){
-   L.rank--;msg+=" 屢戰不利，降為"+RANKS[L.rank].r+" "+RANKS[L.rank].post+"。";
+   L.rank--;L.merit=Math.min(L.merit,RANKS[L.rank+1].need-8);msg+=" 屢戰不利，降為"+RANKS[L.rank].r+" "+RANKS[L.rank].post+"。";
   }
  }
  /* 長官關係 */
  const bossName=Object.keys(L.rel).find(k=>st.boss.includes(k));
  if(bossName)L.rel[bossName]=clamp(L.rel[bossName]+(win?8:-4),0,100);
  log(msg,cls,st.date);
+ modal((win?"🏆 大捷 · ":"💥 失利 · ")+st.name,msg,[{t:"繼續",primary:true}]);
  /* 升階 */
  let promoted=false;
  while(L.rank<RANKS.length-1&&L.merit>=RANKS[L.rank+1].need){L.rank++;promoted=true}
@@ -988,6 +1211,7 @@ function ltFight(t){
   modal("晉升！","憑"+st.name+"之功，你晉升為【"+nr.r+" "+nr.post+"】，帶兵 "+nr.troops.toLocaleString()+" 人。\n\n"+(bossName?bossName+"親自為你授階。":"長官親自為你授階。"));
   log("晉升"+nr.r+" "+nr.post+"，帶兵 "+nr.troops.toLocaleString()+" 人。","good",st.date);
  }
+ aiBossTalk(st,win,gain,RANKS[L.rank].r+" "+RANKS[L.rank].post);
  L.volunteer=false;L.rival=clamp(L.rival+rnd(-6,10),0,100);
  L.quality=clamp(L.quality-rnd(2,6),0,100);
  L.stage++;L.phase=L.stage<STAGES.length?"daily":"fight";
@@ -1012,7 +1236,7 @@ function ltPurge(){
    {t:"同情左派，暗中掩護同志（葉挺 +15，何應欽 -15，有降職風險）",fn:()=>{
      L.rel["葉挺"]=clamp(L.rel["葉挺"]+15,0,100);L.rel["何應欽"]=clamp(L.rel["何應欽"]-15,0,100);
      L.purgeChoice="left";
-     if(Math.random()<0.4&&L.rank>0){L.rank--;log("掩護同志的事被查到，你被降為"+RANKS[L.rank].r+" "+RANKS[L.rank].post+"，調離主力。","bad","1927/4");}
+     if(Math.random()<0.4&&L.rank>0){L.rank--;L.merit=Math.min(L.merit,RANKS[L.rank+1].need-8);log("掩護同志的事被查到，你被降為"+RANKS[L.rank].r+" "+RANKS[L.rank].post+"，調離主力。","bad","1927/4");}
      else log("你暗中放走了幾位同志，無人知曉。葉挺託人帶話：謝謝。","","1927/4");
      ltSave();ltRender();}}]);
 }
@@ -1031,7 +1255,8 @@ function ltFinal(){
   [{t:"再從少尉打起",primary:true,fn:()=>startLt(true)},{t:"換總司令模式",fn:()=>startCmd(false)}]);
 }
 function startLt(fresh){
- MODE="lt";$("home").classList.remove("show");
+ modalQueue=[];$("modal").classList.remove("show");
+ MODE="lt";document.body.className="lt";$("home").classList.remove("show");
  const isNewLt=fresh||!ltLoad();
  if(isNewLt){ltNew();ltSave()}
  if(isNewLt)modal("新手引導 · 少尉的第一戰",
@@ -1057,13 +1282,27 @@ $("help").addEventListener("click",e=>{if(e.target===$("help"))$("help").classLi
 $("btn-staff").onclick=()=>{if(MODE==="cmd"&&S)showProposal();else toast("參謀會議是總司令模式的功能，先選總司令")};
 $("btn-edict").onclick=()=>{if(MODE==="cmd"&&S)showEdicts();else toast("親令是總司令模式的功能，先選總司令")};
 $("pick-lt").onclick=()=>startLt(false);
+$("btn-ai").onclick=openAiSettings;
+$("ai-close").onclick=()=>$("ai-settings").classList.remove("show");
+$("ai-settings").addEventListener("click",e=>{if(e.target===$("ai-settings"))$("ai-settings").classList.remove("show")});
+$("ai-show").onchange=e=>{$("ai-key").type=e.target.checked?"text":"password"};
+$("ai-save").onclick=()=>{
+ try{const v=$("ai-key").value.trim();
+  if(v)localStorage.setItem(AI_KEY_LS,v);else localStorage.removeItem(AI_KEY_LS);
+  localStorage.setItem(AI_ON_LS,$("ai-on").checked?"1":"0");
+ }catch(e){}
+ $("ai-status").textContent=aiStatusText();
+ toast(aiAvailable()?"🤖 AI 已開啟，下一份參謀提案由 AI 生成":"已儲存（目前用內建劇本）");
+};
+$("ai-clear").onclick=()=>{
+ try{localStorage.removeItem(AI_KEY_LS)}catch(e){}
+ $("ai-key").value="";$("ai-status").textContent=aiStatusText();toast("Key 已清除，改用內建劇本");
+};
 $("btn-mode").onclick=()=>$("home").classList.add("show");
 $("btn-reset").onclick=()=>{
- if(MODE==="cmd")startCmd(true);
- else if(MODE==="lt")startLt(true);
- else $("home").classList.add("show");
- toast("重新開局");
+ if(!MODE){$("home").classList.add("show");return}
+ modal("重新開局？","目前這個模式的進度會清除。",[{t:"重新開局",primary:true,fn:()=>{MODE==="cmd"?startCmd(true):startLt(true);toast("重新開局")}},{t:"繼續目前戰局"}]);
 };
-buildMap();applyView();
+buildMap();applyView();addEventListener("resize",applyView);
 
 </script></body></html>
