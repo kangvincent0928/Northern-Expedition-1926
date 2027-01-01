@@ -139,7 +139,7 @@ body.cmd .stats:not(.all) .stat:nth-child(n+8){display:none}
 <div class="muted" style="margin-top:8px">進度自動存在這個瀏覽器。地圖為真實省份邊界，依 1926 年省制標示（直隸、綏遠、察哈爾、熱河）。</div></section>
 </div>
 </main>
-<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v7.4 軍團特性徽章 · 難度拉高 · 皇姑屯策反 · 補給雙購 · 30 回合</footer>
+<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v7.5 AI修復 · 反撲降頻 · 難度微降 · 軍團特性 · 30 回合</footer>
 <nav id="dock"></nav>
 <div id="toast"></div>
 <div class="overlay" id="modal"><div class="sheet"><h2 id="m-title"></h2><p id="m-body"></p><div class="btns" id="m-btns"></div></div></div>
@@ -204,7 +204,7 @@ body.cmd .stats:not(.all) .stat:nth-child(n+8){display:none}
 <li><b>Key 存放</b>：Key 只存你這台裝置的瀏覽器（localStorage），不上傳任何伺服器；呼叫時直接由你的瀏覽器送往 Google Gemini。換裝置要重新填。</li>
 <li><b>沒 Key 照舊</b>：不填 Key 或關掉 AI 開關時用內建劇本；有 Key 且開啟 AI 時只用 AI，限流／連不上會明示，可重試或跳過本月提案，不會假裝成內建參謀。</li>
 <li><b>AI 做什麼</b>：總司令模式的每月參謀提案（標「🤖 AI 參謀」）、攻下省份或策反成功後的敵將電文、每月報紙頭條；少尉模式每場戰役後的長官訓話。</li>
-<li><b>AI 不做什麼</b>：AI 只寫台詞與提案文字，並在既有選項（進攻／策反／宣傳／休整／籌款／外交）中挑一個；所有效果數值、勝算、戰功與升階都由遊戲規則決定，AI 改不了。提案不合規則會被整份丟棄並明示，可重試或跳過本月提案。</li>
+<li><b>AI 不做什麼</b>：AI 只寫台詞與提案文字，並在既有選項（進攻／策反／宣傳／休整／籌款／外交）中挑一個；所有效果數值、勝算、戰功與升階都由遊戲規則決定，AI 改不了。提案不合規則會由參謀部本地改派合法軍令（v7.5），不再整份丟棄；連不上/限流會明示，可重試或跳過。</li>
 </ul>
 <h3>操作小提示</h3>
 <ul>
@@ -996,23 +996,32 @@ function aiErrorMessage(err){
  if(err&&err.name==="AbortError")return "AI 連不上（逾時）";
  return "AI 連不上"+(st?"（"+st+"）":"");
 }
-async function callGemini(prompt){
+async function callGemini(prompt,jsonMode){
  const key=aiGetKey();if(!key||!aiIsOn())throw new Error("ai-off");
- const ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
- const timer=ctrl?setTimeout(()=>{try{ctrl.abort()}catch(e){}},15000):null;
- try{
-  const res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key="+encodeURIComponent(key),{
-   method:"POST",headers:{"Content-Type":"application/json"},
-   signal:ctrl?ctrl.signal:undefined,
-   body:JSON.stringify({contents:[{parts:[{text:prompt}]}],
-    generationConfig:{temperature:0.7,maxOutputTokens:1500}})});
-  if(!res.ok){const e=new Error("http-"+res.status);e.status=res.status;throw e}
-  const data=await res.json();
-  const parts=(((data.candidates||[])[0]||{}).content||{}).parts||[];
-  const text=parts.map(x=>x.text||"").join("").trim();
-  if(!text)throw new Error("empty");
-  return text;
- }finally{if(timer)clearTimeout(timer)}
+ let lastErr=null;
+ for(let attempt=0;attempt<3;attempt++){ /* v7.5 503/逾時自動重試兩次，不用玩家手動重按；429限流不重試免燒額度 */
+  const ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+  const timer=ctrl?setTimeout(()=>{try{ctrl.abort()}catch(e){}},20000):null;
+  try{
+   const gc={temperature:jsonMode?0.45:0.7,maxOutputTokens:1600};
+   if(jsonMode)gc.responseMimeType="application/json"; /* v7.5 結構化輸出，JSON 解析失敗大幅下降 */
+   const res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key="+encodeURIComponent(key),{
+    method:"POST",headers:{"Content-Type":"application/json"},
+    signal:ctrl?ctrl.signal:undefined,
+    body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:gc})});
+   if(!res.ok){const e=new Error("http-"+res.status);e.status=res.status;throw e}
+   const data=await res.json();
+   const parts=(((data.candidates||[])[0]||{}).content||{}).parts||[];
+   const text=parts.map(x=>x.text||"").join("").trim();
+   if(!text)throw new Error("empty");
+   return text;
+  }catch(e){lastErr=e;
+   const retryable=e&&(e.name==="AbortError"||[500,502,503,504].includes(e.status)||e.message==="empty");
+   if(!retryable||attempt>=2)throw e;
+   await new Promise(r=>setTimeout(r,attempt?2000:800));
+  }finally{if(timer)clearTimeout(timer)}
+ }
+ throw lastErr||new Error("empty");
 }
 function aiClip(t,max){t=String(t==null?"":t).trim();return t.length>max?t.slice(0,max):t}
 function aiClean(t,max){
@@ -1041,9 +1050,17 @@ function aiNumbersOk(t){
  if(/[%％]/.test(x))return false;
  return true;
 }
-function aiTextOk(t,max){ /* 清洗+數字驗收+填佔位符；不合格回 "" 讓呼叫端 fallback 內建 */
- if(!aiNumbersOk(t))return "";
- return aiFillNumbers(aiClean(t,max));
+function aiTextOk(t,max){ /* v7.5 數字改本地清洗而非整份作廢：AI 台詞帶數字是最常見驗證失敗，洗掉即可，數值仍由程式佔位符填 */
+ let x=String(t==null?"":t);
+ const holders=[];
+ x=x.replace(/\{(省數|我軍兵力|敵軍兵力|年月|傷亡)\}/g,m=>{holders.push(m);return "\uE000"+"abcdefghij"[holders.length-1]+"\uE001"});
+ x=x.replace(/[0-9０-９]+(?:\.[0-9]+)?\s*[%％]?/g,"數")
+    .replace(/[%％]/g,"")
+    .replace(/[一二三四五六七八九十百千萬億兩]+(?=省|萬|人|兵|傷亡)/g,"數")
+    .replace(/數數+/g,"數");
+ x=x.replace(/\uE000([a-j])\uE001/g,(m,i)=>holders["abcdefghij".indexOf(i)]||"");
+ const out=aiFillNumbers(aiClean(x,max));
+ return out.length>=2?out:"";
 }
 const AI_RULES="硬性規則：全程繁體中文；禁止羅馬拼音與英文音譯；禁止 Markdown 符號（#、*、`、>、清單符號）；總司令是蔣中正，不得寫成別人；嚴禁寫任何數字（阿拉伯數字與中文數字皆不可，包括省數、兵力、傷亡、年份、百分比），需要提數字只能用佔位符 {省數}、{我軍兵力}、{敵軍兵力}、{年月}、{傷亡}，由程式填入正確數字，寫了數字整份作廢；已覆滅或已易幟的勢力、已故人物不得再發言或發電文；每句話要完整，不得半句截斷。";
 function factionAlive(fac){return Object.values(prov).some(x=>x.fac===fac)}
@@ -1052,31 +1069,79 @@ function factionLeader(fac){
  return FACTIONS[fac]?FACTIONS[fac].leader:"";
 }
 /* 白名單驗證：任何欄位不合法整份丟棄（回 null），呼叫端 fallback 內建提案 */
+function aiNormTarget(v){
+ if(v==null)return null;
+ const x=String(v).trim();
+ if(prov[x])return prov[x];
+ const byName=Object.values(prov).find(p=>p.name===x||capitalOf(p)===x||x.includes(p.name));
+ if(byName)return byName;
+ const fac=Object.keys(FACTIONS).find(f=>x===f||x.includes(FACTIONS[f].leader)||x.includes(FACTIONS[f].name.split("・")[0]));
+ if(fac)return persuadeTarget(fac)||Object.values(prov).find(p=>p.fac===fac)||null;
+ return null;
+}
+function aiLegalFallback(type){
+ /* v7.5 目標/資源不合法時本地改派合法提案，不整份丟棄；外交永遠合法作最後落點 */
+ const atk=Object.values(prov).filter(p=>aiAttackable(p)&&attackingCorps(p).length&&S.ammo>=attackAmmoCost(p)&&S.food>=attackFoodCost(p))
+  .sort((a,b)=>winChance(b)-winChance(a))[0];
+ const prop=Object.values(prov).filter(p=>aiAttackable(p)&&p.resist>0&&!propagandizedThisMonth(p)&&S.funds>=6)
+  .sort((a,b)=>b.resist-a.resist)[0];
+ const per=AI_PERSUADABLE.map(f=>persuadeTarget(f)).filter(p=>p&&S.funds>=18&&S.pol>=(p.fac==="local"?3:5))
+  .sort((a,b)=>persuadeChance(b)-persuadeChance(a))[0];
+ if(type==="attack"&&atk)return{type:"attack",target:atk.id};
+ if(type==="persuade"&&per)return{type:"persuade",target:per.id,fac:per.fac};
+ if(type==="propaganda"&&prop)return{type:"propaganda",target:prop.id};
+ if(prop)return{type:"propaganda",target:prop.id};
+ if(atk)return{type:"attack",target:atk.id};
+ if(per)return{type:"persuade",target:per.id,fac:per.fac};
+ if(financeAllowed())return{type:"finance"};
+ if(restAllowed()&&S.funds>=10)return{type:"rest"};
+ return{type:"diplomacy",dip:S.dip.jp<=S.dip.west?"jp":"west"};
+}
 function validateAiProposal(o){
  try{
   if(!o||typeof o!=="object"||Array.isArray(o))return null;
-  if(!ADV_NAMES.includes(o.advisor))return null;
-  if(!AI_TYPES.includes(o.type))return null;
-  const title=aiTextOk(o.title,60),body=aiTextOk(o.body,260),dissent=aiTextOk(o.dissent,120);
-  if(o.dissent&&!dissent)return null;
-  if(!title||!body)return null;
-  const pr={advisor:o.advisor,type:o.type,title:title,body:body,
+  let advisor=ADV_NAMES.find(n=>String(o.advisor||"").includes(n))||"白崇禧";
+  const typeMap={attack:"attack",persuade:"persuade",propaganda:"propaganda",rest:"rest",finance:"finance",diplomacy:"diplomacy",
+   "進攻":"attack","攻擊":"attack","策反":"persuade","宣傳":"propaganda","休整":"rest","籌款":"finance","外交":"diplomacy"};
+  let type=typeMap[String(o.type||"").trim()]||null;
+  if(!type){const fb=aiLegalFallback(null);type=fb.type;var fb0=fb}
+  let title=aiTextOk(o.title,60),body=aiTextOk(o.body,260),dissent=aiTextOk(o.dissent,120);
+  const pr={advisor:advisor,type:type,title:title,body:body,
    dissent:dissent||"（其他顧問無異議）",ai:true};
-  if(o.type==="attack"||o.type==="propaganda"){
-   const p=prov[o.target];if(!p||!aiAttackable(p))return null;pr.target=p.id;
-  }else if(o.type==="persuade"){
-   const p=prov[o.target];if(!p||!AI_PERSUADABLE.includes(p.fac)||!canPersuade(p))return null;
-   if(!Object.values(prov).some(x=>x.fac===p.fac))return null;
-   pr.target=p.id;pr.fac=p.fac;
-  }else if(o.type==="diplomacy"){
-   if(!["jp","su","west"].includes(o.dip))return null;pr.dip=o.dip;
+  const p=aiNormTarget(o.target);
+  if(type==="attack"||type==="propaganda"){
+   if(p&&aiAttackable(p))pr.target=p.id;
+  }else if(type==="persuade"){
+   if(p&&AI_PERSUADABLE.includes(p.fac)&&canPersuade(p))pr.target=p.id;
+  }else if(type==="diplomacy"){
+   const dipMap={jp:"jp",su:"su",west:"west","日本":"jp","蘇聯":"su","英美":"west","英國":"west","美國":"west"};
+   pr.dip=dipMap[String(o.dip||"").trim()]||(S.dip.jp<55?"jp":"west");
   }
-  if(pr.type==="finance"&&!financeAllowed())return null;
-  if(pr.type==="rest"&&(!restAllowed()||S.funds<10))return null;
-  if(pr.type==="attack"&&(S.ammo<attackAmmoCost(prov[pr.target])||S.food<attackFoodCost(prov[pr.target])))return null;
-  if(pr.type==="persuade"&&(S.funds<18||S.pol<(prov[pr.target].fac==="local"?4:6)))return null;
-  if(pr.type==="propaganda"&&(S.funds<6||prov[pr.target].resist<=0||propagandizedThisMonth(prov[pr.target])))return null;
-  if(proposalBanned(pr.advisor,pr.type))return null;
+  /* 資源/冷卻/目標合法性：不合法就改派，不作廢（策反政治點門檻與實際成本一致：地方3、其餘5） */
+  const illegal=
+   (pr.type==="finance"&&!financeAllowed())||
+   (pr.type==="rest"&&(!restAllowed()||S.funds<10))||
+   ((pr.type==="attack"||pr.type==="propaganda"||pr.type==="persuade")&&!pr.target)||
+   (pr.type==="attack"&&pr.target&&(S.ammo<attackAmmoCost(prov[pr.target])||S.food<attackFoodCost(prov[pr.target])||!attackingCorps(prov[pr.target]).length))||
+   (pr.type==="persuade"&&pr.target&&(S.funds<18||S.pol<(prov[pr.target].fac==="local"?3:5)))||
+   (pr.type==="propaganda"&&pr.target&&(S.funds<6||prov[pr.target].resist<=0||propagandizedThisMonth(prov[pr.target])));
+  if(illegal){
+   const fb=aiLegalFallback(pr.type);
+   pr.type=fb.type;delete pr.target;delete pr.fac;delete pr.dip;
+   if(fb.target)pr.target=fb.target;
+   if(fb.dip)pr.dip=fb.dip;
+   pr._repaired=true;
+  }
+  if(pr.type==="persuade"&&pr.target)pr.fac=prov[pr.target].fac;
+  if(proposalBanned(pr.advisor,pr.type)){ /* 同顧問同類連提：換一位顧問，不作廢 */
+   const alt=ADV_NAMES.find(n=>!proposalBanned(n,pr.type));
+   if(alt)pr.advisor=alt;else{const fb=aiLegalFallback(null);pr.type=fb.type;delete pr.target;delete pr.dip;
+    if(fb.target)pr.target=fb.target;if(fb.dip)pr.dip=fb.dip;
+    if(pr.type==="persuade"&&pr.target)pr.fac=prov[pr.target].fac;}
+  }
+  if(pr._repaired){pr.title=proposalOrder(pr);pr.body=pr.advisor+"：原案條件不合，參謀部改擬此令，請總司令決斷。"}
+  if(!pr.title)pr.title=proposalOrder(pr);
+  if(!pr.body)pr.body=pr.advisor+"：局勢如此，請總司令決斷，"+proposalOrder(pr)+"。";
   pr.quality=advQuality(pr.advisor);pr.month=S.y+"/"+S.m;
   return pr;
  }catch(e){return null}
@@ -1168,11 +1233,12 @@ function scheduleAiTurn(placeholder){
   (ctx.letterFac?"敵將電文由"+leader+"（"+FACTIONS[ctx.letterFac].name+"）就"+ctx.letterPlace+"局勢發出，符合其性格。":"無敵將電文，letter 填空字串。")+
   '只回一個 JSON 物件，不要 markdown、不要其他文字，格式：{"proposal":{"advisor":"五位顧問之一","type":"attack|persuade|propaganda|rest|finance|diplomacy 之一","target":"省份id（attack/persuade/propaganda 必填且只能用局勢列出的 id；rest/finance 省略）","dip":"jp|su|west（只有 diplomacy 填）","title":"具體軍令標題20字內","body":"顧問發言含姓名開頭，120字內完整句","dissent":"另一顧問異議50字內完整句"},"headline":"報紙頭條40字內完整一句","letter":"敵將電文100字內完整句","situation":'+(legal.length?'{"type":"合法清單類型","fac":"清單fac","fac2":"清單有fac2才填","title":"事件標題20字內","body":"事件敘述120字內完整句"}':'null')+'}'+
   "提案依局勢挑最合理一項並多樣化，資源不足不要提（進攻需彈藥糧草、策反需政治點軍費、宣傳休整需軍費）："+proposalBanText()+
+  "合法 target id 只能從這裡選（填 id，不要填省名）：進攻/宣傳="+Object.values(prov).filter(p=>aiAttackable(p)).map(p=>p.id).join(",")+"；策反="+AI_PERSUADABLE.map(f=>persuadeTarget(f)).filter(Boolean).map(p=>p.id).join(",")+"。title/body/dissent 嚴禁任何數字與百分比。"+
   "資源吃緊才 rest，日本態度低才 diplomacy jp，可策反且划算就 persuade。title 必須是具體軍令「誰＋做什麼＋打哪裡＋目標」。不要捏造局勢外省份或數字。"+AI_RULES;
- callGemini(prompt).then(text=>{
+ callGemini(prompt,true).then(text=>{
   if(seq!==aiProposalSeq||!S||S.over)return;
   if(!S.proposal||S.proposal._id!==placeholderId||S.proposal.month!==month)return;
-  let obj=null;try{obj=JSON.parse(text.replace(/^```(?:json)?\s*/i,"").replace(/```\s*$/,""))}catch(e){obj=null}
+  let obj=null;try{const a=text.indexOf("{"),b=text.lastIndexOf("}");obj=JSON.parse(a>=0&&b>a?text.slice(a,b+1):text)}catch(e){obj=null}
   const pr=obj?validateAiProposal(obj.proposal):null;
   if(!pr){failAiTurn(placeholder,seq,"AI 回傳不合格（提案未通過白名單驗證）");return}
   finishAiTurn(placeholder,pr,seq,{
@@ -1309,13 +1375,13 @@ function winChance(p,enemyScale){
  const resMod=(S.ammo<15?0.72:S.ammo<35?0.9:1)*(S.food<=0?0.55:S.food<15?0.68:S.food<35?0.88:1);
  const a=atk*(FACTIONS.nra.skill/80)*(S.soviet?1.12:1)*(0.78+S.morale/250)*(1+gen.mod/200)*resMod;
  const ec=enemyCorpsAt(p.id);const defF=ec.length?ec.reduce((s,c)=>s+c.troops*branchFactor(c,"defense",p),0)/Math.max(1,ec.reduce((s,c)=>s+c.troops,0)):1;
- const d=enemyStrength(p)*(enemyScale||1)*defF*(FACTIONS[p.fac].skill/80)*(0.68+p.resist/145)*(1+fortLv(p.id)*0.14)*1.30; /* v7.4 難度拉高：守方更硬 */ /* v7.0 抵抗權重加大，宣傳降抵抗更值錢；守方地利下修 */
+ const d=enemyStrength(p)*(enemyScale||1)*defF*(FACTIONS[p.fac].skill/80)*(0.68+p.resist/145)*(1+fortLv(p.id)*0.14)*1.30; /* v7.5 守方地利維持，難度微降靠反撲與維護 */ /* v7.0 抵抗權重加大，宣傳降抵抗更值錢；守方地利下修 */
  let c=a/(a+d);if(S._propBonus)c+=S._propBonus;if(S.propMonth&&S.propMonth[p.id]!=null&&monthIndex()-S.propMonth[p.id]<=1)c+=0.03; /* v7.1 宣傳降溫：近月進攻勝算+3% */
  if(allyFrom.length)c+=0.05; /* v7.1 結盟價值：協攻勝算+5% */
  if((S.warlordAlliances||[]).some(w=>w.until>=monthIndex()&&(w.a===p.fac||w.b===p.fac)))c-=0.04;
  if(S.allyBuff)c+=S.allyBuff;
  c+=failPity(); /* v6.4 連敗保底中間值 */
- c=clamp(0.01+c*0.84,0.04,0.85);if(S.edictBuff&&S.edictBuff.target===p.id)c=clamp(c+0.14,0.04,0.88); /* v6.8 勝算保守壓縮高段；親令仍+14%，顯示與實際一致 */return c;
+ c=clamp(0.01+c*0.85,0.04,0.86);if(S.edictBuff&&S.edictBuff.target===p.id)c=clamp(c+0.14,0.04,0.89); /* v7.5 勝算封頂微升 */ /* v6.8 勝算保守壓縮高段；親令仍+14%，顯示與實際一致 */return c;
 }
 function ensureCmdState(){
  if(S.prestige==null)S.prestige=62;
@@ -2009,7 +2075,7 @@ function cmdAttack(p){
   S.stats.won++;S.stats.captured++;
   const remain=Math.min(3.8,Math.max(2.0,p.troops*rnd(0.14,0.26))); /* v7.4 收編再下修 */ /* v7.3 收編下修並封頂，防攻克即灌守備雪球 */
   log("軍令："+orderText("attack",p.id)+"。"+flavor+"主將"+S.general+"（"+gen.trait+"）統籌，"+atkName+"攻克"+p.name+"，守將"+defName+"（"+FACTIONS[defFac].leader+"部）潰退。我軍傷亡 "+lossA+" 萬，繳獲收編後駐軍 "+remain.toFixed(1)+" 萬。","good",S.y+"/"+S.m);
-  p.fac="nra";p.troops=remain;p.resist=30;p.defender=mainCorps?mainCorps.cmdr:(unusedGeneral(new Set([...myCorps(),...enemyCorps()].map(c=>c.cmdr).concat(Object.values(prov).filter(x=>x!==p).map(x=>x.defender))))||(p.name+"守備司令"));
+  p.fac="nra";p.capturedMonth=monthIndex();p.troops=remain;p.resist=30;p.defender=mainCorps?mainCorps.cmdr:(unusedGeneral(new Set([...myCorps(),...enemyCorps()].map(c=>c.cmdr).concat(Object.values(prov).filter(x=>x!==p).map(x=>x.defender))))||(p.name+"守備司令"));
   if(mainCorps){mainCorps.prov=p.id;mainCorps.status="駐防";mainCorps.movedMonth=monthIndex();S.selCorps=mainCorps.id}
   syncEnemyCorps();sanitizeGenerals();
   ensureCmdState();S.lastCapture={id:p.id,name:p.name,fac:defFac,method:"attack",defender:defName};
@@ -2057,7 +2123,7 @@ function cmdPersuade(p,cost){
     ((b.adj.some(id=>prov[id].fac==="nra")?1:0)-(a.adj.some(id=>prov[id].fac==="nra")?1:0))||b.troops-a.troops)
     .slice(0,persuadeTakeCount(facProvs.length));
   if(!take.includes(p)){take.pop();take.push(p)}
-  take.forEach(x=>{x.fac="nra";x.resist=35;x.troops=+Math.min(4.5,Math.max(2.5,x.troops*(fac==="local"?0.55:0.42)) /* v7.3 易幟整編保留約四成並封頂 */).toFixed(1);x.defectGarrison=monthIndex()+3;capTroops(x);n++}); /* 易幟省給駐軍不空城；整編保留約一半 */
+  take.forEach(x=>{x.fac="nra";x.capturedMonth=monthIndex();x.resist=35;x.troops=+Math.min(4.5,Math.max(2.5,x.troops*(fac==="local"?0.55:0.42)) /* v7.3 易幟整編保留約四成並封頂 */).toFixed(1);x.defectGarrison=monthIndex()+3;capTroops(x);n++}); /* 易幟省給駐軍不空城；整編保留約一半 */
   ensureStats().bannerProv+=n; /* v6.8 易幟省數與攻克分開 */
   if(fac!=="local")S.persuadedFacs[fac]=1;
   const remain=facProvs.filter(x=>x.fac===fac);
@@ -2115,7 +2181,7 @@ function cmdRest(){
 function enemyTurn(){
  /* 敵軍團規則狀態機：守勢/集結/反撲/撤退。AI 只寫電文頭條，不指揮敵軍。 */
  syncEnemyCorps();
- const u=unified();let raidBudget=u>=16&&Math.random()<0.5?2:1 /* v7.0 後期敵反撲加強 */; /* 每月最多兩支敵軍團發動反撲/襲擾，其餘守勢集結 */
+ const u=unified();let raidBudget=Math.random()<(u>=16?0.82:u>=8?0.68:0.52)?(u>=20&&Math.random()<0.3?2:1):0; /* v7.5 反撲降頻：先擲本月是否反撲，不是每月必來；後期才可能兩支 */
  enemyCorps().slice().sort(()=>Math.random()-0.5).forEach(c=>{
   if(isAlly(c.fac)){c.stance="盟友";return}
   const home=prov[c.prov];if(!home||home.fac!==c.fac)return;
@@ -2133,10 +2199,12 @@ function enemyTurn(){
   if(adjMine.length){
    /* 反撲：挑守備最薄弱的我軍省；守備算駐守，偷襲門檻更高（v6.9） */
    const sorted=adjMine.slice().sort((a,b)=>(corpsAt(a.id).reduce((x,k)=>x+k.troops,0)+a.troops)-(corpsAt(b.id).reduce((x,k)=>x+k.troops,0)+b.troops));
-   const t=sorted[0],defCorps=corpsAt(t.id);
+   const t=sorted.find(x=>x.capturedMonth==null||monthIndex()-x.capturedMonth>0)||null; /* v7.5 新克省當月不被反撲奪回，給駐防喘息 */
+   if(!t){c.stance="守勢";home.resist=clamp(home.resist+2,5,100);return}
+   const defCorps=corpsAt(t.id);
    const defPower=defCorps.reduce((x,k)=>x+k.troops*branchFactor(k,"defense",t)*(k.fortified?1.35:k.status==="行軍"?0.75:1)*(0.8+k.morale/250),0)+t.troops*1.2+fortLv(t.id)*2; /* v6.4 空城地方守備全額計入防禦 */
    const allyDef=allyAdj(t);
-   const aggression=(u>=16?0.30:u>=8?0.22:0.12)*(c.raidCdMonth===monthIndex()?0:1); /* v7.3 同一敵軍團反攻後下月整補，不連月反撲 */
+   const aggression=(u>=16?0.26:u>=8?0.19:0.12)*(c.raidCdMonth===monthIndex()?0:1); /* v7.5 反撲機率下修；同一敵軍團反攻後下月整補 */
    if(raidBudget>0&&Math.random()<aggression){
     raidBudget--;c.stance="反撲";c.raidCdMonth=monthIndex()+1; /* v7.3 反攻維護冷卻 */
     recordBattle(t.id);recordMarch(c.prov,t.id,c.fac);
@@ -2521,13 +2589,13 @@ function cmdEndMonth(){
  if(S.over){showCmdEnding();return}
  const prevMonth={y:S.y,m:S.m},beforeSnap=S._monthStart&&S._monthStart.y===S.y&&S._monthStart.m===S.m?S._monthStart:monthSnapshot();
  const lastTurn=turnNumber()>=MAX_TURNS;
- enemyTurn();if(unified()>=20&&Math.random()<0.08)enemyTurn();pruneDetachments();randomEvent();generalRisks();
+ enemyTurn();if(unified()>=20&&Math.random()<0.03)enemyTurn(); /* v7.5 後期額外反撲回合大幅降頻 */pruneDetachments();randomEvent();generalRisks();
  /* 月底經濟：稅收與消耗 */
  const riotN=Object.keys(S.riots||{}).length;
  const uNow=unified();const taxBase=7.5+Math.min(uNow,10)*1.4+Math.max(0,uNow-10)*0.3+(S.dip.west>=60?3:S.dip.west<=30?-2:0); /* v7.1 經濟壓力：後期稅收遞減更陡 */
  const tax=Math.max(0,taxBase*(S.morale<25?0.65:1)-riotN*4);
  const tt=corpsTroops(); /* 糧耗含地方守備（半耗）；總兵力顯示含地方守備 */
- const upkeep=tt*0.08+Math.max(0,tt-35)*0.14+Math.max(0,uNow-15)*0.7; /* v7.4 維護拉高 */ /* v7.1 經濟壓力：軍餉維護＋後期行政費（統一>15省每省+0.6） */
+ const upkeep=tt*0.07+Math.max(0,tt-35)*0.12+Math.max(0,uNow-15)*0.6; /* v7.5 維護微降 */ /* v7.1 經濟壓力：軍餉維護＋後期行政費（統一>15省每省+0.6） */
  const gt=localGarrisonTroops();let foodUse=2+unified()*0.28+tt*0.036+gt*0.018+Math.max(0,tt-60)*0.03; /* v7.0 糧耗下修，守備仍半耗 */
  if(hasAttachment("log")){const lp=allAttachments().find(x=>x.k==="log").c.prov;
   foodUse=Math.max(1.2,foodUse-corpsAt(lp).length*1.5)} /* 輜重配屬：同省軍團少耗糧 */
@@ -2571,7 +2639,7 @@ function cmdEndMonth(){
  myCorps().forEach(c=>{c.troops=+(c.troops+0.2*restGainScale()*recruitScale()).toFixed(1)});enforceTotalCap();enforceGarrisonCap();
  /* v7.3 敵軍維護：大軍團與超編省兵每月耗損，不能無成本集結反攻 */
  enemyCorps().forEach(c=>{if(c.troops>6)c.troops=+(c.troops-Math.min(0.35,(c.troops-6)*0.04)).toFixed(1);if(c.stance==="反撲")c.morale=clamp(c.morale-3,0,100)});
- Object.values(prov).forEach(p=>{if(p.fac!=="nra"&&p.fac!=="japan"&&p.id!=="xizang"){if(p.troops>8)p.troops=+(p.troops-Math.min(0.3,(p.troops-8)*0.03)).toFixed(1);p.troops+=(p.troops>=10?0.06:0.14);capTroops(p);if(S.propMonth[p.id]==null||monthIndex()-S.propMonth[p.id]>1)p.resist=clamp(p.resist+2,0,100) /* v7.1 宣傳降溫：抵抗回復+2、只護1月 */}}); /* v6.4 敵抵抗每月回復+2（上月剛宣傳者暫不回復） */
+ Object.values(prov).forEach(p=>{if(p.fac!=="nra"&&p.fac!=="japan"&&p.id!=="xizang"){if(p.troops>8)p.troops=+(p.troops-Math.min(0.3,(p.troops-8)*0.03)).toFixed(1);p.troops+=(p.troops>=10?0.05:0.12); /* v7.5 敵兵成長微放緩 */capTroops(p);if(S.propMonth[p.id]==null||monthIndex()-S.propMonth[p.id]>1)p.resist=clamp(p.resist+2,0,100) /* v7.1 宣傳降溫：抵抗回復+2、只護1月 */}}); /* v6.4 敵抵抗每月回復+2（上月剛宣傳者暫不回復） */
  Object.keys(S.fort||{}).forEach(id=>{if(!garrisonStationed(prov[id])&&Math.random()<0.35) /* v6.9 守備駐守維護工事，不衰減 */{S.fort[id]--;if(S.fort[id]<=0)delete S.fort[id]}});
  checkRiot();
  timedEvents();
