@@ -74,6 +74,11 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:6px 12px 18px
 .adv b{color:var(--gold)}
 .ai-input{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0a1628;color:var(--text);font:inherit;margin:8px 0}
 .ai-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0;font-size:14px}
+.home-ai{border:1px solid var(--gold);border-radius:16px;padding:14px 16px;margin-top:14px;background:linear-gradient(160deg,rgba(236,189,85,.14),rgba(47,111,208,.10));box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.home-ai h3{margin:0 0 6px;font-family:var(--serif);font-size:18px;color:var(--gold)}
+.home-ai p{margin:0;font-size:13px;color:#d7e2f1;line-height:1.65}
+.home-ai .ai-status{font-size:13px;color:#9fe6b0;margin-top:6px}
+.home-ai .btns{grid-template-columns:1fr 1fr}
 .guide{border:1px solid var(--gold);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:13px;line-height:1.7;background:rgba(236,189,85,.08)}.topbtns button{min-height:36px;padding:6px 12px;font-size:13px}
 .overlay.show{animation:fade .25s}.overlay.show .sheet{animation:rise .28s}
 @keyframes fade{from{opacity:0}}@keyframes rise{from{opacity:0;transform:translateY(16px)}}
@@ -114,7 +119,19 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:6px 12px 18px
 <h2>北伐 1926</h2>
 <p>1926 年 7 月，國民革命軍自廣州誓師北伐。敵軍總兵力數倍於你，卻各懷鬼胎、互不救援——逐個擊破、策反易幟，才是北伐成功的關鍵。</p>
 <p><b>怎麼玩（30 秒上手）</b>：點地圖上的省份看守將與勝算 → 用每月 3 道軍令進攻／策反／宣傳／休整 → 看參謀提案，批准、減半或否決 → 關鍵時刻下親令（耗威望）。1928 年底前統一全國獲勝；拖太久或惹怒日本，結局會不一樣。</p>
-<p><b>🤖 v4 AI 層（選用）</b>：點上方「🤖 AI」填你自己的 Gemini API Key，參謀提案、敵將電文、本月頭條、少尉版長官訓話會由 AI 依戰局即時生成。沒填 Key 完全照舊玩內建劇本；AI 只寫台詞與提案文字，勝負與數值仍由遊戲規則決定。</p>
+<p><b>🤖 v4 AI 層（選用）</b>：在下方填你自己的 Gemini API Key，參謀提案、敵將電文、本月頭條、少尉版長官訓話會由 AI 依戰局即時生成。沒填 Key 完全照舊玩內建劇本；AI 只寫台詞與提案文字，勝負與數值仍由遊戲規則決定。</p>
+<div class="home-ai" id="home-ai">
+<h3>🤖 AI 參謀（選用）</h3>
+<p>填你自己的 Gemini API Key（與生化複習網站同一把即可），參謀、敵將與長官會依戰局即時發言。Key 只存這台裝置的瀏覽器（localStorage），不上傳伺服器；不填就用內建劇本，照常玩。</p>
+<label for="home-ai-key" style="font-size:14px;display:block;margin-top:8px">Gemini API Key</label>
+<input class="ai-input" id="home-ai-key" type="password" autocomplete="off" placeholder="貼上你的 Gemini API Key">
+<div class="ai-row"><label><input type="checkbox" id="home-ai-show"> 顯示 Key</label>
+<label><input type="checkbox" id="home-ai-on"> 啟用 AI</label></div>
+<div class="ai-status" id="home-ai-status"></div>
+<div class="btns">
+<button class="primary" id="home-ai-save">儲存 Key</button>
+<button id="home-ai-clear">清除 Key</button>
+</div></div>
 <div class="modecards">
 <button class="modecard" id="pick-cmd"><h3>🎖 總司令</h3><p>你是蔣中正，參謀長白崇禧。逐個擊破吳佩孚、孫傳芳、張作霖，策反易幟。管資源、派將領、應付日蘇英美，1928 年底前統一全國——結局不只一種。</p></button>
 <button class="modecard" id="pick-help"><h3>？ 先看完整介紹</h3><p>背景、兩種模式玩法、勝利條件、資源與操作說明。新手建議先看一遍（約 1 分鐘）。</p></button>
@@ -140,7 +157,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:6px 12px 18px
 </ul>
 <h3>🤖 AI 層（v4，選用）</h3>
 <ul>
-<li><b>怎麼開</b>：點畫面最上方「🤖 AI」，貼上你自己的 Gemini API Key（與生化複習網站同一把即可），存好就生效；可隨時關閉 AI 開關或清除 Key。</li>
+<li><b>怎麼開</b>：在首頁「🤖 AI 參謀」卡片貼上你自己的 Gemini API Key（與生化複習網站同一把即可），按「儲存 Key」就生效；遊戲中也可點畫面最上方「🤖 AI」修改，兩處同步。可隨時關閉 AI 開關或清除 Key。</li>
 <li><b>Key 存放</b>：Key 只存你這台裝置的瀏覽器（localStorage），不上傳任何伺服器；呼叫時直接由你的瀏覽器送往 Google Gemini。換裝置要重新填。</li>
 <li><b>沒 Key 照舊</b>：不填 Key、關掉開關、或 AI 連不上時，全部自動用內建劇本，遊戲照常進行，不會卡住。</li>
 <li><b>AI 做什麼</b>：總司令模式的每月參謀提案（標「🤖 AI 參謀」）、攻下省份或策反成功後的敵將電文、每月報紙頭條；少尉模式每場戰役後的長官訓話。</li>
@@ -517,10 +534,28 @@ function aiStatusText(){
  return k?("目前狀態：已儲存 Key（••••"+k.slice(-4)+"），AI "+(aiIsOn()?"開啟":"關閉")+"。")
         :"目前狀態：尚未填 Key，使用內建劇本。";
 }
+function syncAiInputs(){
+ const k=aiGetKey(),on=aiIsOn(),st=aiStatusText();
+ [["ai-key","ai-on","ai-status"],["home-ai-key","home-ai-on","home-ai-status"]].forEach(ids=>{
+  const inp=$(ids[0]),chk=$(ids[1]),status=$(ids[2]);
+  if(inp)inp.value=k;if(chk)chk.checked=on;if(status)status.textContent=st;
+ });
+}
+function saveAiKey(inputId,onId){
+ try{const v=$(inputId).value.trim();
+  if(v)localStorage.setItem(AI_KEY_LS,v);else localStorage.removeItem(AI_KEY_LS);
+  localStorage.setItem(AI_ON_LS,$(onId).checked?"1":"0");
+ }catch(e){}
+ syncAiInputs();
+ toast(aiAvailable()?"🤖 AI 已開啟，下一份參謀提案由 AI 生成":"已儲存（目前用內建劇本）");
+}
+function clearAiKey(){
+ try{localStorage.removeItem(AI_KEY_LS)}catch(e){}
+ syncAiInputs();toast("Key 已清除，改用內建劇本");
+}
 function openAiSettings(){
- try{$("ai-key").value=aiGetKey()}catch(e){}
+ syncAiInputs();
  $("ai-key").type="password";$("ai-show").checked=false;
- $("ai-on").checked=aiIsOn();$("ai-status").textContent=aiStatusText();
  $("ai-settings").classList.add("show");
 }
 /* ===== 總司令模式 ===== */
@@ -1286,19 +1321,13 @@ $("btn-ai").onclick=openAiSettings;
 $("ai-close").onclick=()=>$("ai-settings").classList.remove("show");
 $("ai-settings").addEventListener("click",e=>{if(e.target===$("ai-settings"))$("ai-settings").classList.remove("show")});
 $("ai-show").onchange=e=>{$("ai-key").type=e.target.checked?"text":"password"};
-$("ai-save").onclick=()=>{
- try{const v=$("ai-key").value.trim();
-  if(v)localStorage.setItem(AI_KEY_LS,v);else localStorage.removeItem(AI_KEY_LS);
-  localStorage.setItem(AI_ON_LS,$("ai-on").checked?"1":"0");
- }catch(e){}
- $("ai-status").textContent=aiStatusText();
- toast(aiAvailable()?"🤖 AI 已開啟，下一份參謀提案由 AI 生成":"已儲存（目前用內建劇本）");
-};
-$("ai-clear").onclick=()=>{
- try{localStorage.removeItem(AI_KEY_LS)}catch(e){}
- $("ai-key").value="";$("ai-status").textContent=aiStatusText();toast("Key 已清除，改用內建劇本");
-};
-$("btn-mode").onclick=()=>$("home").classList.add("show");
+$("ai-save").onclick=()=>saveAiKey("ai-key","ai-on");
+$("ai-clear").onclick=clearAiKey;
+$("home-ai-show").onchange=e=>{$("home-ai-key").type=e.target.checked?"text":"password"};
+$("home-ai-save").onclick=()=>saveAiKey("home-ai-key","home-ai-on");
+$("home-ai-clear").onclick=clearAiKey;
+syncAiInputs();
+$("btn-mode").onclick=()=>{syncAiInputs();$("home").classList.add("show")};
 $("btn-reset").onclick=()=>{
  if(!MODE){$("home").classList.add("show");return}
  modal("重新開局？","目前這個模式的進度會清除。",[{t:"重新開局",primary:true,fn:()=>{MODE==="cmd"?startCmd(true):startLt(true);toast("重新開局")}},{t:"繼續目前戰局"}]);
