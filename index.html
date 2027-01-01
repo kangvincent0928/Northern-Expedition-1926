@@ -139,7 +139,7 @@ body.cmd .stats:not(.all) .stat:nth-child(n+8){display:none}
 <div class="muted" style="margin-top:8px">進度自動存在這個瀏覽器。地圖為真實省份邊界，依 1926 年省制標示（直隸、綏遠、察哈爾、熱河）。</div></section>
 </div>
 </main>
-<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v7.5 AI修復 · 反撲降頻 · 難度微降 · 軍團特性 · 30 回合</footer>
+<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v7.6 定案 · 難度微降 · AI修復 · 反撲降頻 · 軍團特性 · 30 回合</footer>
 <nav id="dock"></nav>
 <div id="toast"></div>
 <div class="overlay" id="modal"><div class="sheet"><h2 id="m-title"></h2><p id="m-body"></p><div class="btns" id="m-btns"></div></div></div>
@@ -1375,13 +1375,13 @@ function winChance(p,enemyScale){
  const resMod=(S.ammo<15?0.72:S.ammo<35?0.9:1)*(S.food<=0?0.55:S.food<15?0.68:S.food<35?0.88:1);
  const a=atk*(FACTIONS.nra.skill/80)*(S.soviet?1.12:1)*(0.78+S.morale/250)*(1+gen.mod/200)*resMod;
  const ec=enemyCorpsAt(p.id);const defF=ec.length?ec.reduce((s,c)=>s+c.troops*branchFactor(c,"defense",p),0)/Math.max(1,ec.reduce((s,c)=>s+c.troops,0)):1;
- const d=enemyStrength(p)*(enemyScale||1)*defF*(FACTIONS[p.fac].skill/80)*(0.68+p.resist/145)*(1+fortLv(p.id)*0.14)*1.30; /* v7.5 守方地利維持，難度微降靠反撲與維護 */ /* v7.0 抵抗權重加大，宣傳降抵抗更值錢；守方地利下修 */
+ const d=enemyStrength(p)*(enemyScale||1)*defF*(FACTIONS[p.fac].skill/80)*(0.68+p.resist/145)*(1+fortLv(p.id)*0.14)*1.18; /* v7.6 定案難度微降：守方地利1.30→1.18，模擬統一約25/60 */ /* v7.0 抵抗權重加大，宣傳降抵抗更值錢；守方地利下修 */
  let c=a/(a+d);if(S._propBonus)c+=S._propBonus;if(S.propMonth&&S.propMonth[p.id]!=null&&monthIndex()-S.propMonth[p.id]<=1)c+=0.03; /* v7.1 宣傳降溫：近月進攻勝算+3% */
  if(allyFrom.length)c+=0.05; /* v7.1 結盟價值：協攻勝算+5% */
  if((S.warlordAlliances||[]).some(w=>w.until>=monthIndex()&&(w.a===p.fac||w.b===p.fac)))c-=0.04;
  if(S.allyBuff)c+=S.allyBuff;
  c+=failPity(); /* v6.4 連敗保底中間值 */
- c=clamp(0.01+c*0.85,0.04,0.86);if(S.edictBuff&&S.edictBuff.target===p.id)c=clamp(c+0.14,0.04,0.89); /* v7.5 勝算封頂微升 */ /* v6.8 勝算保守壓縮高段；親令仍+14%，顯示與實際一致 */return c;
+ c=clamp(0.01+c*0.88,0.04,0.88);if(S.edictBuff&&S.edictBuff.target===p.id)c=clamp(c+0.14,0.04,0.91); /* v7.6 勝算壓縮放寬、封頂88%，親令+14%封頂91% */ /* v6.8 勝算保守壓縮高段；親令仍+14%，顯示與實際一致 */return c;
 }
 function ensureCmdState(){
  if(S.prestige==null)S.prestige=62;
