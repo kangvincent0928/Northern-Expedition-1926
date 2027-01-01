@@ -129,15 +129,30 @@ body.cmd .stats:not(.all) .stat:nth-child(n+8){display:none}
 .ltcell.rngout{opacity:.45;filter:grayscale(.6)}
 .ltrangelab{display:block;font-size:10px;font-weight:bold;color:#ffb199}
 .ltrangelab.ok{color:#ffd76a}
-.ltunit{display:block;border-radius:6px;padding:2px;font-weight:700;font-size:11px}
-.ltunit.me{background:#1d5c38}.ltunit.ally{background:#27618f}.ltunit.foe{background:#7a2d2d}
+/* v8.8 單位棋子：滿洲1904式兵推棋（羊皮紙邊、軍種圖標、陣營色帶） */
+.ltcell{background:linear-gradient(160deg,#2a3d55,#1d2c40)}
+.ltcell.road{background:linear-gradient(90deg,#4a4232 42%,#6b5d40 42%,#6b5d40 58%,#4a4232 58%)}
+.ltcell.cover{background:radial-gradient(circle at 22% 30%,#2e5c3a 0 18%,transparent 19%),radial-gradient(circle at 72% 62%,#2e5c3a 0 20%,transparent 21%),radial-gradient(circle at 45% 82%,#265032 0 15%,transparent 16%),linear-gradient(160deg,#23402e,#1a3324)}
+.ltcell.high{background:repeating-radial-gradient(circle at 50% 55%,#6b5636 0 7px,#54432a 7px 14px)}
+.ltcell.river{background:repeating-linear-gradient(115deg,#174a6b 0 9px,#1d5a80 9px 13px,#174a6b 13px 22px)}
+.ltcell.bunker{background:repeating-linear-gradient(0deg,#4a2e2e 0 8px,#3c2424 8px 10px),#4a2e2e}
+.ltunit{display:flex;flex-direction:column;align-items:center;gap:0;border-radius:7px;padding:2px 2px 3px;font-weight:700;font-size:11px;line-height:1.2;color:#f5ecd7;border:1.5px solid #d8c49a;box-shadow:0 2px 4px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.25);position:relative;margin-top:2px}
+.ltunit::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;border-radius:7px 7px 0 0;background:var(--stripe,#d8c49a)}
+.ltunit.me{background:linear-gradient(165deg,#2e6b45,#1d4a2e);--stripe:#e8c96a;color:#cfe3ae}
+.ltunit.ally{background:linear-gradient(165deg,#2f6d9e,#1f4c70);--stripe:#9fc6e8;color:#bcd9f2}
+.ltunit.foe{background:linear-gradient(165deg,#8a3535,#5f2222);--stripe:#e0a458;color:#f0c9a8}
+.lticon{display:block;width:40px;height:27px;margin-top:3px}
+.lticon svg{width:100%;height:100%;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
+.ltuname{color:#f5ecd7;text-shadow:0 1px 2px rgba(0,0,0,.7);white-space:nowrap}
+.ltow{display:inline-block;background:#e8c96a;color:#3a2c10;border-radius:99px;padding:0 6px;font-size:9.5px;font-weight:800;margin-top:1px}
+.ltcell.sel .ltunit{box-shadow:0 0 0 2px #fff,0 4px 8px rgba(0,0,0,.6);transform:translateY(-1px)}
 .ltsup{height:4px;background:#111;border-radius:2px;margin-top:2px}.ltsup i{display:block;height:100%;background:#e8b13c;border-radius:2px}
 .ltactions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.ltactions button{min-height:52px;padding:6px 4px;font-size:13px;line-height:1.35}.ltactions button small{display:block;font-size:11px;color:var(--muted);font-weight:normal}.ltactions button:disabled{opacity:.45}.ltcell.win{outline:3px solid var(--gold);background:#6b5636;font-weight:bold}.ltactions button.on{outline:2px solid var(--gold)}
 /* v8.4 少尉：中國地圖縮小、戰場為主 */
 body.lt main{max-width:1420px}
 @media(min-width:900px){body.lt main{grid-template-columns:.36fr 1.64fr}body.lt #mapwrap{opacity:.94}body.lt .legend{display:none}body.lt .zoom{display:none}}
 @media(max-width:899px){body.lt #mapwrap{max-height:170px}body.lt .legend{display:none}}
-.ltcell{min-height:74px}
+.ltcell{min-height:98px}
 .lthp,.ltsup{display:block;height:7px;background:#0a0f18;border:1px solid rgba(255,255,255,.25);border-radius:99px;margin-top:3px;overflow:hidden}
 .lthp i{display:block;height:100%;background:#43d17c}.lthp i.low{background:#e5484d}
 .ltsup i{display:block;height:100%;background:#e8b13c}
@@ -168,7 +183,7 @@ body.lt main{max-width:1420px}
 <div class="muted" style="margin-top:8px">進度自動存在這個瀏覽器。地圖為真實省份邊界，依 1926 年省制標示（直隸、綏遠、察哈爾、熱河）。</div></section>
 </div>
 </main>
-<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v8.7 參謀制 · 少尉格子戰場（守軍封橋／射程高亮） · 30 回合</footer>
+<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v8.8 參謀制 · 少尉格子戰場（守軍封橋／射程高亮／兵推棋子） · 30 回合</footer>
 <nav id="dock"></nav>
 <div id="toast"></div>
 <div class="overlay" id="modal"><div class="sheet"><h2 id="m-title"></h2><p id="m-body"></p><div class="btns" id="m-btns"></div></div></div>
@@ -3210,6 +3225,13 @@ function tacNew(){
    {id:"e2",side:"foe",name:"東守軍班",x:3,y:2,hp:8,max:8,sup:0,ap:2,mg:false,ow:true}]};
 }
 function tacU(id){return L.tac.units.find(u=>u.id===id)}
+/* v8.8 單位圖標：步兵／機槍組／本部旗（SVG，陣營色由 CSS currentColor 帶） */
+function tacIcon(u){
+ const skin="#f2d7b6",dark="#2b2118";
+ if(u.mg)return "<svg viewBox='0 0 48 34'><circle cx='13' cy='9' r='4' fill='"+skin+"'/><path d='M6 10a7 6 0 0 1 14 0z' fill='currentColor'/><path d='M9 14h8l1 9h-9z' fill='currentColor'/><rect x='17' y='13' width='15' height='6' rx='2' fill='"+dark+"'/><rect x='31' y='14.5' width='13' height='3' fill='"+dark+"'/><path d='M21 19l-5 11M27 19l3 11M24 19v11' stroke='"+dark+"' stroke-width='2.4' fill='none'/><path d='M17 19q-4 6-9 7' stroke='#e8c96a' stroke-width='2' fill='none' stroke-dasharray='2.5 2'/></svg>";
+ if(u.id==="p0")return "<svg viewBox='0 0 48 34'><path d='M30 2v30' stroke='"+dark+"' stroke-width='2.6'/><path d='M30 3l15 4-15 5z' fill='#c0392b'/><path d='M34.5 5.2l1.1 2.2 2.4.3-1.7 1.7.4 2.4-2.2-1.2-2.1 1.2.4-2.4-1.8-1.7 2.4-.3z' fill='#f5d76e'/><circle cx='16' cy='9' r='4' fill='"+skin+"'/><path d='M9 10a7 6 0 0 1 14 0z' fill='currentColor'/><path d='M12 14h9l2 9h-5l-1 9h-4l-1-9h-3z' fill='currentColor'/><path d='M19 15l10-6 1.5 2.5L22 18z' fill='"+skin+"'/></svg>";
+ return "<svg viewBox='0 0 48 34'><circle cx='17' cy='7' r='4' fill='"+skin+"'/><path d='M10 8a7 6 0 0 1 14 0z' fill='currentColor'/><rect x='8' y='8' width='18' height='2' rx='1' fill='currentColor'/><path d='M13 12h9l2 10h-5l-1 10h-4l-1-10h-3z' fill='currentColor'/><rect x='9' y='13' width='5' height='8' rx='2' fill='"+dark+"' opacity='.55'/><path d='M20 13L39 4l2 3L24 17z' fill='"+dark+"'/><path d='M41 4l3-2 1 2-3 2z' fill='#c8ccd2'/><path d='M23 16l8 7-2 3-9-6z' fill='"+skin+"'/></svg>";
+}
 function tacSnap(){const t=L.tac;return JSON.stringify({turn:t.turn,sel:t.sel,mode:t.mode,grenades:t.grenades,msg:t.msg,fx:t.fx,units:t.units})}
 function tacPushHist(){const t=L.tac;if(!t.hist)t.hist=[];t.hist.push(tacSnap());if(t.hist.length>40)t.hist.shift()}
 function tacUndo(){const t=L.tac;if(!t.hist||!t.hist.length||t.done)return;const h=JSON.parse(t.hist.pop());
@@ -3415,7 +3437,7 @@ function ltTacDetail(st,rk,next){
    }
   }
   html+="<button class='ltcell "+cls+((x===2&&(y===1||y===3))?" obj win":"")+(sel&&sel.x===x&&sel.y===y?" sel":"")+(reach.includes(x+","+y)?" reach":"")+rngCls+fxCls+"' data-tx='"+x+"' data-ty='"+y+"'>"+cellName+rngLab+
-   (u?"<span class='ltunit "+u.side+"'>"+(t.fx&&u.id===t.fx.d?"💥":t.fx&&u.id===t.fx.a?"🔫":"")+u.name+(u.ow?" · 警戒":"")+"</span>"+
+   (u?"<span class='ltunit "+u.side+(u.mg?" mg":"")+"'><span class='lticon'>"+tacIcon(u)+"</span><span class='ltuname'>"+(t.fx&&u.id===t.fx.d?"💥":t.fx&&u.id===t.fx.a?"🔫":"")+u.name+"</span>"+(u.ow?"<span class='ltow'>🎯 警戒</span>":"")+"</span>"+
    "<span class='ltbarlab'>血 "+Math.max(0,u.hp)+"/"+u.max+"人"+(u.side==="me"?" · AP"+u.ap:"")+"</span><span class='lthp'><i class='"+(hpPct<=35?"low":"")+"' style='width:"+hpPct+"%'></i></span>"+
    "<span class='ltbarlab'>壓制 "+Math.round(u.sup)+(u.sup>=80?" 釘死":u.sup>=40?" 輕壓":"")+"</span><span class='ltsup'><i style='width:"+clamp(u.sup,0,100)+"%'></i></span>":"")+"</button>";
  }
