@@ -105,6 +105,9 @@ button.primary small{color:#fff1cf}
  body.cmd #btn-staff,body.cmd #btn-edict{display:none}
  #dock{gap:5px;padding-left:8px;padding-right:8px}#dock button{min-width:0;font-size:13px;padding:8px 2px}
 }
+.stat{min-width:0}
+.stat:first-child{grid-column:span 2}
+.stat:first-child b{white-space:normal;font-size:12px}
 </style></head><body>
 <header>
 <h1>北伐 <span class="yr">1926</span>｜統一兵推</h1>
@@ -125,7 +128,7 @@ button.primary small{color:#fff1cf}
 <div class="muted" style="margin-top:8px">進度自動存在這個瀏覽器。地圖為真實省份邊界，依 1926 年省制標示（直隸、綏遠、察哈爾、熱河）。</div></section>
 </div>
 </main>
-<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v6.6 奉系日方周旋 · 守備糧耗 · 平衡校準 · 30 回合</footer>
+<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v6.7 月初戰報 · 關東軍奪回 · 徵兵強徵 · 守備上限 · 30 回合</footer>
 <nav id="dock"></nav>
 <div id="toast"></div>
 <div class="overlay" id="modal"><div class="sheet"><h2 id="m-title"></h2><p id="m-body"></p><div class="btns" id="m-btns"></div></div></div>
@@ -162,17 +165,17 @@ button.primary small{color:#fff1cf}
 <li><b>資源</b>：軍費、彈藥、糧草、政治點、民心、蘇聯援助。缺彈缺糧勝算大跌；休整可把蘇聯援助轉成彈藥。</li>
 <li><b>參謀／顧問</b>：白崇禧（參謀長）、加倫（蘇聯顧問）、鄧演達（政治部主任）、宋子文（財政）、顧維鈞（外交）每月在參謀會議提案，你可<b>批准／減半／否決</b>。顧問常意見不同（加倫主速進、白崇禧主穩打），批准誰就漲誰的信任；提案品質看顧問能力與信任。</li>
 <li><b>親令</b>：總司令親自下令，效果強力但耗<b>威望</b>，有冷卻。限期攻克、策反要人、整軍經武、聯俄／聯英美、嚴令不得擾民。威望太低，將領會抗命；將領信任低時可在詳情面板「慰勞將領」耗軍令與軍費安撫回復信任、解除抗命。</li>
-<li><b>局勢與結盟</b>：每月可能發生軍閥結盟、內鬥、偷襲、勾結日本、主動求合作或投誠（AI 依戰局生成，沒 Key 用內建事件）。可與軍閥結盟：盟友協攻加勝算、可借道進攻（限與我軍接壤的盟友省借道打其鄰省，不能隔著盟友全境遠距離借道）、共同防禦，但可能背叛；盟友省份未易幟前不計入統一。西藏與日治台灣同為非北伐目標，不計入統一分母、不可進攻宣傳。</li>
+<li><b>局勢與結盟</b>：每月可能發生軍閥結盟、內鬥、偷襲、勾結日本、主動求合作或投誠（AI 依戰局生成，沒 Key 用內建事件）。可與軍閥結盟：盟友協攻加勝算、可借道進攻（限與我軍接壤的盟友省借道打其鄰省，不能隔著盟友全境遠距離借道）、共同防禦，但可能背叛；盟友省份未易幟前不計入統一。西藏與日治台灣同為非北伐目標，不計入統一分母、不可進攻宣傳；日軍佔領的遼寧、吉林、黑龍江屬「關東軍」勢力，可進攻、宣傳、偵查奪回並計入統一。每月結束先呈上月戰報（戰鬥／策反／事件／資源／日本奉系），按鈕再進參謀會議。休整補兵量隨民心增減；強徵補兵多但民心大跌、可能暴亂。地方守備有總量上限，可裁汰或轉補軍團。</li>
 <li><b>將領與外交</b>：主將個性影響勝算與傷亡，信任太低會抗命，唐生智甚至叛變。日本／蘇聯／英美態度影響援助、稅收、籌款與介入：親一方會得罪另一方，日本全面介入須同時逼近山東／華北且日本態度真低（見底附近），且會先警告、給外交挽回機會；外交提案對日效果較強，濟南事件也可先靠外交緩和避免硬碰，蘇聯態度太低援助會縮水，英美態度太低稅收與籌款打折；威望太低將領抗命、策反更難，威望高則諸將聽命。清黨、濟南事件的抉擇至關重要。</li>
 </ul>
-<h3>🪖 軍團制（v6.6 奉系日方周旋與平衡校準）</h3>
+<h3>🪖 軍團制（v6.7 月初戰報、關東軍與徵兵）</h3>
 <ul>
 <li><b>軍團</b>：我軍以軍團作戰（初始 4 支、上限 8 支），每支有番號、主將、兵力、士氣、位置與狀態（駐防／行軍／休整）。地圖上藍色標記是我軍軍團、紅色是敵軍團；點底部「🪖 軍團」開列表抽屜指派，手機上不用在地圖上擠著點。</li>
 <li><b>調兵</b>：每支軍團每月可移動一次到相鄰的我軍／盟友省份（行軍耗糧草、行軍當月防禦較弱）；沿鐵路（京漢、津浦、粵漢、隴海等）行軍少耗糧，且可直達兩省外。進攻須有軍團在目標鄰省，多支可協攻；攻克後主攻軍團進駐。省份若無軍團駐守、地方守備又薄弱，可能被敵軍團偷襲佔領——空城危險。</li>
 <li><b>常規</b>：駐防整備、補給休整不吃戰略軍令，只耗軍費（補兵補士氣，但休整當月不能進攻）。擴編新軍團耗軍費與政治點。</li>
 <li><b>分兵支隊</b>：軍團可分兵 30%／50% 成「X軍支隊」（支隊長由副將擔任，上限 6 支、每軍團 1 支，不佔軍團上限）。支隊可獨立調動、守城、協攻，主力進攻時分一支隊留守解空城；與母軍團同省可併回歸建，兵力見底被打散時殘部回歸母軍團。點軍團後在省份面板分兵／併回。</li>
 <li><b>編制（v6.1）</b>：每支我軍軍團選一種編制，不調百分比——<b>步兵軍</b>守城強；<b>砲兵加強</b>攻工事強但耗彈高、本月剛移動就進攻火力減半；<b>騎兵加強</b>不靠鐵路可跨兩省、打贏追擊多扣敵兵，但攻工事弱、耗糧高；<b>工兵加強</b>駐防整備便宜、戰力略低。砲兵與輜重跨兩省只能走鐵路。點選軍團可在省份面板改編制（每月限一次）。</li>
-<li><b>配屬單位</b>：輜重與航空隊不是兵種編成，而是全軍合計最多 2 個配屬（每種 1 個）。輜重配屬讓同省軍團月底少耗糧、傷亡較低；航空隊配屬（1927 年 7 月或統一 8 省後可配）加強偵查並自動偵查鄰省。敵軍不分兵種編制，勝算較易判讀。</li>
+<li><b>配屬單位</b>：輜重與航空隊不是兵種編成，而是全軍合計最多 2 個配屬（每種 1 個）。輜重配屬讓同省軍團月底少耗糧、傷亡較低；航空隊配屬（1927 年 7 月或統一 8 省後可配，每次配屬耗軍費 8、每月限配屬一次）加強偵查並自動偵查鄰省。敵軍不分兵種編制，勝算較易判讀。</li>
 <li><b>放大看部署</b>：全圖看軍團旗標；放大地圖（＋／雙指）顯示我軍編制圖標實際位置——主力前線、砲兵後方、騎兵側翼、工兵近工事、配屬在後，圖標避讓不溢出省份。敵軍只顯示軍團標記。選中軍團可下特殊部署：<b>伏擊</b>（守城反殺強）、<b>梯次</b>（攻守均衡、傷亡低）、<b>集中炮擊</b>（砲兵加強編制攻城大加成，耗額外彈藥），每月每支可調整一次。</li>
 <li><b>回合上限</b>：1926 年 7 月至 1928 年 12 月共 <b>30 回合</b>，頂欄顯示第幾回合與剩餘回合；第 30 回合結束仍未統一，依割據結局結算。</li>
 <li><b>敵軍團</b>：軍閥軍團依局勢守勢／集結／反撲／撤退（規則引擎），AI 只寫電文與頭條，不指揮敵軍。</li>
@@ -231,7 +234,8 @@ const FACTIONS={
  tang:{name:"唐生智・湘軍",color:"#b0663f",leader:"唐生智",skill:72},
  li:{name:"李宗仁・桂系",color:"#2e8a91",leader:"李宗仁",skill:84},
  local:{name:"地方勢力",color:"#4c5a6e",leader:"地方軍閥",skill:62},
- japan:{name:"日治台灣",color:"#7d4a4a",leader:"日本台灣總督",skill:85}
+ japan:{name:"日治台灣",color:"#7d4a4a",leader:"日本台灣總督",skill:85},
+ kwantung:{name:"關東軍（日佔東北）",color:"#8c2f2f",leader:"關東軍司令官",skill:88}
 };
 const DEFENDERS={xinjiang:"楊增新",xizang:"達賴喇嘛政權",qinghai:"馬麒",gansu:"劉郁芬",ningxia:"門致中",suiyuan:"張之江",chahaer:"高維嶽",rehe:"湯玉麟",heilongjiang:"吳俊陞",jilin:"張作相",liaoning:"張學良",hebei:"褚玉璞",shanxi:"商震",shaanxi:"楊虎城",shandong:"張宗昌",henan:"靳雲鶚",sichuan:"劉湘",hubei:"陳嘉謨",anhui:"陳調元",jiangsu:"盧香亭",hunan:"唐生智",jiangxi:"謝鴻勳",zhejiang:"周鳳岐",guizhou:"周西成",yunnan:"唐繼堯",guangxi:"黃紹竑",guangdong:"何應欽",fujian:"周蔭人",taiwan:"上山滿之進總督"};
 const DEF_NOTE={hubei:"劉玉春死守武昌",sichuan:"楊森據川東",yunnan:"龍雲為滇軍將領",guangxi:"桂系據南寧",shanxi:"商震、傅作義晉軍",liaoning:"張學良坐鎮瀋陽",xizang:"非北伐目標，不計入統一分母",taiwan:"1895 年馬關條約割讓日本，非北伐目標"};
@@ -351,6 +355,7 @@ const FORMATIONS={
  engineer:{name:"工兵加強",icon:"eng",desc:"駐防整備便宜，戰力略低"}};
 const ATTACHMENTS={log:{name:"輜重配屬",icon:"log",desc:"同省軍團月底少耗糧、傷亡較低"},
  air:{name:"航空隊配屬",icon:"air",desc:"偵查更準更便宜，自動偵查鄰省"}};
+const AIR_ATTACH_COST=8; /* v6.7 航空隊配屬收費，防免費掃圖；每月限配屬一次 */
 const DEPLOYS={"均衡":{desc:"攻守照常"},"伏擊":{desc:"守城反殺強，進攻奇襲小加成"},"梯次":{desc:"攻守均衡、傷亡低"},"集中炮擊":{desc:"砲兵加強編制攻城大加成，進攻耗額外彈藥2"}};
 function defaultFormation(name,fac){
  if(/國民軍/.test(name))return "cavalry";
@@ -419,8 +424,13 @@ function toggleAttachment(c,k){
   if(k==="air"&&!airUnlocked()){toast("航空隊配屬需 1927 年 7 月或統一 8 省後");return}
   if(hasAttachment(k)){toast(ATTACHMENTS[k].name+"已配屬其他軍團（每種限 1 個）");return}
   if(allAttachments().length>=2){toast("配屬單位全軍合計最多 2 個");return}
+  S.attachMonth=S.attachMonth||{};
+  if(S.attachMonth[k]===monthIndex()){toast("本月已配屬過，下月再調");return}
+  if(k==="air"&&S.funds<AIR_ATTACH_COST){toast("航空隊配屬需軍費 "+AIR_ATTACH_COST+"（現有"+(Math.round(S.funds*10)/10)+"；剛好等於 "+AIR_ATTACH_COST+" 可執行）");return}
+  if(k==="air")S.funds-=AIR_ATTACH_COST;
+  S.attachMonth[k]=monthIndex();
   at.push(k);
-  log("配屬："+ATTACHMENTS[k].name+"配屬"+c.name+"（"+ATTACHMENTS[k].desc+"）。全軍配屬 "+allAttachments().length+" / 2。","good",""+S.y+"/"+S.m);
+  log("配屬："+ATTACHMENTS[k].name+"配屬"+c.name+"（"+ATTACHMENTS[k].desc+(k==="air"?"；耗軍費 "+AIR_ATTACH_COST:"")+"）。全軍配屬 "+allAttachments().length+" / 2。","good",""+S.y+"/"+S.m);
  }
  cmdRender();cmdSave();
 }
@@ -443,6 +453,40 @@ function buyFoodPrice(){return 10+Math.max(0,Math.floor((unified()-8)/4))*2}
 function buyAmmoPrice(){return 12+Math.max(0,Math.floor((unified()-8)/4))*2}
 function persuadeTakeCount(n){return Math.max(1,Math.round(n*0.35))} /* v6.6 策反性價比下修 */
 function localGarrisonTroops(){return myProvs().reduce((s,p)=>s+p.troops,0)}
+function garrisonCap(){return Math.min(48,16+unified()*1.25)} /* v6.7 地方守備總量上限，防無上限膨脹耗糧 */
+function enforceGarrisonCap(quiet){
+ const cap=garrisonCap(),tot=localGarrisonTroops();if(tot<=cap)return 0;
+ const k=cap/tot;myProvs().forEach(p=>{p.troops=+Math.max(0.8,p.troops*k).toFixed(1)});
+ const cut=+(tot-localGarrisonTroops()).toFixed(1);
+ if(!quiet&&cut>0)log("守備裁汰：地方守備總量 "+tot.toFixed(1)+" 萬超過上限 "+cap.toFixed(1)+" 萬，裁汰老弱 "+cut+" 萬回鄉務農，糧耗下降（守備上限隨統一省數上升）。","",""+S.y+"/"+S.m);
+ return cut;
+}
+function recruitScale(){return clamp(0.45+(S?S.morale:55)/80,0.45,1.7)} /* v6.7 徵兵與民心掛鉤：民心55約1.14倍、民心20約0.7倍、民心90約1.58倍 */
+function cmdTrimGarrison(p,mode){
+ if(p.fac!=="nra"||p.troops<=1){toast(p.name+"守備已薄，無可裁汰");return}
+ const amt=Math.min(1,+(p.troops-0.8).toFixed(1));if(amt<=0){toast(p.name+"守備已達下限");return}
+ if(mode==="corps"){const c=corpsAt(p.id).sort((a,b)=>a.troops-b.troops)[0];if(!c){toast(p.name+"無軍團駐守，先調兵來再轉補");return}
+  p.troops=+(p.troops-amt).toFixed(1);c.troops=+(c.troops+amt).toFixed(1);
+  log("守備轉補："+p.name+"地方守備 "+amt+" 萬編入"+c.name+"（主將"+c.cmdr+"，現 "+c.troops.toFixed(1)+" 萬），守備餘 "+p.troops.toFixed(1)+" 萬。","",""+S.y+"/"+S.m);}
+ else{p.troops=+(p.troops-amt).toFixed(1);S.funds=clamp(S.funds+3,0,140);S.food=clamp(S.food+2,0,110);
+  log("裁汰守備："+p.name+"裁汰守備 "+amt+" 萬回鄉（軍費+3、糧草+2），守備餘 "+p.troops.toFixed(1)+" 萬，糧耗下降。","",""+S.y+"/"+S.m);}
+ cmdRender();cmdSave();
+}
+function cmdForcedRecruit(){
+ ensureCmdState();
+ if(S.over){showCmdEnding();return}
+ if(monthIndex()-(S.lastForcedMonth==null?-99:S.lastForcedMonth)<2){toast("強徵冷卻中（兩月一次），民怨未平");return}
+ if(S.funds<6){toast("強徵需軍費 6（現有"+(Math.round(S.funds*10)/10)+"；剛好等於 6 可執行）");return}
+ if(!useOrder())return;
+ S.funds-=6;S.lastForcedMonth=monthIndex();
+ let gain=0;myCorps().forEach(c=>{const g=+(rnd(0.45,0.85)*restGainScale()).toFixed(1);gain+=g;c.troops=+(c.troops+g).toFixed(1);c.morale=clamp(c.morale-4,0,100)});enforceTotalCap();
+ S.morale=clamp(S.morale-12,0,100);S.prestige=clamp((S.prestige||62)-3,0,100);
+ log("⚠️ 強徵：各縣強拉壯丁入伍，軍團補兵約 "+gain.toFixed(1)+" 萬，但民怨沸騰，民心-12（現 "+Math.round(S.morale)+"）、威望-3、新兵士氣低落。","",""+S.y+"/"+S.m);
+ const riotP=S.morale<30?0.75:S.morale<45?0.45:0.2;
+ if(Math.random()<riotP){const cand=myProvs().filter(x=>!S.riots[x.id]);if(cand.length){const rp=pick(cand);S.riots[rp.id]=1;
+  log("🔥 強徵激起民變："+rp.name+"百姓抗徵暴亂，稅收中斷、駐軍被牽制。速安撫或鎮壓。","bad",""+S.y+"/"+S.m);}}
+ cmdRender();cmdSave();checkCmdEnd();
+}
 function turnNumber(){return clamp((S.y-1926)*12+S.m-6,1,MAX_TURNS)}
 function turnsLeft(){return (S&&S.over)?0:Math.max(0,MAX_TURNS-turnNumber()+1)} /* 含本月；戰局結束後歸零，各處口徑一致 */
 const DEPUTIES=["陳誠","蔣鼎文","衛立煌","胡宗南","杜聿明","宋希濂","張治中","薛岳","羅卓英","俞濟時","劉峙","顧祝同","譚延闓","朱培德","李福林","程潛","陳銘樞","蔣光鼐","蔡廷鍇","張發奎","劉文輝","鄧錫侯","龍雲","盧漢","馬鴻逵","馬步芳","于學忠","萬福麟","湯恩伯","關麟征","鄭洞國","孫連仲","韓復榘","宋哲元","張自忠","傅作義","徐永昌","楊愛源","孫震","夏斗寅","劉湘","楊森"];
@@ -571,7 +615,7 @@ function corpsDestinations(c){
  from.adj.forEach(id=>{const p=prov[id];
   if(p.fac==="nra"||isAlly(p.fac))out.set(id,{id:id,food:railLinked(c.prov,id)?(form==="cavalry"?2:1):adjFood,rail:railLinked(c.prov,id)?railName(c.prov,id):null})});
  from.adj.forEach(mid=>{const mp=prov[mid];if(mp.fac!=="nra"&&!isAlly(mp.fac))return;
-  mp.adj.forEach(id=>{if(id===c.prov||out.has(id))return;const p=prov[id];
+  mp.adj.forEach(id=>{if(id===c.prov||(out.has(id)&&!out.get(id).via))return;const p=prov[id];
    if(p.fac!=="nra"&&!isAlly(p.fac))return;
    const rail=railLinked(c.prov,mid)&&railLinked(mid,id);
    if(rail)out.set(id,{id:id,food:form==="cavalry"?2:1,rail:railName(c.prov,id)+"直達（經"+mp.name+"）"});
@@ -600,7 +644,7 @@ function corpsStance(c,kind){
  }else{
   if(S.funds<4){toast("補給休整需軍費 4");return}
   S.funds-=4;c.exhausted=true;c.status="休整";
-  c.troops=+(c.troops+rnd(0.18,0.45)*restGainScale()).toFixed(1); /* v6.4 單軍團休整削弱 */
+  c.troops=+(c.troops+rnd(0.18,0.45)*restGainScale()*recruitScale()).toFixed(1); /* v6.7 單軍團休整徵兵隨民心 */
   c.morale=clamp(c.morale+10,0,100);enforceTotalCap();
   log(c.name+"在"+prov[c.prov].name+"補給休整（軍費-4，不吃軍令）：補兵至 "+c.troops.toFixed(1)+" 萬，士氣 "+Math.round(c.morale)+"，本月不能進攻或調動。","",""+S.y+"/"+S.m);
  }
@@ -845,9 +889,10 @@ $("z-in").onclick=()=>zoom(0.72);$("z-out").onclick=()=>zoom(1.38);
 $("z-fit").onclick=()=>{view={x:0,y:0,w:1000,h:760};applyView()};
 /* ===== 共用 UI ===== */
 let MODE=null,toastTimer;
-function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2600)}
+function toast(msg){const t=$("toast");clearTimeout(toastTimer);t.classList.remove("show");t.textContent=msg;void t.offsetWidth;t.classList.add("show");toastTimer=setTimeout(()=>{t.classList.remove("show");t.textContent=""},2600)}
 function escHtml(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
 function log(msg,cls,dateStr){
+ if(typeof S!=="undefined"&&S&&MODE==="cmd"){if(!Array.isArray(S.monthLogs))S.monthLogs=[];S.monthLogs.push({date:dateStr||"",msg:String(msg),cls:cls||""});if(S.monthLogs.length>220)S.monthLogs=S.monthLogs.slice(-220)}
  const d=document.createElement("div");if(cls)d.className=cls;
  const cut=String(msg).search(/[。：！]/);
  const title=cut>4?String(msg).slice(0,cut+1):String(msg).slice(0,26);
@@ -1013,7 +1058,7 @@ function aiSituation(){
  const per=AI_PERSUADABLE.filter(f=>persuadeTarget(f))
   .map(f=>{const tp=persuadeTarget(f);
    return tp.id+"="+tp.name+"（可策反"+persuadeName(f)+(isAlly(f)?"，盟友策反成功率較高":"")+"）"}).join("；")||"無";
- const dead=Object.keys(FACTIONS).filter(f=>f!=="nra"&&f!=="japan"&&!factionAlive(f))
+ const dead=Object.keys(FACTIONS).filter(f=>f!=="nra"&&f!=="japan"&&f!=="kwantung"&&!factionAlive(f))
   .map(f=>FACTIONS[f].name+"（"+FACTIONS[f].leader+"）已覆滅或易幟").join("、")||"無";
  const enemyTroops=Object.values(prov).filter(x=>x.fac!=="nra"&&x.fac!=="japan").reduce((a,x)=>a+x.troops,0);
  return "時間 "+S.y+"年"+S.m+"月；總司令蔣中正，主將 "+S.general+"；我方已歸順 "+unified()+"/"+UNIFY_IDS.length+" 省（統一計入"+UNIFY_IDS.length+"省，不含台灣與西藏；同盟勢力未易幟前不計入），我軍總兵力約 "+totalTroops().toFixed(0)+" 萬，敵軍總兵力約 "+enemyTroops.toFixed(0)+" 萬；已覆滅/易幟勢力："+dead+(S.flags.huanggutun?"；張作霖已於皇姑屯身亡，東北由張學良主事":"")+
@@ -1169,7 +1214,7 @@ function cmdNew(){
     funds:60,ammo:70,food:65,sovietAid:40,general:"白崇禧",trust:trust,
     dip:{jp:45,su:70,west:50},prestige:62,advTrust:{"白崇禧":62,"加倫":58,"鄧演達":55,"宋子文":52,"顧維鈞":50},proposal:null,edictCd:0,edictBuff:null,persuadeBuff:null,tutorialDone:false,propHistory:[],lastFinanceMonth:-99,lastCapture:null,proposalDecidedMonth:-99,allies:{},warlordAlliances:[],allyBuff:0,lastRestMonth:-99,buyFoodMonth:-99,buyAmmoMonth:-99,pendingAiLetter:null,failStreak:0,propMonth:{},intel:{},fort:{hubei:1,jiangsu:1,hebei:1,liaoning:1},riots:{},marches:[],battleMarks:[],
     scenario:{wuSunWar:Math.random()<0.4,fengEarly:Math.random()<0.3,yanWatch:Math.random()<0.5,sunWeak:Math.random()<0.35},
-    stats:{battles:0,won:0,persuade:0,captured:0,loss:0},
+    stats:{battles:0,won:0,persuade:0,captured:0,loss:0},monthLogs:[],fengPhase:"collude",lastForcedMonth:-99,
     flags:{wuhan:false,nanjing:false,purge:false,jinan:false,huanggutun:false,negotiate:false,split:false,japanWar:false}};
  if(S.scenario.sunWeak)Object.values(prov).forEach(p=>{if(p.fac==="sun")p.troops=+(p.troops*0.8).toFixed(1)});
  initCorps();
@@ -1181,6 +1226,7 @@ function cmdNew(){
  if(S.scenario.fengEarly)log("【本局局勢】馮玉祥在五原誓師後態度鬆動，鹿鍾麟私下放話：條件合適，國民軍可提早易幟（策反馮玉祥成功率大增）。","good","1926/7");
  if(S.scenario.sunWeak)log("【本局局勢】孫傳芳五省聯軍財政吃緊，謝鴻勳、盧香亭部餉銀拖欠，戰力打折。","good","1926/7");
  if(S.scenario.yanWatch)log("【本局局勢】閻錫山在山西坐山觀虎鬥，商震、傅作義按兵不動，誰贏幫誰。","","1926/7");
+ S._monthStart=monthSnapshot();
 }
 function myProvs(){return Object.values(prov).filter(p=>p.fac==="nra")}
 function corpsTroops(){return myCorps().reduce((s,c)=>s+c.troops,0)} /* 軍團＋支隊 */
@@ -1190,7 +1236,7 @@ function isAlly(fac){return !!(S&&S.allies&&S.allies[fac])}
 function allyPassageProvs(p){/* 借道距離限制：盟友省須與我軍接壤，目標再鄰接該盟友省（我軍至目標最多兩步） */
  return p.adj.map(id=>prov[id]).filter(q=>isAlly(q.fac)&&(p.fac==="nra"||q.adj.some(id=>prov[id].fac==="nra")))}
 function allyAdj(p){return allyPassageProvs(p).length>0}
-function attackable(p){return p.fac!=="nra"&&(p.fac!=="japan"||NE_IDS.includes(p.id))&&p.id!=="xizang"&&(p.adj.some(id=>prov[id].fac==="nra")||allyAdj(p))}
+function attackable(p){return p.fac!=="nra"&&p.id!=="taiwan"&&p.id!=="xizang"&&(p.adj.some(id=>prov[id].fac==="nra")||allyAdj(p))}
 function propagandizedThisMonth(p){ensureCmdState();return S.propMonth[p.id]===monthIndex()}
 /* AI 白名單目標：排除已歸順、盟友、台灣、西藏 */
 function aiAttackable(p){return !!p&&p.id!=="taiwan"&&p.id!=="xizang"&&!isAlly(p.fac)&&attackable(p)}
@@ -1198,7 +1244,7 @@ const NE_IDS=["liaoning","jilin","heilongjiang","rehe"];
 function canPersuade(p){
  /* 統一口徑：策反盟友允許（親令/提案/詳情/AI 一致，盟友策反 +15%）；
     進攻與宣傳盟友一律禁止。已歸順/台灣/西藏不可策反。 */
- if(!p||p.fac==="nra"||p.fac==="japan"||p.id==="taiwan"||p.id==="xizang"||!PERSUADE_NAMES[p.fac])return false;
+ if(!p||p.fac==="nra"||p.fac==="japan"||p.fac==="kwantung"||p.id==="taiwan"||p.id==="xizang"||!PERSUADE_NAMES[p.fac])return false;
  ensureCmdState();
  if(p.fac!=="local"&&S.persuadedFacs[p.fac])return false; /* 同一勢力成功易幟後不可反覆策反，殘部須攻克 */
  if(S.persuadeCd[p.fac]&&monthIndex()<S.persuadeCd[p.fac])return false;
@@ -1246,6 +1292,11 @@ function ensureCmdState(){
  if(S.prestige==null)S.prestige=62;
  if(!S.advTrust){S.advTrust={};ADV_NAMES.forEach(n=>S.advTrust[n]=55)}
  ADV_NAMES.forEach(n=>{if(S.advTrust[n]==null)S.advTrust[n]=55});
+ /* v6.7 白崇禧信任統一：主將信任與參謀長信任同一值，任一邊變動同步另一邊 */
+ if(S.trust&&S.trust["白崇禧"]!=null){const a=S.advTrust["白崇禧"],t=S.trust["白崇禧"];
+  if(S._baiTrust==null){S.advTrust["白崇禧"]=t;S._baiTrust=t}
+  else if(a!==S._baiTrust&&t===S._baiTrust){S.trust["白崇禧"]=a;S._baiTrust=a}
+  else if(t!==S._baiTrust){S.advTrust["白崇禧"]=t;S._baiTrust=t}}
  if(S.proposal===undefined)S.proposal=null;
  if(S.edictCd==null)S.edictCd=0;
  if(S.edictBuff===undefined)S.edictBuff=null;
@@ -1267,8 +1318,11 @@ function ensureCmdState(){
  if(!S.intel)S.intel={};if(!S.fort)S.fort={};if(!S.riots)S.riots={};if(!Array.isArray(S.marches))S.marches=[];if(!Array.isArray(S.battleMarks))S.battleMarks=[];
  [...myCorps(),...enemyCorps()].forEach(c=>{formationOf(c);attachmentsOf(c);delete c.comp});
  if(!S.persuadedFacs)S.persuadedFacs={};if(!S.persuadeCd)S.persuadeCd={};
+ if(!Array.isArray(S.monthLogs))S.monthLogs=[];if(!S.fengPhase)S.fengPhase="collude";if(S.lastForcedMonth==null)S.lastForcedMonth=-99;
+ /* 舊存檔日佔東北由 japan 改關東軍，台灣維持 japan */
+ ["liaoning","jilin","heilongjiang","rehe"].forEach(id=>{if(prov[id].fac==="japan"){prov[id].fac="kwantung";if(/台灣|總督/.test(prov[id].defender))prov[id].defender="關東軍司令部"}});
  if(airUnlocked()&&!S.flags.airCorps){S.flags.airCorps=true;
-  if(MODE==="cmd")log("航空隊配屬開放：南京航空隊成軍，可在軍團面板配屬任一軍團（全軍配屬合計最多2個），加強偵查。","good",S.y+"/"+S.m);}
+  if(MODE==="cmd")log("航空隊配屬開放：南京航空隊成軍，可在軍團面板配屬任一軍團（每次耗軍費 8、每月限配屬一次，全軍配屬合計最多2個），加強偵查。","good",S.y+"/"+S.m);}
  if(hasAttachment("air")){const ac=allAttachments().find(x=>x.k==="air").c;
   prov[ac.prov].adj.forEach(id=>{const q=prov[id];if(q.fac!=="nra"&&q.fac!=="japan")S.intel[id]={month:monthIndex(),alert:(S.intel[id]||{}).alert||0}});}
  syncEnemyCorps();sanitizeGenerals();
@@ -1315,7 +1369,7 @@ function fortLv(id){return (S&&S.fort&&S.fort[id])||0}
 function recordMarch(from,to,fac){ensureCmdState();S.marches.push({from:from,to:to,fac:fac||"nra",month:monthIndex()});S.marches=S.marches.slice(-14)}
 function recordBattle(id){ensureCmdState();S.battleMarks.push({prov:id,month:monthIndex()});S.battleMarks=S.battleMarks.slice(-10)}
 function cmdRecon(p){
- if(p.fac==="nra"||p.fac==="japan"||p.id==="xizang"){toast(p.id==="xizang"?"西藏非北伐目標，不計入統一，無需偵查":"此省無需偵查");return}
+ if(p.fac==="nra"||p.id==="taiwan"||p.id==="xizang"){toast(p.id==="xizang"?"西藏非北伐目標，不計入統一，無需偵查":"此省無需偵查");return}
  const rc=hasAttachment("air")?2:4;
  if(S.funds<rc){toast("偵查需軍費 "+rc);return}
  if(!useOrder())return;
@@ -1370,7 +1424,7 @@ function persuadeChance(p){
 }
 const MAX_TOTAL_TROOPS=200; /* 總兵力硬上限（萬） */
 function capTroops(p){
- const cap=p.fac==="nra"?12:12;
+ const cap=p.fac==="nra"?6:12; /* v6.7 我軍單省守備上限6萬 */
  if(p.troops>cap)p.troops=cap;
  return p.troops;
 }
@@ -1572,7 +1626,7 @@ function decideProposal(scale){
    if(!useOrder()){cmdRender();cmdSave();return}
    if(scale===1)cmdRest();
    else{if(S.funds<4){toast("軍費不足");S.orders++;cmdRender();cmdSave();return}
-     S.funds-=4;S.lastRestMonth=monthIndex();myCorps().forEach(c=>{c.troops=+(c.troops+rnd(0.1,0.3)*restGainScale()).toFixed(1)});enforceTotalCap();S.ammo=clamp(S.ammo+4,0,110);S.food=clamp(S.food+7,0,110); /* v6.4 半休整同步削弱 */
+     S.funds-=4;S.lastRestMonth=monthIndex();myCorps().forEach(c=>{c.troops=+(c.troops+rnd(0.1,0.3)*restGainScale()*recruitScale()).toFixed(1)});enforceTotalCap();S.ammo=clamp(S.ammo+4,0,110);S.food=clamp(S.food+7,0,110); /* v6.4 半休整同步削弱 */
      log("軍令："+halfOrderText(pr)+"。彈藥糧草小幅回升。","",S.y+"/"+S.m)}
    cmdRender();cmdSave()}
  else if(pr.type==="finance"){
@@ -1594,7 +1648,7 @@ function showEdicts(){
  ensureCmdState();
  if(MODE!=="cmd"||!S){toast("親令是總司令模式的功能");return}
  if(S.over){showCmdEnding();return}
- const keyProv=["hubei","jiangsu","hebei","liaoning"].map(id=>prov[id]).find(p=>p.fac!=="nra"&&p.fac!=="japan");
+ const keyProv=["hubei","jiangsu","hebei","liaoning","jilin","heilongjiang"].map(id=>prov[id]).find(p=>p.fac!=="nra"&&p.id!=="taiwan");
  const perFac=["tang","li","feng","yan","local","zhang","wu","sun"].find(persuadeTarget);
  const cd=S.edictCd>0;
  const mk=(t,fn)=>({t:t+(cd?"（冷卻中，還剩 "+S.edictCd+" 月）":""),fn:()=>{if(cd){toast("親令冷卻中，還剩 "+S.edictCd+" 個月");return}fn()}});
@@ -1651,14 +1705,14 @@ function rescueStranded(){
  });
 }
 function cmdRender(){
- ensureCmdState();rescueStranded();enforceTotalCap();
+ ensureCmdState();rescueStranded();enforceTotalCap();enforceGarrisonCap(); /* v6.7 守備上限即時生效 */
  $("subtitle").textContent="你是總司令蔣中正，參謀長白崇禧。敵軍總兵力數倍於你，但各懷鬼胎、互不救援。逐個擊破，1928 年底前統一全國。";
  statHTML([["📅 日期 · 回合",S.y+" 年 "+S.m+" 月 · 第"+turnNumber()+"/"+MAX_TURNS+"回合（"+(S.over?"戰局已結束":"剩"+turnsLeft()+"回合，含本月")+ "）"],["🪖 總兵力",totalTroops().toFixed(0)+" 萬"],["🏛 政治點",S.pol],
   ["💰 軍費",Math.round(S.funds)],["🧨 彈藥",Math.round(S.ammo)],["🌾 糧草",Math.round(S.food)],
   ["❤️ 民心",Math.round(S.morale)],["🗺 已統一",unified()+" / "+UNIFY_IDS.length+" 省"],
   ["🌐 外交 日/蘇/英美",Math.round(S.dip.jp)+"/"+Math.round(S.dip.su)+"/"+Math.round(S.dip.west)],["👑 威望",Math.round(S.prestige||62)],["🪖 軍團",mainCorps().length+" / "+MAX_CORPS+" 支"+(detachments().length?"＋支隊"+detachments().length:"")],["🧭 參謀提案",S.proposal?S.proposal.advisor+"待決":"—"]]);
  $("progress").style.width=(unified()/UNIFY_IDS.length*100)+"%";
- legendHTML(["nra","wu","sun","zhang","feng","yan","tang","li","local","japan"]);
+ legendHTML(["nra","wu","sun","zhang","feng","yan","tang","li","local","kwantung","japan"]);
  paintMap(id=>FACTIONS[prov[id].fac].color,
   id=>id==="xizang"?"不計入統一":id==="taiwan"?"日治・不計入":prov[id].defender,
   id=>id==="xizang"?"非北伐目標":id==="taiwan"?"非北伐目標":prov[id].fac==="nra"?"軍"+corpsAt(id).reduce((a,c)=>a+c.troops,0).toFixed(0)+"守"+prov[id].troops.toFixed(0)+"萬":(intelKnown(prov[id])?enemyStrength(prov[id]).toFixed(0)+" 萬":"? 萬"),
@@ -1674,13 +1728,13 @@ function cmdDock(){
   return;
  }
  $("dock").innerHTML='<div class="orders">軍令<b>'+S.orders+" / "+ORDERS_PER_MONTH+"</b></div>"+
-  '<button id="d-corps">🪖 軍團</button><button id="d-staff">🧭 參謀</button><button id="d-edict">📜 親令</button><button id="d-rest">🛌 '+(restAllowed()?"休整":"冷卻"+restCdLeft()+"月")+'</button><button id="d-end" class="primary">⏭ 下月</button>';
- $("d-corps").onclick=showCorpsDrawer;$("d-staff").onclick=showProposal;$("d-edict").onclick=showEdicts;
+  '<button id="d-corps">🪖 軍團</button><button id="d-staff">🧭 參謀</button><button id="d-edict">📜 親令</button><button id="d-forced">⚠️ 強徵</button><button id="d-rest">🛌 '+(restAllowed()?"休整":"冷卻"+restCdLeft()+"月")+'</button><button id="d-end" class="primary">⏭ 下月</button>';
+ $("d-corps").onclick=showCorpsDrawer;$("d-staff").onclick=showProposal;$("d-edict").onclick=showEdicts;$("d-forced").onclick=()=>modal("⚠️ 確定強徵？","強徵需軍令1、軍費6。軍團會補兵，但民心 -12、威望 -3、士氣下降，可能激起民變。兩個月只能一次。",[{t:"確定強徵",fn:cmdForcedRecruit},{t:"取消",primary:true}]);
  $("d-rest").onclick=()=>{if(!restAllowed()){toast("休整冷卻中，還剩 "+restCdLeft()+" 個月（代價：軍令1、軍費10／影響：糧草+11、彈藥+6、各省補兵）");return}if(useOrder()){cmdRest();cmdRender();cmdSave()}};
  $("d-end").onclick=confirmEndMonth;
 }
 function localDefensePower(p){return p.troops*1.2+fortLv(p.id)*2} /* 地方守備＋工事防禦力 */
-function isEmptyProv(p){return !corpsAt(p.id).length&&localDefensePower(p)<5&&!(p.defectGarrison&&monthIndex()<=p.defectGarrison&&p.troops>=2.5)&&p.adj.some(id=>prov[id].fac!=="nra"&&prov[id].fac!=="japan"&&!isAlly(prov[id].fac))} /* v6.5 空城判定計入地方守備與工事：防禦力≥5 不算空城 */
+function isEmptyProv(p){return !corpsAt(p.id).length&&localDefensePower(p)<5&&!(p.defectGarrison&&monthIndex()<=p.defectGarrison&&p.troops>=2.5)&&p.adj.some(id=>prov[id].fac!=="nra"&&prov[id].id!=="taiwan"&&!isAlly(prov[id].fac))} /* v6.5 空城判定計入地方守備與工事：防禦力≥5 不算空城 */
 function todoHtml(){
  const idle=myCorps().filter(c=>c.movedMonth!==monthIndex()&&!c.exhausted).length;
  const empty=myProvs().filter(isEmptyProv).map(p=>p.name);
@@ -1715,8 +1769,10 @@ function cmdDetail(){
   (DEF_NOTE[p.id]?"（"+DEF_NOTE[p.id]+"）":"")+"<br>"+(p.fac==="nra"?"軍團兵力："+corpsAt(p.id).reduce((a,c)=>a+c.troops,0).toFixed(1)+" 萬 · 地方守備："+p.troops.toFixed(1)+" 萬":"敵兵力："+enemyDisplay(p))+" · 抵抗意志："+Math.round(p.resist)+" · 工事："+fortLv(p.id)+"級"+(S.riots&&S.riots[p.id]?" · 🔥暴亂中":"")+"</div>";
  const btns=[];
  if(p.fac==="nra"){
-  html+="<div class='muted' style='margin-top:6px'>我軍轄區。"+(corpsAt(p.id).length?"駐軍軍團見下。":"⚠️ 無軍團／支隊駐守，空城易被偷襲。")+"</div>";
- }else if(p.fac==="japan"){
+  html+="<div class='muted' style='margin-top:6px'>我軍轄區。地方守備 "+p.troops.toFixed(1)+" 萬（全軍守備 "+localGarrisonTroops().toFixed(1)+" / 上限 "+garrisonCap().toFixed(1)+" 萬，超限月底自動裁汰）。"+(corpsAt(p.id).length?"駐軍軍團見下。":"⚠️ 無軍團／支隊駐守，空城易被偷襲。")+"</div>";
+  if(p.troops>1){btns.push({t:"✂️ 裁汰"+p.name+"守備1萬回鄉（影響：軍費+3、糧草+2、糧耗下降）",fn:()=>cmdTrimGarrison(p,"cut")});
+   if(corpsAt(p.id).length)btns.push({t:"➕ "+p.name+"守備1萬轉補駐軍軍團（影響：守備-1萬、軍團+1萬）",fn:()=>cmdTrimGarrison(p,"corps")});}
+ }else if(p.id==="taiwan"){
   html+="<div class='muted' style='margin-top:6px'>台灣現為日本殖民地，非北伐目標，不計入統一分母。統一其餘 "+UNIFY_IDS.length+" 省（現 "+unified()+" / "+UNIFY_IDS.length+"）即全國統一。</div>";
  }else if(p.id==="xizang"){
   html+="<div class='muted' style='margin-top:6px'>西藏非北伐目標，不計入統一分母（與日治台灣同），不可進攻、宣傳或策反。統一其餘 "+UNIFY_IDS.length+" 省（現 "+unified()+" / "+UNIFY_IDS.length+"）即全國統一。</div>";
@@ -1731,7 +1787,7 @@ function cmdDetail(){
    btns.push({t:"⚔️ 令"+attackerUnit(p)+"進攻"+p.name+"，目標"+capitalOf(p)+"（代價：軍令1、"+ammoCostText(p)+"、糧草3（現有"+Math.round(S.food)+"）／影響：勝算約"+oddsText(p)+"，成功民心+3、政治點+2，失敗民心-3）",primary:true,fn:()=>cmdAttack(p)});
    btns.push({t:"🔀 換主將（現："+S.general+"，信任 "+Math.round(S.trust[S.general])+"）",fn:()=>{const i=GEN_NAMES.indexOf(S.general);S.general=GEN_NAMES[(i+1)%GEN_NAMES.length];cmdRender();cmdSave()}});
   }else html+="<div class='muted' style='margin-top:6px'>未與我軍接壤，先打通鄰省。</div>";
-  if(p.fac!=="nra"&&p.fac!=="japan"&&(attackable(p)||canPersuade(p)))btns.push({t:"🔍 派特務偵查"+p.name+"（代價：軍令1、軍費4（航空隊配屬2）／影響：成功摸清敵兵力與工事，情報三月有效；失敗敵警戒微升、抵抗+1）",fn:()=>cmdRecon(p)});
+  if(p.fac!=="nra"&&p.id!=="taiwan"&&(attackable(p)||canPersuade(p)))btns.push({t:"🔍 派特務偵查"+p.name+"（代價：軍令1、軍費4（航空隊配屬2）／影響：成功摸清敵兵力與工事，情報三月有效；失敗敵警戒微升、抵抗+1）",fn:()=>cmdRecon(p)});
   if(canPersuade(p)){
    const cost=p.fac==="local"?4:6;
    btns.push({t:"🤝 派鄧演達赴"+p.name+"策反"+persuadeShort(p)+"，目標"+capitalOf(p)+"易幟（代價：軍令1、政治點"+cost+"、軍費22／影響：成功率約"+Math.round(persuadeChance(p)*100)+"%，成功只收約三成半省份、整編兵力保留約一半，其餘須攻克）",fn:()=>cmdPersuade(p,cost)});
@@ -1761,7 +1817,7 @@ function cmdDetail(){
   if(!selC.isDetach){
    Object.keys(FORMATIONS).forEach(f=>{if(formationOf(selC)!==f)mkB("🧩 "+selC.name+"改「"+FORMATIONS[f].name+"」編制（影響："+FORMATIONS[f].desc+"；每月限改一次，現為"+FORMATIONS[formationOf(selC)].name+"）",()=>setFormation(selC,f))});
    Object.keys(ATTACHMENTS).forEach(k=>{const has=attachmentsOf(selC).includes(k);
-    mkB((has?"➖ 撤下":"➕ 配屬")+ATTACHMENTS[k].name+(has?"":"至"+selC.name)+"（影響："+ATTACHMENTS[k].desc+"；全軍配屬 "+allAttachments().length+" / 2"+(k==="air"&&!airUnlocked()?"，1927年7月或統一8省後開放":"")+"）",()=>toggleAttachment(selC,k))});
+    mkB((has?"➖ 撤下":"➕ 配屬")+ATTACHMENTS[k].name+(has?"":"至"+selC.name)+(!has&&k==="air"?"（代價：軍費"+AIR_ATTACH_COST+"，每月限配屬一次／影響：":"（影響：")+ATTACHMENTS[k].desc+"；全軍配屬 "+allAttachments().length+" / 2"+(k==="air"&&!airUnlocked()?"，1927年7月或統一8省後開放":"")+"）",()=>toggleAttachment(selC,k))});
   }
   if(canSplit(selC)){[0.3,0.5].filter(r=>selC.troops*r>=1.2&&selC.troops*(1-r)>=1.2).forEach(r=>mkB("✂️ "+selC.name+"分兵"+Math.round(r*100)+"%成支隊（支隊"+(selC.troops*r).toFixed(1)+"萬，母軍團餘"+(selC.troops*(1-r)).toFixed(1)+"萬／影響：支隊獨立調動守城協攻，上限"+MAX_DETACH+"支）",()=>splitCorps(selC,r)))}
   else if(selC.isDetach){const par=parentOf(selC);
@@ -1802,7 +1858,7 @@ function useOrder(){
 function hurtEnemyCorps(id,k){enemyCorpsAt(id).forEach(c=>c.troops=Math.max(1,+(c.troops*k).toFixed(1)))}
 function cmdAttack(p){
  if(isAlly(p.fac)){toast("盟友省份不可進攻——可策反易幟或借道協攻");return}
- if(p.fac==="nra"||p.fac==="japan"||p.id==="xizang"){toast(p.id==="xizang"?"西藏非北伐目標，不計入統一，不可進攻":"此省不可進攻");return}
+ if(p.fac==="nra"||p.id==="taiwan"||p.id==="xizang"){toast(p.id==="xizang"?"西藏非北伐目標，不計入統一，不可進攻":"此省不可進攻");return}
  const corps=attackingCorps(p);
  if(!corps.length&&!allyAdj(p)){toast("無軍團在"+p.name+"鄰省——先點「🪖 軍團」調兵到鄰省再進攻");return}
  if(S.blocked===S.general){toast(S.general+"本月抗命不前，請換主將或下月再攻");return}
@@ -1868,6 +1924,7 @@ function cmdPersuade(p,cost){
  if(!useOrder())return;
  S.pol-=cost;S.funds-=22;
  const fac=p.fac;
+ const orderStr=orderText("persuade",p.id,fac),targetDefender=p.defender; /* v6.7 先記被策反者，易幟後守將會換人，文案不可用新守將 */
  let chance=persuadeChance(p);
  if(Math.random()<chance){
   S.stats.persuade++;
@@ -1885,8 +1942,8 @@ function cmdPersuade(p,cost){
   remain.forEach(x=>x.resist=clamp(x.resist+8,5,100));
   S.warlordAlliances=(S.warlordAlliances||[]).filter(w=>w.a!==fac&&w.b!==fac);
   const joined=addCorpsFromFaction(fac,p.id);assignJoinedDefenders(fac,take,joined?joined.cmdr:null);
-  ensureCmdState();delete S.allies[fac];enforceTotalCap();S.lastCapture={id:p.id,name:p.name,fac:fac,method:"persuade",defender:p.defender};
-  log("軍令："+orderText("persuade",p.id,fac)+"。"+names+"宣布易幟，歸順國民政府！"+n+" 省不戰而定（部隊整編裁汰，兵力打折）"+(remain.length?"；但其餘 "+remain.length+" 省（"+remain.map(x=>x.name).join("、")+"）將領不服，仍須攻克。":"。"),"good",S.y+"/"+S.m);
+  ensureCmdState();delete S.allies[fac];enforceTotalCap();S.lastCapture={id:p.id,name:p.name,fac:fac,method:"persuade",defender:targetDefender};
+  log("軍令："+orderStr+"。"+names+"（原守將"+targetDefender+"）宣布易幟，歸順國民政府！"+n+" 省不戰而定（部隊整編裁汰，兵力打折）"+(remain.length?"；但其餘 "+remain.length+" 省（"+remain.map(x=>x.name).join("、")+"）將領不服，仍須攻克。":"。"),"good",S.y+"/"+S.m);
   toast(names+"易幟！");
   S.morale=clamp(S.morale+2,0,100);
   if(S.persuadeBuff&&S.persuadeBuff.fac===fac){S.persuadeBuff=null;S.prestige=clamp(S.prestige+15,0,100);
@@ -1894,16 +1951,16 @@ function cmdPersuade(p,cost){
   aiEnemyLetter(fac,names,"persuade");
  }else{
   S.persuadeCd[fac]=monthIndex()+2;
-  log("軍令："+orderText("persuade",p.id,fac)+"。鄧演達派往"+factionLeader(fac)+"處的說客被拒。"+factionLeader(fac)+"：條件未到，再談（兩個月內不可再策反同一勢力）。","bad",S.y+"/"+S.m);
+  log("軍令："+orderStr+"。鄧演達派往"+factionLeader(fac)+"處的說客被拒。"+factionLeader(fac)+"：條件未到，再談（兩個月內不可再策反同一勢力）。","bad",S.y+"/"+S.m);
  }
  cmdRender();cmdSave();checkCmdEnd();
 }
 function cmdPropaganda(p){
  if(isAlly(p.fac)){toast("盟友省份不可宣傳動搖——可策反易幟");return}
- if(p.id==="xizang"||p.fac==="japan"){toast(p.name+"非北伐目標，不計入統一，不可宣傳");return}
+ if(p.id==="xizang"||p.id==="taiwan"){toast(p.name+"非北伐目標，不計入統一，不可宣傳");return}
  if(p.resist<=0){toast(p.name+"抵抗意志已降至 0，再宣傳是浪費軍令與軍費");return}
  if(propagandizedThisMonth(p)){toast(p.name+"本月已宣傳過（同省每月限1次，下月再來）");return}
- if(S.funds<6){toast("軍費不足（宣傳需 6，現有"+Math.round(S.funds)+"）");return}
+ if(S.funds<6){toast("軍費不足（宣傳需 6，現有"+(Math.round(S.funds*10)/10)+"；剛好等於 6 可執行）");return}
  if(!useOrder())return;
  S.funds-=6;S.propMonth[p.id]=monthIndex();S.propLink[p.fac]=monthIndex(); /* 宣傳策反聯動 */
  p.resist=clamp(p.resist-rnd(22,34),0,100);enemyCorpsAt(p.id) /* v6.4 宣傳節奏稍快 */.forEach(c=>c.morale=clamp(c.morale-8,0,100));
@@ -1925,12 +1982,12 @@ function cmdRest(){
  if(!restAllowed()){toast("休整冷卻中，還剩 "+restCdLeft()+" 個月");S.orders++;return}
  if(S.funds<10){toast("軍費不足（休整需 10，剛好等於代價可執行），等月底稅收");S.orders++;return}
  S.funds-=10;S.lastRestMonth=monthIndex();
- myCorps().forEach(c=>{c.troops=+(c.troops+rnd(0.12,0.35)*restGainScale()).toFixed(1);c.morale=clamp(c.morale+3,0,100); /* v6.6 休整性價比下修 */c.exhausted=false;if(c.status==="休整")c.status="駐防"});enforceTotalCap();
+ myCorps().forEach(c=>{c.troops=+(c.troops+rnd(0.12,0.35)*restGainScale()*recruitScale()).toFixed(1);c.morale=clamp(c.morale+3,0,100); /* v6.7 休整徵兵隨民心（現民心"+Math.round(S.morale)+"） */c.exhausted=false;if(c.status==="休整")c.status="駐防"});enforceTotalCap();
  const conv=S.soviet?Math.min(S.sovietAid,8):0;
  S.sovietAid-=conv;S.ammo=clamp(S.ammo+6+conv,0,110);S.food=clamp(S.food+11,0,110);
  S.morale=clamp(S.morale+2,0,100);
  GEN_NAMES.forEach(n=>S.trust[n]=clamp(S.trust[n]+1,0,100));
- log("軍令："+orderText("rest")+"（代價：軍令1、軍費10，休整冷卻三個月）。各軍補充新兵（總兵力上限 "+MAX_TOTAL_TROOPS+" 萬，越接近上限補兵越少）、糧草 +11、彈藥 +6"+(conv>0?"，蘇聯援助（加倫顧問調度）轉成彈藥 +"+Math.round(conv):"")+"，總兵力回升至 "+totalTroops().toFixed(0)+" 萬。","",S.y+"/"+S.m);
+ log("軍令："+orderText("rest")+"（代價：軍令1、軍費10，休整冷卻三個月）。各軍依民心徵兵補充新兵（民心 "+Math.round(S.morale)+"，徵兵倍率約 "+recruitScale().toFixed(2)+"；總兵力上限 "+MAX_TOTAL_TROOPS+" 萬，越接近上限補兵越少）、糧草 +11、彈藥 +6"+(conv>0?"，蘇聯援助（加倫顧問調度）轉成彈藥 +"+Math.round(conv):"")+"，總兵力回升至 "+totalTroops().toFixed(0)+" 萬。","",S.y+"/"+S.m);
 }
 function enemyTurn(){
  /* 敵軍團規則狀態機：守勢/集結/反撲/撤退。AI 只寫電文頭條，不指揮敵軍。 */
@@ -1994,24 +2051,31 @@ function enemyTurn(){
 }
 function nearShandong(){return ["shandong","hebei","jiangsu","anhui","henan"].some(id=>prov[id].fac==="nra")||myCorps().some(c=>["shandong","hebei","jiangsu","anhui"].includes(c.prov))} /* 逼近山東/華北才有介入條件 */
 function fengStrength(){return Object.values(prov).filter(p=>p.fac==="zhang").reduce((a,p)=>a+p.troops,0)+enemyCorps().filter(c=>c.fac==="zhang").reduce((a,c)=>a+c.troops,0)}
-function japanRiskText(){const fs=fengStrength();return "日本風險：態度"+Math.round(S.dip.jp)+"（全面介入門檻：逼近山東/華北且態度≤5，警告2月或態度≤0立即介入；態度>12解除警告）；奉系兵力約"+fs.toFixed(0)+"萬、勾結日本等級"+(S.fengJapan||0)+"/5"+(fs>=30?"，奉系過強，日本可能進攻東北三方混戰":S.dip.jp<=15?"，日本態度低，可能進攻東北三方混戰":"")}
+function japanRiskText(){const fs=fengStrength();return "日本風險：態度"+Math.round(S.dip.jp)+"（全面介入門檻：逼近山東/華北且態度≤5，警告2月或態度≤0立即介入；態度>12解除警告）；奉系兵力約"+fs.toFixed(0)+"萬、"+(S.fengPhase==="war"?"奉日已翻臉開打，日本可能趁勢南下佔東北":"勾結日本等級"+(S.fengJapan||0)+"/5（先勾結借械，後可能翻臉）")+(fs>=30?"，奉系過強，日本可能進攻東北三方混戰":S.dip.jp<=15?"，日本態度低，可能進攻東北三方混戰":"")}
 function fengJapanMonthly(){
- ensureCmdState();if(S.fengJapan==null)S.fengJapan=0;
+ ensureCmdState();if(S.fengJapan==null)S.fengJapan=0;if(!S.fengPhase)S.fengPhase="collude";
  const zhangProvs=Object.values(prov).filter(p=>p.fac==="zhang");
  if(!zhangProvs.length||S.persuadedFacs.zhang||isAlly("zhang"))return;
- /* 奉系勾結日本借武器變強 */
- if(S.dip.jp>=20&&S.fengJapan<5&&Math.random()<0.3){S.fengJapan++;zhangProvs.forEach(p=>{p.troops=Math.min(12,p.troops+0.4);p.resist=clamp(p.resist+3,5,100)});S.dip.jp=clamp(S.dip.jp-1,0,100);
-  log("奉系與日方周旋："+factionLeader("zhang")+"向關東軍借購武器彈藥，奉系各部戰力上升（勾結等級"+S.fengJapan+"/5），但日本對東北滲透加深。","bad",S.y+"/"+S.m);return}
- /* 日本態度低或奉系太強：日軍進攻東北，三方混戰 */
  const fs=fengStrength();
- if((S.dip.jp<=15||fs>=32)&&Math.random()<0.18){
+ /* v6.7 時間線：先勾結借械，後翻臉開打。勾結期只借武器不進攻東北，避免一邊借械一邊被佔省的矛盾 */
+ if(S.fengPhase==="collude"){
+  if(S.fengJapan>=3||S.dip.jp<=18){ /* 勾結至少借械數月或日本態度崩壞才翻臉，不因奉系初始兵力直接開打 */
+   S.fengPhase="war";S.dip.jp=clamp(S.dip.jp-6,0,100);
+   log("⚠️ 奉日翻臉：關東軍索取東北路礦權益被"+factionLeader("zhang")+"拒絕，先前借械勾結破裂，奉軍與日軍在東北開打。日本態度大降（現 "+Math.round(S.dip.jp)+"），奉系兩面受敵。","bad",""+S.y+"/"+S.m);return;}
+  if(S.dip.jp>=20&&S.fengJapan<5&&Math.random()<0.3){S.fengJapan++;zhangProvs.forEach(p=>{p.troops=Math.min(12,p.troops+0.4);p.resist=clamp(p.resist+3,5,100)});S.dip.jp=clamp(S.dip.jp-1,0,100);
+   log("奉系與日方周旋："+factionLeader("zhang")+"向關東軍借購武器彈藥，奉系各部戰力上升（勾結等級"+S.fengJapan+"/5），但日本對東北滲透加深，翻臉只是時間問題。","bad",""+S.y+"/"+S.m);}
+  return;
+ }
+ /* 翻臉後：奉系與日本開打頂不住，日本趁勢南下佔東北（關東軍勢力，可奪回計統一） */
+ if(Math.random()<0.38){
   const target=["liaoning","jilin","heilongjiang"].map(id=>prov[id]).find(p=>p.fac==="zhang");
   if(!target)return;
-  if(Math.random()<0.55){target.fac="japan";target.defender="日軍關東軍";target.troops=Math.max(4,target.troops*0.8);target.resist=70;S.dip.jp=clamp(S.dip.jp-6,0,100);S.flags.japanNE=true;
+  if(Math.random()<0.6){target.fac="kwantung";target.defender="關東軍司令部";target.troops=Math.max(4,target.troops*0.8);target.resist=70;S.dip.jp=clamp(S.dip.jp-6,0,100);S.flags.japanNE=true;
    zhangProvs.forEach(p=>{if(p.fac==="zhang")p.troops=Math.max(1,p.troops*0.85)});
-   log("⚠️ 三方混戰：日軍進攻東北，佔領"+target.name+"！奉系與日軍交火，我軍北伐須同時面對奉系與關東軍。"+target.name+"可進攻奪回（計入統一）。","bad",S.y+"/"+S.m);}
+   syncEnemyCorps();
+   log("⚠️ 奉日開打：奉軍頂不住關東軍攻勢，日軍趁勢南下佔領"+target.name+"！"+target.name+"現屬關東軍，可進攻、宣傳、偵查奪回（計入統一），北伐須同時面對奉系與關東軍。","bad",""+S.y+"/"+S.m);}
   else{zhangProvs.forEach(p=>p.troops=Math.max(1,p.troops*0.88));S.dip.jp=clamp(S.dip.jp-3,0,100);
-   log("三方混戰：日軍進犯東北，被奉系擊退，但奉系元氣大傷，日本態度再降（現"+Math.round(S.dip.jp)+"）。","bad",S.y+"/"+S.m);}
+   log("奉日開打：日軍進犯東北，被奉軍擊退，但奉系元氣大傷，日本態度再降（現"+Math.round(S.dip.jp)+"）。","bad",""+S.y+"/"+S.m);}
  }
 }
 function japanInterventionCheck(source){
@@ -2095,7 +2159,7 @@ function generalRisks(){
 /* ===== 局勢事件：軍閥合作/內鬥/偷襲/勾結日本/求合作/投誠/盟友互動 =====
    AI 只在白名單類型與合法目標中選擇並寫台詞，數值全由遊戲規則；沒 Key 用內建事件池同機制。 */
 const SIT_TYPES=["warlord_alliance","warlord_feud","raid_player","raid_each_other","japan_collusion","seek_cooperation","surrender","ally_support","ally_betray"];
-function enemyFacs(){return Object.keys(FACTIONS).filter(f=>f!=="nra"&&f!=="japan"&&factionAlive(f)&&!isAlly(f))}
+function enemyFacs(){return Object.keys(FACTIONS).filter(f=>f!=="nra"&&f!=="japan"&&f!=="kwantung"&&factionAlive(f)&&!isAlly(f))}
 function sitLegalOptions(){
  const ef=enemyFacs(),opts=[];
  if(ef.length>=2){opts.push({type:"warlord_alliance",fac:ef[0],fac2:ef[1]});
@@ -2104,7 +2168,7 @@ function sitLegalOptions(){
  ef.forEach(f=>{
   if(Object.values(prov).some(p=>p.fac===f&&p.adj.some(id=>prov[id].fac==="nra")))
    opts.push({type:"raid_player",fac:f});
-  if(S.dip.jp>=25)opts.push({type:"japan_collusion",fac:f});
+  if(S.dip.jp>=25&&f!=="zhang")opts.push({type:"japan_collusion",fac:f}); /* 奉系走專屬勾結→翻臉時間線 */
   if(["tang","li","feng","yan","local","zhang"].includes(f)&&!S.persuadedFacs[f]&&!isAlly(f))opts.push({type:"seek_cooperation",fac:f}); /* 已易幟不重複結盟 */
   const n=Object.values(prov).filter(p=>p.fac===f).length;
   if(n<=2&&f!=="zhang"&&!S.persuadedFacs[f])opts.push({type:"surrender",fac:f}); /* 已易幟不重複投誠 */
@@ -2154,14 +2218,14 @@ function applySituation(ev){
   modal(title,body,[
    {t:"✅ 接受投誠（代價：政治點2、軍費15／影響：省份不戰而定）",primary:true,fn:()=>{
      if(S.pol<2||S.funds<15){toast("政治點或軍費不足，接受不了投誠");return}
-     S.pol-=2;S.funds-=15;let n=0,last=null;
+     S.pol-=2;S.funds-=15;let n=0,last=null;const surrenderLeader=factionLeader(ev.fac);
      const sp=provsOf(ev.fac).filter(p=>p.id!=="xizang"&&p.id!=="taiwan"),take=sp.slice(0,persuadeTakeCount(sp.length));
      take.forEach(p=>{p.fac="nra";p.resist=35;p.troops=+Math.max(2.5,p.troops*0.5).toFixed(1);p.defectGarrison=monthIndex()+3;capTroops(p);n++;last=p});if(ev.fac!=="local")S.persuadedFacs[ev.fac]=1;
      delete S.allies[ev.fac];S.warlordAlliances=(S.warlordAlliances||[]).filter(w=>w.a!==ev.fac&&w.b!==ev.fac);
      const joined=last?addCorpsFromFaction(ev.fac,last.id):null;assignJoinedDefenders(ev.fac,take,joined?joined.cmdr:null);enforceTotalCap();
-     if(last)S.lastCapture={id:last.id,name:last.name,fac:ev.fac,method:"persuade",defender:last.defender};
+     if(last)S.lastCapture={id:last.id,name:last.name,fac:ev.fac,method:"persuade",defender:surrenderLeader};
      S.stats.persuade++;S.morale=clamp(S.morale+2,0,100);
-     log(factionLeader(ev.fac)+"主動投誠，"+n+" 省易幟歸順（整編打折）。","good",month);
+     log(surrenderLeader+"主動投誠，"+n+" 省易幟歸順（整編打折）。","good",month);
      cmdRender();cmdSave();checkCmdEnd();}},
    {t:"✋ 拒絕投誠",fn:()=>{log("總司令拒絕"+factionLeader(ev.fac)+"投誠。","",month);cmdRender();cmdSave();}}]);
   return;
@@ -2277,8 +2341,30 @@ function confirmEndMonth(){
  }
  cmdEndMonth();
 }
+function monthSnapshot(){return{y:S.y,m:S.m,funds:Math.round(S.funds),ammo:Math.round(S.ammo),food:Math.round(S.food),morale:Math.round(S.morale),pol:S.pol,unified:unified(),troops:+totalTroops().toFixed(1),garrison:+localGarrisonTroops().toFixed(1),jp:Math.round(S.dip.jp),battles:S.stats.battles,won:S.stats.won,persuade:S.stats.persuade,captured:S.stats.captured,loss:+S.stats.loss.toFixed(1)}}
+function showMonthlyReport(prev,before){
+ const logs=(S.monthLogs||[]).filter(x=>x.date===prev.y+"/"+prev.m);
+ const pickLogs=(re,n)=>logs.filter(x=>re.test(x.msg)).slice(-(n||8)).map(x=>"・"+x.msg.slice(0,170));
+ const battle=pickLogs(/攻克|擋回|反撲|襲擾|失守|進攻|砲擊|突圍/);
+ const persuade=pickLogs(/策反|易幟|投誠|結盟/);
+ const jp=pickLogs(/日本|奉系|奉軍|關東軍|勾結|翻臉|皇姑屯|濟南/);
+ const used=new Set([...battle,...persuade,...jp]);
+ const events=logs.map(x=>"・"+x.msg.slice(0,170)).filter(x=>!used.has(x)).slice(-8);
+ const now=monthSnapshot(),d=(a,b)=>(b-a>=0?"+":"")+(Math.round((b-a)*10)/10);
+ const body="總司令，先看上月戰報，再開參謀會議。\n\n"+
+  "⚔️ 戰鬥（"+prev.y+"/"+prev.m+" 共 "+(now.battles-before.battles)+" 戰、勝 "+(now.won-before.won)+"、攻克 "+(now.captured-before.captured)+" 省、傷亡 "+d(before.loss,now.loss)+" 萬）\n"+(battle.join("\n")||"・本月無戰鬥")+
+  "\n\n🤝 策反／外交（策反成功 "+(now.persuade-before.persuade)+" 次）\n"+(persuade.join("\n")||"・本月無策反進展")+
+  "\n\n📰 事件\n"+(events.join("\n")||"・本月無重大事件")+
+  "\n\n💰 資源：軍費 "+before.funds+"→"+now.funds+"（"+d(before.funds,now.funds)+"）、彈藥 "+before.ammo+"→"+now.ammo+"、糧草 "+before.food+"→"+now.food+"、民心 "+before.morale+"→"+now.morale+"、政治點 "+now.pol+
+  "\n🗺 統一 "+before.unified+"→"+now.unified+" / "+UNIFY_IDS.length+" 省；總兵力 "+before.troops+"→"+now.troops+" 萬（地方守備 "+now.garrison+" / 上限 "+garrisonCap().toFixed(1)+" 萬）"+
+  "\n\n🇯🇵 日本／奉系（日本態度 "+before.jp+"→"+now.jp+"）\n"+(jp.join("\n")||"・本月日本與奉系無新動向")+"\n・"+japanRiskText();
+ modal("📰 上月戰報 · "+prev.y+" 年 "+prev.m+" 月",body,[
+  {t:"🧭 進參謀會議（看本月提案）",primary:true,fn:()=>{showProposal();monthlySituation()}},
+  {t:"先看地圖（稍後點「參謀」）",fn:()=>{monthlySituation();toast("點底部「參謀」開參謀會議")}}]);
+}
 function cmdEndMonth(){
  if(S.over){showCmdEnding();return}
+ const prevMonth={y:S.y,m:S.m},beforeSnap=S._monthStart&&S._monthStart.y===S.y&&S._monthStart.m===S.m?S._monthStart:monthSnapshot();
  const lastTurn=turnNumber()>=MAX_TURNS;
  enemyTurn();if(unified()>=20&&Math.random()<0.08)enemyTurn();pruneDetachments();randomEvent();generalRisks();
  /* 月底經濟：稅收與消耗 */
@@ -2290,7 +2376,7 @@ function cmdEndMonth(){
  const gt=localGarrisonTroops();let foodUse=3+unified()*0.35+tt*0.035+gt*0.018+Math.max(0,tt-60)*0.03; /* v6.6 地方守備計入糧耗（守備半耗） */
  if(hasAttachment("log")){const lp=allAttachments().find(x=>x.k==="log").c.prov;
   foodUse=Math.max(2,foodUse-corpsAt(lp).length*1.5)} /* 輜重配屬：同省軍團少耗糧 */
- S.funds=clamp(S.funds+tax-upkeep,0,140);
+ S.funds=Math.round(clamp(S.funds+tax-upkeep,0,140)); /* v6.7 軍費取整，等額成本不被小數誤擋 */
  S.food=clamp(S.food-foodUse,0,110);
  log("月底結算：稅收 +"+tax.toFixed(0)+"（v6.5 上修）、軍餉維護 -"+upkeep.toFixed(0)+"、糧耗 -"+foodUse.toFixed(0)+"（軍團兵力 "+tt.toFixed(0)+" 萬＋地方守備 "+localGarrisonTroops().toFixed(0)+" 萬＝總兵力 "+totalTroops().toFixed(0)+" 萬；糧耗含地方守備（守備半耗），兵越多耗越大）。","",""+S.y+"/"+S.m);
  S.ammo=clamp(S.ammo-3,0,110);
@@ -2326,14 +2412,14 @@ function cmdEndMonth(){
    S.prestige=clamp(S.prestige-10,0,100);
    log("📜 親令逾期：限期攻克"+tp.name+"未成，總司令威望受損（現 "+Math.round(S.prestige)+"）。諸將私下議論。","bad",S.y+"/"+S.m)}}
  if(S.prestige<30)log("總司令威望低迷（"+Math.round(S.prestige)+"），將領抗命風險大增——打勝仗或下對親令可挽回。","bad",S.y+"/"+S.m);
- myCorps().forEach(c=>{c.troops=+(c.troops+0.2*restGainScale()).toFixed(1)});enforceTotalCap();
+ myCorps().forEach(c=>{c.troops=+(c.troops+0.2*restGainScale()*recruitScale()).toFixed(1)});enforceTotalCap();enforceGarrisonCap();
  Object.values(prov).forEach(p=>{if(p.fac!=="nra"&&p.fac!=="japan"&&p.id!=="xizang"){p.troops+=(p.troops>=10?0.1:0.25);capTroops(p);if(S.propMonth[p.id]!==monthIndex()-1)p.resist=clamp(p.resist+2,0,100)}}); /* v6.4 敵抵抗每月回復+2（上月剛宣傳者暫不回復） */
  Object.keys(S.fort||{}).forEach(id=>{if(!corpsAt(id).length&&Math.random()<0.35){S.fort[id]--;if(S.fort[id]<=0)delete S.fort[id]}});
  checkRiot();
  timedEvents();
  log("進入 "+S.y+" 年 "+S.m+" 月（第 "+turnNumber()+" / "+MAX_TURNS+" 回合，還剩 "+turnsLeft()+" 回合，含本月）。已統一 "+unified()+" 省，總兵力 "+totalTroops().toFixed(0)+" 萬（軍團 "+corpsTroops().toFixed(0)+"＋地方守備 "+localGarrisonTroops().toFixed(0)+"）。"+(turnsLeft()<=3&&unified()<UNIFY_IDS.length?"⚠️ 回合將盡，速決戰！":""),"",S.y+"/"+S.m);
  checkCmdEnd();
- if(!S.over){aiMonthlyHeadline();makeProposal();showProposal();monthlySituation()}
+ if(!S.over){aiMonthlyHeadline();makeProposal();S._monthStart=monthSnapshot();showMonthlyReport(prevMonth,beforeSnap)} /* v6.7 先戰報、按鈕再進參謀會議；AI 提案背景先生成 */
  cmdRender();cmdSave();
 }
 function cmdEnding(){
