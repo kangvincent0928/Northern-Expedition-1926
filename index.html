@@ -128,6 +128,21 @@ body.cmd .stats:not(.all) .stat:nth-child(n+8){display:none}
 .ltunit.me{background:#1d5c38}.ltunit.ally{background:#27618f}.ltunit.foe{background:#7a2d2d}
 .ltsup{height:4px;background:#111;border-radius:2px;margin-top:2px}.ltsup i{display:block;height:100%;background:#e8b13c;border-radius:2px}
 .ltactions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.ltactions button{min-height:44px;padding:6px 4px;font-size:13px}.ltactions button.on{outline:2px solid var(--gold)}
+/* v8.4 少尉：中國地圖縮小、戰場為主 */
+body.lt main{max-width:1420px}
+@media(min-width:900px){body.lt main{grid-template-columns:.36fr 1.64fr}body.lt #mapwrap{opacity:.94}body.lt .legend{display:none}body.lt .zoom{display:none}}
+@media(max-width:899px){body.lt #mapwrap{max-height:170px}body.lt .legend{display:none}}
+.ltcell{min-height:74px}
+.lthp,.ltsup{display:block;height:7px;background:#0a0f18;border:1px solid rgba(255,255,255,.25);border-radius:99px;margin-top:3px;overflow:hidden}
+.lthp i{display:block;height:100%;background:#43d17c}.lthp i.low{background:#e5484d}
+.ltsup i{display:block;height:100%;background:#e8b13c}
+.ltbarlab{display:block;font-size:9.5px;line-height:1.35;color:#e8eef7;margin-top:2px}
+@keyframes ltfxhit{0%,100%{box-shadow:inset 0 0 0 2px #ff5d5d}50%{box-shadow:inset 0 0 0 5px #ff2222;background:#6e1f1f}}
+@keyframes ltfxshot{0%,100%{box-shadow:inset 0 0 0 2px var(--gold)}50%{box-shadow:inset 0 0 0 5px #ffd76a}}
+.ltcell.fxhit{animation:ltfxhit .55s ease-in-out 3}
+.ltcell.fxshot{animation:ltfxshot .55s ease-in-out 3}
+.guide.fx{border-color:#ff8a7a;background:rgba(229,72,77,.12);font-size:14px}
+.ltobj{border:1px dashed var(--gold);border-radius:10px;padding:7px 10px;margin-top:8px;font-size:13px;line-height:1.65;background:rgba(0,0,0,.22)}
 </style></head><body>
 <header>
 <h1>北伐 <span class="yr">1926</span>｜統一兵推</h1>
@@ -148,7 +163,7 @@ body.cmd .stats:not(.all) .stat:nth-child(n+8){display:none}
 <div class="muted" style="margin-top:8px">進度自動存在這個瀏覽器。地圖為真實省份邊界，依 1926 年省制標示（直隸、綏遠、察哈爾、熱河）。</div></section>
 </div>
 </main>
-<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v8.3 參謀制 · 少尉汀泗橋格子原型 · 30 回合</footer>
+<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v8.4 參謀制 · 少尉格子戰場（回復上一步／交火血條） · 30 回合</footer>
 <nav id="dock"></nav>
 <div id="toast"></div>
 <div class="overlay" id="modal"><div class="sheet"><h2 id="m-title"></h2><p id="m-body"></p><div class="btns" id="m-btns"></div></div></div>
@@ -2935,7 +2950,7 @@ function startCmd(fresh){
 const LT_KEY="ne1926_lt_v2";
 const RANKS=[
  {r:"少尉",post:"排長",troops:36,need:0},
- {r:"中尉",post:"連長",troops:130,need:12},
+ {r:"中尉",post:"副連長",troops:90,need:12},
  {r:"上尉",post:"連長",troops:180,need:30},
  {r:"少校",post:"營長",troops:650,need:50},
  {r:"中校",post:"副團長",troops:1200,need:76},
@@ -3178,18 +3193,23 @@ const TAC_TNAME={".":"平地","=":"道路","T":"掩體","^":"高地","~":"河","
 function tacScale(){return L.rank===0?"1格≈10公尺 · 1棋=1班（約10人）":L.rank<=2?"1格≈30公尺 · 1棋=1排":L.rank<=5?"1格≈100公尺 · 1棋=1營":"1格≈300公尺 · 1棋=1團"}
 function tacNew(){
  const hp=Math.max(10,Math.round(L.troops/3));
- L.tac={turn:1,sel:"p0",mode:"move",grenades:2,done:false,msg:"連長命令：7回合內奪下橋頭碉堡（金框）。次命令：左翼友軍不潰散、我部傷亡<30%。先壓制橋頭機槍，再摸側翼擲彈！",
+ L.tac={turn:1,sel:"p0",mode:"move",grenades:2,done:false,hist:[],fx:null,msg:"連長命令：7回合內奪下橋頭碉堡（金框）。次命令：左翼友軍班不潰散、我部傷亡<30%。先壓制橋頭機槍，再摸側翼擲彈！",
   units:[
    {id:"p0",side:"me",name:"★本部班",x:1,y:6,hp:hp,max:hp,sup:0,ap:2,mg:false,ow:false},
    {id:"p1",side:"me",name:"二班",x:2,y:7,hp:hp,max:hp,sup:0,ap:2,mg:false,ow:false},
    {id:"p2",side:"me",name:"三班",x:4,y:6,hp:hp,max:hp,sup:0,ap:2,mg:false,ow:false},
    {id:"p3",side:"me",name:"輕機槍組",x:3,y:7,hp:Math.max(5,hp-3),max:Math.max(5,hp-3),sup:0,ap:2,mg:true,ow:false},
-   {id:"a0",side:"ally",name:"友軍連",x:0,y:5,hp:12,max:12,sup:0,ap:2,mg:false,ow:false},
+   {id:"a0",side:"ally",name:"友軍班",x:0,y:5,hp:12,max:12,sup:0,ap:2,mg:false,ow:false},
    {id:"e0",side:"foe",name:"橋頭機槍",x:2,y:2,hp:7,max:7,sup:0,ap:2,mg:true,ow:true},
    {id:"e1",side:"foe",name:"守軍班",x:1,y:1,hp:8,max:8,sup:0,ap:2,mg:false,ow:false},
    {id:"e2",side:"foe",name:"守軍班",x:4,y:2,hp:8,max:8,sup:0,ap:2,mg:false,ow:false}]};
 }
 function tacU(id){return L.tac.units.find(u=>u.id===id)}
+function tacSnap(){const t=L.tac;return JSON.stringify({turn:t.turn,sel:t.sel,mode:t.mode,grenades:t.grenades,msg:t.msg,fx:t.fx,units:t.units})}
+function tacPushHist(){const t=L.tac;if(!t.hist)t.hist=[];t.hist.push(tacSnap());if(t.hist.length>40)t.hist.shift()}
+function tacUndo(){const t=L.tac;if(!t.hist||!t.hist.length||t.done)return;const h=JSON.parse(t.hist.pop());
+ t.turn=h.turn;t.sel=h.sel;t.mode=h.mode;t.grenades=h.grenades;t.units=h.units;t.fx=null;
+ t.msg="↩ 已回復上一步。"+(h.msg?"（原狀態："+h.msg+"）":"");ltSave();ltRender()}
 function tacAt(x,y){return L.tac.units.find(u=>u.hp>0&&u.x===x&&u.y===y)}
 function tacTerr(x,y){return TAC_TERRAIN[y][x]}
 function tacDist(a,b){return Math.abs(a.x-b.x)+Math.abs(a.y-b.y)}
@@ -3214,22 +3234,28 @@ function tacShoot(att,def,opts){
   let sup=opts.grenade?70:att.mg?70:45;
   if(terr==="T")sup*=0.7;if(terr===".")sup*=1.3;
   def.sup=clamp(def.sup+sup,0,100);
-  return att.name+" 命中 "+def.name+"，傷亡 "+dmg+"、壓制 "+Math.round(def.sup)+(def.hp<=0?"，該部被殲滅！":"")+"。";
+  const txt="💥 "+att.name+" 命中 "+def.name+"，傷亡 "+dmg+" 人（血 "+Math.max(0,def.hp)+"/"+def.max+"）、壓制 "+Math.round(def.sup)+(def.sup>=80?"（重度壓制，釘死）":def.sup>=40?"（輕度壓制）":"")+(def.hp<=0?"，該部被殲滅！":"")+"。";
+  if(L.tac)L.tac.fx={a:att.id,d:def.id,txt:txt};return txt;
  }
  def.sup=clamp(def.sup+(att.mg?40:25),0,100);
- return att.name+" 射擊 "+def.name+" 未命中，但壓制升至 "+Math.round(def.sup)+"。";
+ const txt="🔫 "+att.name+" 射擊 "+def.name+" 未命中（血 "+Math.max(0,def.hp)+"/"+def.max+"），但壓制升至 "+Math.round(def.sup)+"。";
+ if(L.tac)L.tac.fx={a:att.id,d:def.id,txt:txt};return txt;
 }
 function tacCheckEnd(){
  const t=L.tac;if(t.done)return true;
  const hq=tacU("p0"),foes=t.units.filter(u=>u.side==="foe"&&u.hp>0);
- const onObj=t.units.some(u=>u.side==="me"&&u.hp>0&&u.x===2&&u.y===2)||(tacU("e0").sup>=80&&t.units.some(u=>u.side==="me"&&u.hp>0&&u.x===2&&u.y===3));
- if(hq.hp<=0){tacFinish(false,true);return true}
- if(onObj||!foes.length){tacFinish(true,false);return true}
- if(!t.units.some(u=>u.side==="me"&&u.hp>0)){tacFinish(false,false);return true}
- if(t.turn>7){tacFinish(false,false);return true}
+ const occupy=t.units.some(u=>u.side==="me"&&u.hp>0&&u.x===2&&u.y===2);
+ const suppressed=tacU("e0").hp<=0||tacU("e0").sup>=80;
+ const onBridge=suppressed&&t.units.some(u=>u.side==="me"&&u.hp>0&&u.x===2&&u.y===3);
+ if(hq.hp<=0){tacFinish(false,true,"★本部班被殲滅");return true}
+ if(occupy){tacFinish(true,false,"我軍站上橋頭碉堡格（金框），奪下橋頭");return true}
+ if(onBridge){tacFinish(true,false,"橋頭機槍已被壓制／殲滅，我軍站上橋面，奪下橋頭");return true}
+ if(!foes.length){tacFinish(true,false,"敵軍全數被殲滅，橋頭無人防守");return true}
+ if(!t.units.some(u=>u.side==="me"&&u.hp>0)){tacFinish(false,false,"我部四個單位全數被殲滅");return true}
+ if(t.turn>7){tacFinish(false,false,"7 回合期限已到，仍未奪下橋頭碉堡／橋面");return true}
  return false;
 }
-function tacFinish(win,hqDead){
+function tacFinish(win,hqDead,reason){
  const t=L.tac;if(t.done)return;t.done=true;
  const st=STAGES[0],bossName=ltBossKey(st);
  const mine=t.units.filter(u=>u.side==="me");
@@ -3240,7 +3266,7 @@ function tacFinish(win,hqDead){
  let gain=win?Math.max(0,14+sub*3-Math.round(rate*10)):Math.max(0,3-Math.round(rate*5));
  if(L.volunteer)gain=Math.round(gain*1.6);
  L.merit+=gain;if(win)L.wins++;else L.losses++;
- let msg="汀泗橋格子戰："+(win?"奪下橋頭":"未能奪橋")+"，傷亡 "+cas+" 人（"+Math.round(rate*100)+"%），次命令完成 "+sub+"/2，戰功 +"+gain+"。";
+ let msg=(win?"✅ 勝利":"❌ 敗北")+" — 原因："+(reason||(win?"奪下橋頭":"未能奪橋"))+"。\n主命令（7回合奪橋頭）："+(win?"達成":"未達成")+"；次命令：友軍班"+(ally.hp>0?"存活 ✓":"潰散 ✗")+"、傷亡 "+Math.round(rate*100)+"%"+(rate<0.3?"（<30% ✓）":"（≥30% ✗）")+"，完成 "+sub+"/2。\n傷亡 "+cas+" 人，戰功 +"+gain+(win?"（主命令14＋次命令"+(sub*3)+"－傷亡扣"+Math.round(rate*10)+"）":"")+"。";
  if(hqDead){
   if(Math.random()<0.35){L.dead=true;L.over=true;msg+=" ★本部被殲滅，你陣亡於橋頭。";
    log(msg,"bad",st.date);modal("🕯️ 殉國 · 汀泗橋",msg,[{t:"看結算",primary:true,fn:()=>ltFinal()}]);ltSave();ltRender();return}
@@ -3282,7 +3308,7 @@ function tacEnemyTurn(){
    if(f&&tacDist(u,f)<=3)msgs.push(tacShoot(u,f));u.sup=clamp(u.sup-15,0,100)}});
  t.turn++;
  t.units.filter(u=>u.side==="me").forEach(u=>{u.ap=u.sup>=80?1:2;u.ow=false;u.sup=clamp(u.sup-10,0,100)});
- t.msg=msgs.join(" ")||"敵軍無動作。";
+ t.msg=msgs.length?("⚔️ 交火紀錄（第 "+(t.turn-1)+" 回合敵／友軍行動）：<br>• "+msgs.join("<br>• ")):"敵軍無動作。";
  if(!tacCheckEnd()){ltSave();ltRender()}
 }
 function tacClick(x,y){
@@ -3292,7 +3318,7 @@ function tacClick(x,y){
  if(!sel||sel.hp<=0||sel.ap<=0){t.msg="該單位 AP 已用完，選其他單位或結束回合。";ltRender();return}
  if(t.mode==="move"){
   if(!tacReach(sel).includes(x+","+y)){t.msg="移不到那格（距離、地形或有人）。";ltRender();return}
-  sel.x=x;sel.y=y;sel.ap--;sel.ow=false;
+  tacPushHist();t.fx=null;sel.x=x;sel.y=y;sel.ap--;sel.ow=false;
   let m=sel.name+" 移動至"+TAC_TNAME[tacTerr(x,y)]+"。";
   t.units.filter(v=>v.hp>0&&v.side==="foe"&&v.ow&&tacDist(v,sel)<=3).forEach(v=>{m+=" 警戒攔截！"+tacShoot(v,sel)});
   t.msg=m;
@@ -3302,11 +3328,11 @@ function tacClick(x,y){
   if(t.mode==="grenade"){
    if(tacDist(sel,clicked)>1){t.msg="擲彈須相鄰。";ltRender();return}
    if(t.grenades<=0){t.msg="手榴彈用完了。";ltRender();return}
-   t.grenades--;
+   tacPushHist();t.grenades--;
    let m=tacShoot(sel,clicked,{grenade:true});
    if(clicked.hp>0&&clicked.sup<40)m+=" 敵未被壓制，反擊！"+tacShoot(clicked,sel);
    t.msg=m;
-  }else t.msg=tacShoot(sel,clicked);
+  }else{tacPushHist();t.msg=tacShoot(sel,clicked)}
   sel.ap=0;
  }else{t.msg="先選動作。";ltRender();return}
  if(!tacCheckEnd()){ltSave();ltRender()}
@@ -3314,17 +3340,24 @@ function tacClick(x,y){
 function ltTacDetail(st,rk,next){
  if(!L.tac)tacNew();
  const t=L.tac,box=$("detail"),sel=tacU(t.sel);
+ const _ally=tacU("a0");if(_ally&&_ally.name==="友軍連")_ally.name="友軍班";
  const reach=sel&&sel.ap>0&&t.mode==="move"?tacReach(sel):[];
- let html="<h2>汀泗橋 · 格子兵推原型</h2><div class='muted'>"+st.date+" · 你是少尉排長，管 4 個單位（"+tacScale()+"）。<br>主命令：<b style='color:var(--gold)'>7 回合內奪下橋頭碉堡（金框）</b>，現第 "+Math.min(t.turn,7)+" 回合。次命令：左翼友軍不潰散、傷亡&lt;30%。<br>壓制≥40命中大降，≥80釘死。機槍壓制→步兵摸側翼→擲彈清碉堡。淺灘在右下河段可繞。</div>";
- html+="<div class='guide'>"+t.msg+"</div><div class='ltgrid'>";
+ let html="<h2>汀泗橋 · 格子兵推原型</h2><div class='muted'>"+st.date+" · 你是少尉排長，管 4 個單位（"+tacScale()+"）。<br>主命令：<b style='color:var(--gold)'>7 回合內奪下橋頭碉堡（金框）</b>，現第 "+Math.min(t.turn,7)+" 回合。次命令：左翼友軍班不潰散、傷亡&lt;30%。<br>壓制≥40命中大降，≥80釘死。機槍壓制→步兵摸側翼→擲彈清碉堡。淺灘在右下河段可繞。</div>";
+ const _e0=tacU("e0");
+ html+="<div class='ltobj'>🎯 <b>勝利條件</b>：站上金框碉堡格，或把橋頭機槍壓制≥80／殲滅後站上橋面（碉堡正下方道路格）。<br>目前：橋頭機槍 血 "+Math.max(0,_e0.hp)+"/"+_e0.max+"、壓制 "+Math.round(_e0.sup)+(_e0.hp<=0?"（已殲滅）":_e0.sup>=80?"（已重度壓制，可上橋面）":"")+"；期限剩 "+Math.max(0,8-t.turn)+" 回合（含本回合）。走錯按「↩ 回復上一步」。</div>";
+ html+="<div class='guide"+(t.fx?" fx":"")+"'>"+t.msg+"</div><div class='ltgrid'>";
  for(let y=0;y<8;y++)for(let x=0;x<6;x++){
   const terr=tacTerr(x,y),u=tacAt(x,y);
   const cls=terr==="="?"road":terr==="T"?"cover":terr==="^"?"high":terr==="~"||terr==="f"?"river":terr==="#"?"bunker":"";
-  html+="<button class='ltcell "+cls+(x===2&&y===2?" obj":"")+(sel&&sel.x===x&&sel.y===y?" sel":"")+(reach.includes(x+","+y)?" reach":"")+"' data-tx='"+x+"' data-ty='"+y+"'>"+TAC_TNAME[terr]+
-   (u?"<span class='ltunit "+u.side+"'>"+u.name+"<br>"+Math.max(0,u.hp)+"/"+u.max+"人"+(u.side==="me"?" · AP"+u.ap:"")+(u.ow?" · 警戒":"")+"</span><span class='ltsup'><i style='width:"+u.sup+"%'></i></span>":"")+"</button>";
+  const fxCls=u&&t.fx?(u.id===t.fx.d?" fxhit":u.id===t.fx.a?" fxshot":""):"";
+  const hpPct=u?clamp(Math.max(0,u.hp)/u.max*100,0,100):0;
+  html+="<button class='ltcell "+cls+(x===2&&y===2?" obj":"")+(sel&&sel.x===x&&sel.y===y?" sel":"")+(reach.includes(x+","+y)?" reach":"")+fxCls+"' data-tx='"+x+"' data-ty='"+y+"'>"+TAC_TNAME[terr]+
+   (u?"<span class='ltunit "+u.side+"'>"+(t.fx&&u.id===t.fx.d?"💥":t.fx&&u.id===t.fx.a?"🔫":"")+u.name+(u.ow?" · 警戒":"")+"</span>"+
+   "<span class='ltbarlab'>血 "+Math.max(0,u.hp)+"/"+u.max+"人"+(u.side==="me"?" · AP"+u.ap:"")+"</span><span class='lthp'><i class='"+(hpPct<=35?"low":"")+"' style='width:"+hpPct+"%'></i></span>"+
+   "<span class='ltbarlab'>壓制 "+Math.round(u.sup)+(u.sup>=80?" 釘死":u.sup>=40?" 輕壓":"")+"</span><span class='ltsup'><i style='width:"+clamp(u.sup,0,100)+"%'></i></span>":"")+"</button>";
  }
  html+="</div>";
- if(sel)html+="<div class='muted'>已選 <b style='color:var(--gold)'>"+sel.name+"</b>："+sel.hp+"/"+sel.max+"人，壓制 "+Math.round(sel.sup)+"，AP "+sel.ap+"，手榴彈剩 "+t.grenades+"。點綠框移動、點敵軍射擊。</div>";
+ if(sel)html+="<div class='muted'>已選 <b style='color:var(--gold)'>"+sel.name+"</b>：血 "+sel.hp+"/"+sel.max+"人，壓制 "+Math.round(sel.sup)+"，AP "+sel.ap+"，手榴彈剩 "+t.grenades+"。綠條=血、黃條=壓制。點綠框移動、點敵軍射擊。</div>";
  html+="<div class='ltactions' id='tac-actions'></div>";
  box.innerHTML=html;
  box.querySelectorAll(".ltcell").forEach(c=>c.onclick=()=>tacClick(+c.dataset.tx,+c.dataset.ty));
@@ -3333,11 +3366,13 @@ function ltTacDetail(st,rk,next){
  acts.forEach(([id,name])=>{const b=document.createElement("button");b.textContent=name;if(t.mode===id)b.className="on";
   b.onclick=()=>{t.mode=id;ltSave();ltRender()};ab.appendChild(b)});
  const ow=document.createElement("button");ow.textContent="🎯 架槍警戒";
- ow.onclick=()=>{if(sel&&sel.ap>0){sel.ow=true;sel.ap=0;t.msg=sel.name+" 架槍警戒，敵入射界自動攔截。";ltSave();ltRender()}};ab.appendChild(ow);
+ ow.onclick=()=>{if(sel&&sel.ap>0){tacPushHist();t.fx=null;sel.ow=true;sel.ap=0;t.msg=sel.name+" 架槍警戒，敵入射界自動攔截。";ltSave();ltRender()}};ab.appendChild(ow);
  const rg=document.createElement("button");rg.textContent="🩹 整補";
- rg.onclick=()=>{if(sel&&sel.ap>=2){sel.sup=clamp(sel.sup-50,0,100);sel.ap=0;t.msg=sel.name+" 整補，壓制降至 "+Math.round(sel.sup)+"。";ltSave();ltRender()}else{t.msg="整補須 2 AP。";ltRender()}};ab.appendChild(rg);
+ rg.onclick=()=>{if(sel&&sel.ap>=2){tacPushHist();t.fx=null;sel.sup=clamp(sel.sup-50,0,100);sel.ap=0;t.msg=sel.name+" 整補，壓制降至 "+Math.round(sel.sup)+"。";ltSave();ltRender()}else{t.msg="整補須 2 AP。";ltRender()}};ab.appendChild(rg);
+ const undo=document.createElement("button");undo.textContent="↩ 回復上一步";
+ undo.disabled=!(t.hist&&t.hist.length);undo.onclick=()=>tacUndo();ab.appendChild(undo);
  const end=document.createElement("button");end.textContent="⏭ 結束回合";end.className="primary";
- end.onclick=()=>{if(!tacCheckEnd())tacEnemyTurn()};ab.appendChild(end);
+ end.onclick=()=>{if(tacCheckEnd())return;tacPushHist();tacEnemyTurn()};ab.appendChild(end);
 }
 
 function ltFight(t){
