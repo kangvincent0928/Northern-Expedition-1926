@@ -263,7 +263,7 @@ body.lt main{padding-bottom:calc(116px + env(safe-area-inset-bottom))}
 <div class="muted" style="margin-top:8px">進度自動存在這個瀏覽器。地圖為真實省份邊界，依 1926 年省制標示（直隸、綏遠、察哈爾、熱河）。</div></section>
 </div>
 </main>
-<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v12.2 參謀制 · 少尉格子戰場（九場戰役全格子兵推＋東北易幟談判／抽象比例尺／指令到位率摩擦） · 30 回合</footer>
+<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v12.3 參謀制 · 少尉格子戰場（九場戰役全格子兵推＋東北易幟談判／抽象比例尺／指令到位率摩擦） · 30 回合</footer>
 <nav id="dock"></nav>
 <div id="toast"></div>
 <div class="promoFx" id="promoFx"></div><div class="overlay" id="modal"><div class="sheet"><h2 id="m-title"></h2><p id="m-body"></p><div class="btns" id="m-btns"></div></div></div>
@@ -321,6 +321,7 @@ body.lt main{padding-bottom:calc(116px + env(safe-area-inset-bottom))}
 <ul>
 <li>你是黃埔軍官，從少尉排長打 9 場歷史戰役＋1 場東北易幟談判。九場戰役全是 6×8 格子兵推（汀泗橋→京津）：你親手管 4 個單位移動、射擊疊壓制、擲彈／迫擊砲／砲火覆蓋、架槍警戒，聽長官主／次命令打；升階只放大比例尺（班→排→連→團→旅→師；副營長／營長同管連、副旅長／旅長同管團），棋子數不變，沒升階就以原規模打下一關。按鍵上寫明 AP 消耗、射程與效果，走錯可回復上一步。官越大指令到位率越低（少尉100%→上將55%，★本部距離、軍紀、壓制都會影響；敵軍同吃到位率，以敵機槍指揮所為中樞），失敗分延遲／保守／冒進，督戰額度隨軍階（少尉0、中尉至少校1、中校至少將2、中將以上3）強制到位；到位判定回合開始鎖定，回復上一步不能重擲。最後一關東北易幟談判分級：尉官只能當軍使傳話、校官只能談局部接收與編制細節、少將以上才能正式談判簽署易幟。</li>
 <li>傷亡真的扣兵、不自動補滿，升階也只補六成編制差額；營區日常可招募補員，但一次最多補編制 35%、不能瞬間補滿，抓壯丁拉低素質與軍紀。軍紀&lt;25 開戰會陣前逃兵，素質&lt;30 擲彈／迫擊砲／砲火覆蓋命中大降。<b>士氣</b>是戰場即時狀態（與長期軍紀分開）：任一單位全滅，該方士氣-20（友軍全滅我方-10），殲滅敵單位我方士氣+10；士氣≤80 低迷（命中／到位率-6）、≤60 動搖（-12）、≤40 崩潰邊緣（-18），敵我同吃。營區日常另有訓練／整肅軍紀／休整養傷／同袍競爭／主動請纓（戰功×1.6，但傷亡、負傷、殉國風險大增）。</li>
+<li><b>名將圖鑑（結算）</b>：少將以上才留名——結算依你「怎麼贏的」（勝場、平均傷亡率、負傷、關鍵戰、清黨立場）對應 7 位歷史將軍模板（陳誠上將專屬、葉挺、白崇禧、薛岳、李宗仁、蔡廷鍇、何應欽），判定有明確優先序、不會撞模板；圖鑑進度獨立保存，重開新局不消失，結算頁會列已解鎖與未解鎖提示。少將以下為無名軍官，不入圖鑑。</li>
 <li>負傷下一戰戰力下降、升遷順延；單場傷亡率≥40% 或累計負傷≥3次又請纓／正面強攻戰敗，可能殉國；殉國者追晉一級（生前已是上將者追授一級上將）並依戰功追授勳章（青天白日／寶鼎／雲麾／北伐紀念章，請纓殉國勳等升一級），名字入陣亡名錄。次命令分級給分（友軍存活血量、傷亡率、次命令接近程度都有部分分，不必全拿才有分，但中將以上仍要打得漂亮）。升階要戰功＋該關長官關係≥40，關係不夠只記功不升階；正常通關多落在上校～少將，上將是隱藏結局。最後東北易幟談判分級：尉官軍使傳話（只傳口信、記錄態度）、校官談局部（接收安排、編制細節，談不成易幟本身）、少將以上正式兩段談判簽署易幟，再吃戰功與蔣中正關係。</li>
 </ul>
 <h3>🤖 AI 層（選用，玩家自備 Key）</h3>
@@ -3151,7 +3152,7 @@ function ltWarnHTML(){
 }
 function ltDetail(st,rk,next){
  const box=$("detail");
- if(L.over){box.innerHTML="<h2>軍旅結算</h2>"+(L.dead?ltMemorialHTML():"<div class='muted'>"+ltTitle()+"</div>")+ltHistoryHTML();return}
+ if(L.over){box.innerHTML="<h2>軍旅結算</h2>"+(L.dead?ltMemorialHTML():"<div class='muted'>"+ltTitle()+"</div>")+"<div class='muted' style='margin-top:8px;white-space:pre-line'>"+ltCodexText()+"</div>"+ltHistoryHTML();return}
  if(L.phase==="daily"){
   box.innerHTML="<h2>營區日常 · "+st.date+"前</h2><div class='muted'>下一戰是<b style='color:var(--gold)'>"+st.name+"</b>，敵將 "+st.enemy+"。兵力 "+L.troops.toLocaleString()+" / "+ltMaxTroops().toLocaleString()+"，素質 "+Math.round(L.quality)+"、軍紀 "+Math.round(L.discipline)+"。同袍競爭指數 "+Math.round(L.rival)+"。</div>"+
    ltWarnHTML()+ltRelHTML()+"<div class='btns' id='lt-btns'></div>";
@@ -4089,14 +4090,62 @@ function ltPurge(){
      else log("你暗中放走了幾位同志，無人知曉。葉挺託人帶話：謝謝。","","1927/4");
      ltSave();ltRender();}}]);
 }
+/* v12.3 結算名將模板(少將下限,給重玩動力):不只看總勝場,看怎麼贏的(傷亡/負傷/關鍵戰/清黨立場);
+   判定優先序 最難湊->保底,條件互斥靠順序保證不撞模板。勝場只算九場戰役(history kind=battle),
+   談判勝(L.wins含談判)不算戰役勝;平均傷亡率=逐場rate平均。圖鑑獨立存localStorage,重開新局不消失。 */
+const LT_GENERALS=[
+ {id:"chencheng",name:"陳誠",title:"仕途贏家",hint:"爬到上將——極少數人走完的路"},
+ {id:"yeting",name:"葉挺",title:"鐵軍先鋒",hint:"汀泗橋、賀勝橋雙勝，清黨那年不背初心"},
+ {id:"baichongxi",name:"白崇禧",title:"小諸葛",hint:"少流血、九戰八勝以上"},
+ {id:"xueyue",name:"薛岳",title:"百戰猛將",hint:"八勝以上且傷亡重，或屢傷不退"},
+ {id:"lizongren",name:"李宗仁",title:"關鍵柱石",hint:"德安、龍潭兩場硬仗都頂住"},
+ {id:"caitingkai",name:"蔡廷鍇",title:"硬骨頭",hint:"輸兩場仍升少將，帶傷撐到最後"},
+ {id:"heyingqin",name:"何應欽",title:"穩健派代表",hint:"少將以上穩紮穩打、少犯大錯"}];
+const LT_UNLOCK_KEY="ne1926_lt_unlocks";
+function ltBattleStats(){
+ const h=Array.isArray(L.history)?L.history:[];
+ const battles=h.filter(x=>x.kind==="battle");
+ const sw=STAGES.map(st=>{const e=battles.find(x=>x.name===st.name);return e?!!e.win:null});
+ const wins=battles.filter(x=>x.win).length;
+ const rates=battles.filter(x=>typeof x.rate==="number").map(x=>x.rate);
+ return {sw:sw,wins:wins,avgCasRate:rates.length?rates.reduce((a,b)=>a+b,0)/rates.length/100:null};
+}
+function ltGeneralTemplate(){
+ if(L.dead||L.rank<6)return null; /* 少將以下無名將模板,殉國走陣亡名錄 */
+ const st=ltBattleStats(),sw=st.sw,avg=st.avgCasRate;
+ const relVals=Object.values(L.rel||{});
+ const relAvg=relVals.length?relVals.reduce((a,b)=>a+b,0)/relVals.length:50;
+ const g=id=>LT_GENERALS.find(x=>x.id===id);
+ if(L.rank>=8)return Object.assign({},g("chencheng"),{desc:"一路從少尉排長打到二級上將，戰功與長官信任兼備——這是極少數人走完的路，名字寫進了北伐戰史。"});
+ if(L.purgeChoice==="left"&&sw[0]&&sw[1])return Object.assign({},g("yeting"),{desc:"汀泗橋、賀勝橋打最硬的仗，清黨那年也未背離初心。不怕死、專啃硬骨頭，仕途受政治牽連，名字卻留在戰史裡。"});
+ if(st.wins>=8&&avg!=null&&avg<0.18&&L.rank>=7)return Object.assign({},g("baichongxi"),{desc:"九戰八勝以上、平均傷亡率僅 "+Math.round(avg*100)+"%——用腦打仗、少流血多拿功，最像真正的兵推高手。"});
+ if(st.wins>=8&&((avg!=null&&avg>=0.25)||L.wounds>=2))return Object.assign({},g("xueyue"),{desc:"仗打得最慘、贏得最硬"+(avg!=null?"（平均傷亡率 "+Math.round(avg*100)+"%）":"")+(L.wounds>=2?"，負傷 "+L.wounds+" 次仍撐到最後":"")+"——命大又能扛。"});
+ if(st.wins>=7&&sw[3]&&sw[5])return Object.assign({},g("lizongren"),{desc:"德安、龍潭兩場硬仗都頂住了，逆風局靠得住，擅長穩住陣線再反打。"});
+ if(st.wins===7&&(sw[2]||sw[7])&&L.wounds>=1)return Object.assign({},g("caitingkai"),{desc:"雖有失利仍帶傷撐到最後，武昌／濟南的硬仗沒退——不完美、很能扛，少將之位當之無愧。"});
+ return Object.assign({},g("heyingqin"),{desc:relAvg>=60?"謹慎穩重、深得長官信任，傷亡控制得宜，哪怕輸兩場照樣一路穩紮穩打升至將官。":"步步為營、少犯大錯，平穩走完北伐之路，升至將官。"});
+}
+function ltUnlocks(){
+ try{const a=JSON.parse(localStorage.getItem(LT_UNLOCK_KEY));return Array.isArray(a)?a.filter(id=>LT_GENERALS.some(g=>g.id===id)):[]}catch(e){return[]}
+}
+function ltCodexText(){
+ const tpl=ltGeneralTemplate();
+ let unlocks=ltUnlocks();
+ if(tpl&&!unlocks.includes(tpl.id)){unlocks=unlocks.concat([tpl.id]);try{localStorage.setItem(LT_UNLOCK_KEY,JSON.stringify(unlocks))}catch(e){}}
+ const locked=LT_GENERALS.filter(g=>!unlocks.includes(g.id));
+ let t="🏆 名將圖鑑：已解鎖 "+unlocks.length+" / "+LT_GENERALS.length+(unlocks.length?"（"+LT_GENERALS.filter(g=>unlocks.includes(g.id)).map(g=>g.name).join("、")+"）":"");
+ if(locked.length)t+="\n尚未解鎖："+locked.map(g=>g.name+"「"+g.title+"」（提示："+g.hint+"）").join("；")+"。";
+ else t+="\n七位名將全數解鎖——北伐戰史，你已打穿。";
+ if(!tpl&&!L.dead)t+="\n（少將以上才能留名入圖鑑；本局為無名軍官。）";
+ return t;
+}
 function ltTitle(){
  const rk=RANKS[L.rank];
  if(L.dead){const ph=ltPosthumous(null);return "【殉國 · 追晉"+ltPosthumousRankName(ph)+"】生前"+rk.r+" "+rk.post+"，追授「"+ph.medal+"」——你倒在北伐的路上。部隊為你立了碑，名字刻在"+ph.stageName+"的陣亡名錄上。"}
- if(L.rank>=8)return "【北伐名將】二級上將——從少尉排長到二級上將，你的名字寫進了北伐戰史。這是極少數人走完的路。";
- if(L.rank>=6)return "【"+rk.r+" "+rk.post+"】獨當一面的將領，黃埔同學中出類拔萃。";
- if(L.rank>=4)return "【"+rk.r+" "+rk.post+"】中堅軍官，北伐的功勞簿上有你一筆。";
- if(L.rank>=2)return "【"+rk.r+" "+rk.post+"】基層骨幹，仗打得踏實，升遷差了點運氣或關係。";
- return "【"+rk.r+" "+rk.post+"】九死一生活到統一，雖未飛黃騰達，也對得起這身軍裝。";
+ const tpl=ltGeneralTemplate();
+ if(tpl)return "【名將模板 · "+tpl.name+"「"+tpl.title+"」】"+tpl.desc+"（你以"+rk.r+" "+rk.post+"之姿走完北伐。）";
+ if(L.rank>=4)return "【無名軍官 · "+rk.r+" "+rk.post+"】中堅軍官，北伐的功勞簿上有你一筆——但少將以下，不入名將圖鑑。";
+ if(L.rank>=2)return "【無名軍官 · "+rk.r+" "+rk.post+"】基層骨幹，仗打得踏實，升遷差了點運氣或關係。";
+ return "【無名軍官 · "+rk.r+" "+rk.post+"】九死一生活到統一，雖未飛黃騰達，也對得起這身軍裝。";
 }
 
 /* v11.5 結算歷史：逐場記錄結果（大勝／慘勝／敗北…）、回合、傷亡、戰功與軍階變化，存進存檔 */
@@ -4129,14 +4178,15 @@ function ltFinal(){
  const summary="你的軍旅：少尉排長 → "+RANKS[L.rank].r+" "+RANKS[L.rank].post+(ph?" → 🕯️ 追晉"+ltPosthumousRankName(ph)+"（追授「"+ph.medal+"」）":"")+
   "\n戰績 "+L.wins+" 勝 "+L.losses+" 敗，戰功 "+L.merit+"，負傷 "+L.wounds+" 次，累計傷亡 "+L.totalCas.toLocaleString()+" 人（戰鬥傷亡 "+(L.battleCas||0).toLocaleString()+"＋陣前逃散 "+(L.totalFled||0).toLocaleString()+"），現有兵力 "+L.troops.toLocaleString()+" / "+ltMaxTroops().toLocaleString()+
   "，部隊素質 "+Math.round(L.quality)+"、軍紀 "+Math.round(L.discipline)+"。\n\n"+ltTitle()+
-  (L.purgeChoice==="left"?"\n清黨那年你掩護過同志——這段往事，將在日後某個年代再次找上你。":L.purgeChoice==="qingdang"?"\n清黨之後你仕途順遂，只是偶爾想起葉挺團長。":"")+"\n\n"+ltHistoryText();
+  (L.purgeChoice==="left"?"\n清黨那年你掩護過同志——這段往事，將在日後某個年代再次找上你。":L.purgeChoice==="qingdang"?"\n清黨之後你仕途順遂，只是偶爾想起葉挺團長。":"")+"\n\n"+ltCodexText()+"\n\n"+ltHistoryText();
  if(L.dead){
   modal("🕯️ 殉國 · "+st.name+" 【為國捐軀】",
    "北伐還在繼續，你的軍旅停在了"+st.date+"。\n\n"+summary,
    [{t:"再從少尉打起",primary:true,fn:()=>startLt(true)},{t:"換總司令模式",fn:()=>startCmd(false)}]);
   return;
  }
- const ending=L.losses>=6?"【屢敗屢戰】":L.purgeChoice==="left"?"【暗流中的軍官】":L.rank>=7?"【北伐名將】":"【統一的見證者】";
+ const _tpl=ltGeneralTemplate();
+ const ending=_tpl?"【"+_tpl.name+" · "+_tpl.title+"】":L.losses>=6?"【屢敗屢戰】":L.purgeChoice==="left"?"【暗流中的軍官】":"【統一的見證者】";
  /* v11.8 文案修正：談判破裂／未參與不可寫成你談成了易幟；易幟最終靠大勢與總司令交涉，與你的談判結果分開寫 */
  const negIntro=(L.negResult==="大成功"||L.negResult==="成功")
   ?"張學良通電全國，東北易幟，青天白日滿地紅旗插遍全國。北伐成功，全國統一——這場談判，有你的一份功勞。\n談判結果："+L.negResult+"。"
