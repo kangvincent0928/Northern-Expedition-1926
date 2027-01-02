@@ -263,7 +263,7 @@ body.lt main{padding-bottom:calc(116px + env(safe-area-inset-bottom))}
 <div class="muted" style="margin-top:8px">進度自動存在這個瀏覽器。地圖為真實省份邊界，依 1926 年省制標示（直隸、綏遠、察哈爾、熱河）。</div></section>
 </div>
 </main>
-<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v11.0 參謀制 · 少尉格子戰場（九場戰役全格子兵推＋東北易幟談判／抽象比例尺／指令到位率摩擦） · 30 回合</footer>
+<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v11.1 參謀制 · 少尉格子戰場（九場戰役全格子兵推＋東北易幟談判／抽象比例尺／指令到位率摩擦） · 30 回合</footer>
 <nav id="dock"></nav>
 <div id="toast"></div>
 <div class="promoFx" id="promoFx"></div><div class="overlay" id="modal"><div class="sheet"><h2 id="m-title"></h2><p id="m-body"></p><div class="btns" id="m-btns"></div></div></div>
@@ -3369,10 +3369,12 @@ const TAC_CFG=[
 const TAC_TNAME={".":"平地","=":"道路","T":"掩體","^":"高地","~":"河","f":"淺灘","#":"碉堡工事","D":"補給站"};
 function tacCfg(){return TAC_CFG[Math.min(L.stage,TAC_CFG.length-1)]}
 /* v11.0 編制標籤修正：指揮官管下一級單位——排長管班、副連長／連長管排、營長管連、副團長／團長管營、旅長管團、師長管旅、軍長管師 */
-const TAC_WORD=["班","排","排","連","營","營","團","旅","師"]; /* 少尉..上將 */
+const TAC_WORD=["班","排","排","連","營","營","團","旅","師"]; /* 少尉..上將：你管的下一級 */
+const TAC_ALLY_WORD=["排","連","連","營","團","團","旅","師","軍"]; /* v11.1 友軍與你同級：排長對友軍排、副連長／連長對友軍連、營長對友軍營、副團長／團長對友軍團、旅長對友軍旅、師長對友軍師、軍長對友軍軍 */
 const TAC_MG=["輕機槍組","重機槍班","機槍排","機槍連","砲兵連","砲兵營","砲兵營","砲兵團","砲兵旅"];
 const TAC_SCALE=["1格≈10公尺 · 1棋=1班（約10人）","1格≈30公尺 · 1棋=1排","1格≈30公尺 · 1棋=1排","1格≈60公尺 · 1棋=1連","1格≈100公尺 · 1棋=1營","1格≈100公尺 · 1棋=1營","1格≈300公尺 · 1棋=1團","1格≈600公尺 · 1棋=1旅","1格≈1公里 · 1棋=1師"];
 function tacWord(){return TAC_WORD[clamp(L.rank,0,8)]}
+function tacAllyWord(){return TAC_ALLY_WORD[clamp(L.rank,0,8)]}
 function tacMgName(){return TAC_MG[clamp(L.rank,0,8)]}
 function tacGrenName(){return L.rank<=2?"擲彈":L.rank<=5?"迫擊砲":"砲火覆蓋"}
 function tacScale(){return TAC_SCALE[clamp(L.rank,0,8)]}
@@ -3388,7 +3390,7 @@ function tacNew(){
    {id:"p1",side:"me",name:"二"+w,x:2,y:7,hp:hp,max:hp,sup:0,ap:2,mg:false,ow:false},
    {id:"p2",side:"me",name:"三"+w,x:4,y:6,hp:hp,max:hp,sup:0,ap:2,mg:false,ow:false},
    {id:"p3",side:"me",name:tacMgName(),x:3,y:7,hp:Math.max(5,hp-Math.round(hp*0.25)),max:Math.max(5,hp-Math.round(hp*0.25)),sup:0,ap:2,mg:true,ow:false}];
- const ally={id:"a0",side:"ally",name:"友軍"+w,x:0,y:5,hp:L.stage===0&&L.rank===0?12:hp,max:L.stage===0&&L.rank===0?12:hp,sup:0,ap:2,mg:false,ow:false};
+ const ally={id:"a0",side:"ally",name:"友軍"+tacAllyWord(),x:0,y:5,hp:L.stage===0&&L.rank===0?12:hp,max:L.stage===0&&L.rank===0?12:hp,sup:0,ap:2,mg:false,ow:false};
  let foes;
  if(L.stage===0)foes=[
    {id:"e0",side:"foe",name:"橋頭機槍",x:2,y:1,hp:7,max:7,sup:0,ap:2,mg:true,ow:true,post:[2,1]},
@@ -3724,7 +3726,8 @@ function ltTacDetail(st,rk,next){
  const t=L.tac,box=$("detail"),sel=tacU(t.sel),cfg=tacCfg();
  if(t.supervise==null)t.supervise=tacSuperviseMax();
  t.units.forEach(u=>{if(u.side==="me"&&!u.fric){u.fric="ok";u.fricRate=tacOrderRate(u)}});
- if(L.stage===0){const _ally=tacU("a0");if(_ally&&_ally.name==="友軍連")_ally.name="友軍班"; const _e1=tacU("e1"),_e2=tacU("e2");if(_e1)_e1.name="西守軍班";if(_e2)_e2.name="東守軍班";
+ {const _ally0=tacU("a0");if(_ally0)_ally0.name="友軍"+tacAllyWord();} /* v11.1 舊存檔友軍改與你同級 */
+ if(L.stage===0){const _e1=tacU("e1"),_e2=tacU("e2");if(_e1)_e1.name="西守軍班";if(_e2)_e2.name="東守軍班";
  if(!t.v){t.v=3;const _e0m=tacU("e0"),_e1m=tacU("e1"),_e2m=tacU("e2");
   if(_e0m.x===2&&_e0m.y===2){_e0m.x=2;_e0m.y=1}
   if(_e1m.x===1&&_e1m.y===1){_e1m.x=1;_e1m.y=2;_e1m.ow=true}
@@ -3796,7 +3799,7 @@ function ltTacDetail(st,rk,next){
  html+="<div id='lt-act'></div>";
  doc+="<div class='muted' style='margin-top:10px'>你現為 <b style='color:var(--gold)'>"+rk.r+" "+rk.post+"</b>，戰功 "+L.merit+"，蔣中正關係 "+L.rel["蔣中正"]+
   (next?"，距升"+next.r+"還差 "+Math.max(0,next.need-L.merit)+" 戰功。":"，已至軍階頂點。")+"</div>";
- doc+="<div class='muted' style='margin-top:8px'>棋子圖例：<b>交叉</b>＝步兵"+tacWord()+"　<b>箭頭</b>＝"+tacMgName()+"　<b>交叉＋金星</b>＝你的本部"+tacWord()+"（你管"+tacWord()+"，不是管自己那一級）。底色：綠＝我軍、藍＝友軍、紅＝敵軍。</div>";
+ doc+="<div class='muted' style='margin-top:8px'>棋子圖例：<b>交叉</b>＝步兵"+tacWord()+"　<b>箭頭</b>＝"+tacMgName()+"　<b>交叉＋金星</b>＝你的本部"+tacWord()+"（你管"+tacWord()+"，不是管自己那一級）。底色：綠＝我軍、藍＝友軍（與你同級）、紅＝敵軍。</div>";
  doc+=ltRelHTML();
  html+="<details id='lt-doc'"+(L.docOpen?" open":"")+"><summary>📖 任務說明・規則・長官關係</summary>"+doc+"</details>";
  box.innerHTML=html;
