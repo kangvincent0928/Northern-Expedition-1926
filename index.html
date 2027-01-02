@@ -264,7 +264,7 @@ body.lt main{padding-bottom:calc(116px + env(safe-area-inset-bottom))}
 <div class="muted" style="margin-top:8px">進度自動存在這個瀏覽器。地圖為真實省份邊界，依 1926 年省制標示（直隸、綏遠、察哈爾、熱河）。</div></section>
 </div>
 </main>
-<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v13.5 參謀制 · 少尉格子戰場（九場戰役全格子兵推＋東北易幟談判／抽象比例尺／指令到位率摩擦） · 30 回合</footer>
+<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v13.6 參謀制 · 少尉格子戰場（九場戰役全格子兵推＋東北易幟談判／抽象比例尺／指令到位率摩擦） · 30 回合</footer>
 <nav id="dock"></nav>
 <div id="toast"></div>
 <div class="promoFx" id="promoFx"></div><div class="overlay" id="modal"><div class="sheet"><h2 id="m-title"></h2><p id="m-body"></p><div class="btns" id="m-btns"></div></div></div>
@@ -321,10 +321,10 @@ body.lt main{padding-bottom:calc(116px + env(safe-area-inset-bottom))}
 <h3>⭐ 少尉從軍模式</h3>
 <ul>
 <li>你是黃埔軍官，從少尉排長打 9 場歷史戰役＋1 場東北易幟談判。九場戰役全是 6×8 格子兵推（汀泗橋→京津）：你親手管 4 個單位移動、射擊疊壓制、擲彈／迫擊砲／砲火覆蓋、架槍警戒，聽長官主／次命令打；升階只放大比例尺（班→排→連→團→旅→師；副營長／營長同管連、副旅長／旅長同管團），棋子數不變，沒升階就以原規模打下一關。按鍵上寫明 AP 消耗、射程與效果，走錯可回復上一步。官越大指令到位率越低（少尉100%→上將55%，★本部距離、軍紀、壓制都會影響；敵軍同吃到位率，以敵機槍指揮所為中樞），失敗分延遲／保守／冒進，督戰額度隨軍階（少尉0、中尉至少校1、中校至少將2、中將以上3）強制到位；到位判定回合開始鎖定，回復上一步不能重擲。<b>奪取判定</b>：★勝利格與⛔封堵格都須★本部親自站上才算奪取，子單位／友軍先站上只是搶佔、要讓位給本部插旗，敵軍全滅是唯一例外（直接獲勝）；次命令佔格是插旗制：我軍四單位之一站上☆次命令格即插旗（⚑已插旗），人離開旗仍在、結算時旗在才給分；敵方守軍回佔該格就拔旗，次命令與斷補給一併失效，須留人守旗或先殲滅／釘死守軍（友軍站上不插旗）。最後一關東北易幟談判分級：尉官當軍使傳話（傳口信／密報異動獎勵不同）、校官兩輪談局部（元老滿意度單條，接收防務→編制反彈，談不成易幟本身）、少將以上三輪雙條正式談判簽署易幟（開局抽一種明示局勢：關東軍增兵／老派元老抵制／南京催促速決，寫死存檔不能重擲）。</li>
-<li>傷亡真的扣兵、不自動補滿，升階也只補六成編制差額；營區日常可招募補員，但一次最多補編制 30%、不能瞬間補滿，抓壯丁新兵素質以 24 計稀釋全軍、軍紀 -6；部隊未滿編 70% 時敵軍規模不隨你縮小（以編制七成為下限），缺額不補是真的吃虧、連抓壯丁又會軍紀崩壞，要與訓練／整肅輪換。左翼友軍棋是與你同職級的友軍整支部隊（你是營長它就是友軍營、你是旅長它就是友軍旅），人數約你一個下級單位的四倍、血厚能扛線，也會被敵軍集火（不再免疫）；但同職級只能請求協同、不能直接命令：開戰前選友軍方針——左翼牽制（照原目標推進打最近敵，執行100%）、協攻機槍（每回合請求判定，基礎65%、長官關係與少將以上軍階加成、上限90%，成功集火敵重武器，失敗本回合不開火，連續失敗2回合第3回合必成）、護翼守旗（守次命令格／本部側翼警戒攔截，不主動推進開火）；中途免費改令一次（當回合友軍只移動／警戒不開火），急令改向扣1次督戰立刻生效照常開火。協同射擊命中較低、壓制較弱、要逼近2格才開火，友軍會自動讓位不擋本部奪格路線、不站勝利／封堵格，次命令友軍分要保住它八成五血量才拿滿 +2、剩六成以下不給分。軍紀&lt;25 開戰會陣前逃兵，素質&lt;30 擲彈／迫擊砲／砲火覆蓋命中大降。<b>士氣</b>是戰場即時狀態（與長期軍紀分開）：任一單位全滅，該方士氣-20（友軍全滅我方-10），殲滅敵單位我方士氣+10；士氣≤80 低迷（命中／到位率-6）、≤60 動搖（-12）、≤40 崩潰邊緣（-18），敵我同吃。營區日常另有訓練／整肅軍紀／休整養傷／同袍競爭／主動請纓（戰功×1.6，但傷亡、負傷、殉國風險大增）。</li>
+<li>傷亡真的扣兵、不自動補滿，升階也只補六成編制差額；營區日常可招募補員，但一次最多補編制 30%、不能瞬間補滿，抓壯丁新兵素質以 24 計稀釋全軍、軍紀 -6；部隊未滿編 70% 時敵軍規模不隨你縮小（以編制七成為下限），缺額不補是真的吃虧、連抓壯丁又會軍紀崩壞，要與訓練／整肅輪換。左翼友軍棋是與你同職級的友軍整支部隊（你是營長它就是友軍營、你是旅長它就是友軍旅），人數約你一個下級單位的四倍、血厚能扛線，也會被敵軍集火（不再免疫）；但同職級只能請求協同、不能直接命令：開戰前選友軍方針——左翼牽制（照原目標推進打最近敵，執行100%）、協攻機槍（每回合請求判定，基礎65%、長官關係與少將以上軍階加成、上限90%，成功集火敵重武器，失敗本回合不開火，連續失敗2回合第3回合必成）、護翼守旗（守次命令格／本部側翼警戒攔截，不主動推進開火）；中途免費改令一次（當回合友軍只移動／警戒不開火），急令改向扣1次督戰立刻生效照常開火。協同射擊命中較低、壓制較弱、要逼近2格才開火，友軍會自動讓位不擋本部奪格路線、不站勝利／封堵格，次命令友軍分要保住它八成五血量才拿滿 +2、剩六成以下不給分。軍紀&lt;25 開戰會陣前逃兵，素質&lt;30 擲彈／迫擊砲／砲火覆蓋命中大降。<b>士氣</b>是戰場即時狀態（與長期軍紀分開）：任一單位全滅，該方士氣-20（友軍全滅我方-10），殲滅敵單位我方士氣+10；士氣≤80 低迷（命中／到位率-6）、≤60 動搖（-12）、≤40 崩潰邊緣（-18），敵我同吃。營區日常另有訓練／整肅軍紀／休整養傷／同袍競爭／主動請纓（只能選一個；請纓戰功×1.6，但★本部強制前線部署、殉職率+15%）。</li>
 <li><b>地形取捨</b>：道路全程走可多走1格急行軍、傳令順暢，但停在路上／橋面最暴露（受傷與受壓制都加重）；平地空曠受壓制+15%；掩體減傷又減壓制，是跟機槍對射的交戰點；高地命中+10、射程+1、壓制更強，進高地移動即停；碉堡工事最硬，靠擲彈／迫擊砲無視工事打；河不可過但可隔河射擊，淺灘能涉水繞側翼，代價是走不遠、暴露、不能架槍。點單位，棋盤下方狀態欄會直接寫所在格地形效果，不用背表。</li>
 <li><b>名將圖鑑（結算）</b>：少將以上才留名——結算依你「怎麼贏的」（勝場、平均傷亡率、負傷、關鍵戰、清黨立場）對應 7 位歷史將軍模板（陳誠上將專屬、葉挺、白崇禧、薛岳、李宗仁、蔡廷鍇、何應欽），判定有明確優先序、不會撞模板；圖鑑進度獨立保存，重開新局不消失，結算頁會列已解鎖與未解鎖提示。少將以下為無名軍官，不入圖鑑。</li>
-<li>負傷下一戰戰力下降、升遷順延；單場傷亡率≥40% 或累計負傷≥3次又請纓／正面強攻戰敗，可能殉國；殉國者追晉一級（生前已是上將者追授一級上將）並依戰功追授勳章（青天白日／寶鼎／雲麾／北伐紀念章，請纓殉國勳等升一級），名字入陣亡名錄。次命令分級給分（友軍存活血量、傷亡率、次命令接近程度都有部分分，不必全拿才有分，但中將以上仍要打得漂亮）。升階要戰功＋該關長官關係≥40，關係不夠只記功不升階；正常通關多落在上校～少將，上將是隱藏結局。最後東北易幟談判分級：尉官軍使傳話1輪（傳口信戰功+3、蔣關係+4；密報異動戰功+5、蔣關係+1，素質≥55另有嘉許，不計勝敗）、校官談局部2輪（元老滿意度起點吃軍階／戰功／蔣關係，按鈕明寫增減；≥85局部談成、65–84局部進展、<65破裂，談不成易幟本身）、少將以上正式三輪談判簽署易幟：易幟意願（≥70成功、≥85大成功；南京催促局78／90）與日方警戒（≥100破局）雙條拉鋸，開局局勢三選一明示並寫死存檔（關東軍增兵警戒65起、老派元老抵制曉以大義減半、南京催促門檻提高但大成功毛額36）；大成功須讓步值≤4，默許條件等讓步換不到大成功；意願<45拖延警戒+15只觸發一次；破局未兌現承諾作廢不扣戰功。</li>
+<li>負傷下一戰戰力下降、升遷順延；只有★本部被殲滅才擲殉職骰（常規戰敗／超時絕不暴斃），基礎率尉官40%／校官25%／少將16%／中將12%／上將8%，請纓+15%、未癒舊傷+10%（休整可消）、歸零時與敵相鄰+10%，封頂70%，未殉職重傷，戰前與選本部時即時顯示公式；單場傷亡≥40%且戰敗必定負傷、不擲殉職；中將以上殉職給「以身殉國・追贈上將」墓誌銘；殉國者追晉一級（生前已是上將者追授一級上將）並依戰功追授勳章（青天白日／寶鼎／雲麾／北伐紀念章，請纓殉國勳等升一級），名字入陣亡名錄。次命令分級給分（友軍存活血量、傷亡率、次命令接近程度都有部分分，不必全拿才有分，但中將以上仍要打得漂亮）。升階要戰功＋該關長官關係≥40，關係不夠只記功不升階；正常通關多落在上校～少將，上將是隱藏結局。最後東北易幟談判分級：尉官軍使傳話1輪（傳口信戰功+3、蔣關係+4；密報異動戰功+5、蔣關係+1，素質≥55另有嘉許，不計勝敗）、校官談局部2輪（元老滿意度起點吃軍階／戰功／蔣關係，按鈕明寫增減；≥85局部談成、65–84局部進展、<65破裂，談不成易幟本身）、少將以上正式三輪談判簽署易幟：易幟意願（≥70成功、≥85大成功；南京催促局78／90）與日方警戒（≥100破局）雙條拉鋸，開局局勢三選一明示並寫死存檔（關東軍增兵警戒65起、老派元老抵制曉以大義減半、南京催促門檻提高但大成功毛額36）；大成功須讓步值≤4，默許條件等讓步換不到大成功；意願<45拖延警戒+15只觸發一次；破局未兌現承諾作廢不扣戰功。</li>
 </ul>
 <h3>🤖 AI 層（選用，玩家自備 Key）</h3>
 <ul>
@@ -3169,7 +3169,7 @@ function ltDetail(st,rk,next){
  const box=$("detail");
  if(L.over){box.innerHTML="<h2>軍旅結算</h2>"+(L.dead?ltMemorialHTML():"<div class='muted'>"+ltTitle()+"</div>")+"<div class='muted' style='margin-top:8px;white-space:pre-line'>"+ltCodexText()+"</div>"+ltHistoryHTML();return}
  if(L.phase==="daily"){
-  box.innerHTML="<h2>營區日常 · "+st.date+"前</h2><div class='muted'>下一戰是<b style='color:var(--gold)'>"+st.name+"</b>，敵將 "+st.enemy+"。兵力 "+L.troops.toLocaleString()+" / "+ltMaxTroops().toLocaleString()+"，素質 "+Math.round(L.quality)+"、軍紀 "+Math.round(L.discipline)+"。同袍競爭指數 "+Math.round(L.rival)+"。</div>"+
+  box.innerHTML="<h2>營區日常 · "+st.date+"前</h2><div class='muted'><b style='color:var(--gold)'>以下只能選一個</b>（選了招募就不能同時養傷，選了養傷就不能同時招募，取捨自己定）。下一戰是<b style='color:var(--gold)'>"+st.name+"</b>，敵將 "+st.enemy+"。兵力 "+L.troops.toLocaleString()+" / "+ltMaxTroops().toLocaleString()+"，素質 "+Math.round(L.quality)+"、軍紀 "+Math.round(L.discipline)+"。同袍競爭指數 "+Math.round(L.rival)+"。</div>"+
    ltWarnHTML()+ltRelHTML()+"<div class='btns' id='lt-btns'></div>";
   const bb2=$("lt-btns");
   const trainGain=7+(L.quality<40?Math.round((40-L.quality)/5):0); /* v9.7 素質越低訓練成效越明顯，給死亡螺旋出口 */
@@ -3188,7 +3188,7 @@ function ltDetail(st,rk,next){
    {t:"🛌 休整養傷",d:"傷勢痊癒（未負傷也可休整），軍紀 +5、素質 +1",fn:()=>{const was=L.wounded;L.wounded=false;L.discipline=clamp(L.discipline+5,0,100);L.quality=clamp(L.quality+1,0,100);return (was?"部隊休整，你的傷也養好了。":"部隊休整整補，士氣回穩。")+"軍紀 "+Math.round(L.discipline)+"、素質 "+Math.round(L.quality)+"。"}});
   daily.push(
    {t:"🏃 與同袍競爭",d:"戰功 +2、軍紀 -3，同袍關係緊張",fn:()=>{L.merit+=2;L.rival=clamp(L.rival+8,0,100);L.discipline=clamp(L.discipline-3,0,100);return "你在軍官會議上搶先報告訓練成果，戰功 +2。同袍看你的眼神多了幾分較勁。"}},
-   {t:"✋ 主動請纓",d:"請戰先鋒：打贏戰功 ×1.6，但傷亡更重、負傷與殉國風險大增",fn:()=>{L.volunteer=true;const b=ltBossKey(st);if(b)L.rel[b]=clamp(L.rel[b]+6,0,100);return "你向"+st.boss.split("（")[0]+"請纓打先鋒。長官：「好，"+st.name+"的先鋒就是你。」戰功大增，命也押上了。"}});
+   {t:"✋ 主動請纓",d:"請戰先鋒：打贏戰功 ×1.6，★本部強制前線部署（開局往前一格、不能躲後排白賺）；"+ltDeathRiskText(false,true).replace(/<[^>]+>/g,""),fn:()=>{L.volunteer=true;const b=ltBossKey(st);if(b)L.rel[b]=clamp(L.rel[b]+6,0,100);return "你向"+st.boss.split("（")[0]+"請纓打先鋒。長官：「好，"+st.name+"的先鋒就是你。」戰功大增，命也押上了——★本部將強制部署在前線。 "+ltDeathRiskText(false,true).replace(/<[^>]+>/g,"")+"。"}});
   daily.forEach(x=>{const btn=document.createElement("button");
    btn.disabled=!!x.dis;if(x.dis)btn.style.opacity=".45";
    btn.innerHTML=x.t+"<br><span style='font-size:12px;color:var(--muted)'>"+(x.dis?x.why:x.d)+"</span>";
@@ -3226,10 +3226,25 @@ function ltPosthumous(st){
  return L.posthumous;
 }
 function ltPosthumousRankName(ph){return ph.firstClass?"一級上將":RANKS[ph.toRank].r+" "+RANKS[ph.toRank].post}
+/* v13.6 殉職公式(使用者+Gemini定案):只有★本部被殲滅才擲殉職,常規戰敗/超時不死;基礎率依官階反映前線風險與沉沒成本
+   尉40/校25/少將16/中將12/上將8;加成請纓+15、未癒舊傷+10(休整可消,不看歷史累計)、歸零時與敵相鄰+10,封頂70保留九死一生 */
+function ltDeathRate(adjacent,volunteer){
+ const base=L.rank<=2?40:L.rank<=5?25:L.rank===6?16:L.rank===7?12:8;
+ const tier=L.rank<=2?"尉官":L.rank<=5?"校官":RANKS[L.rank].r;
+ let rate=base;const parts=[tier+"基礎 "+base+"%"];
+ if(volunteer==null?L.volunteer:volunteer){rate+=15;parts.push("請纓 +15%")}
+ if(L.wounded){rate+=10;parts.push("未癒舊傷 +10%")}
+ if(adjacent){rate+=10;parts.push("與敵相鄰 +10%")}
+ const capped=Math.min(70,rate);
+ return {rate:capped,parts:parts.join("＋")+(rate>70?"（封頂 70%）":"")};
+}
+function ltDeathRiskText(adjacent,volunteer){const d=ltDeathRate(adjacent,volunteer);
+ return "若★本部全滅：殉職率 <b>"+d.rate+"%</b>（"+d.parts+(adjacent?"":"；歸零時與敵相鄰再 +10%")+"），未殉職則重傷；本部未全滅絕不擲殉職骰"}
 function ltMemorialHTML(){const ph=ltPosthumous(null);
  return "<div class='memorial'>🕯️ <b>陣亡名錄</b> 🕯️<br>生前 "+RANKS[ph.fromRank].r+" "+RANKS[ph.fromRank].post+"，陣亡於"+ph.stageName+
   "<br>追晉 <b style='color:#ffd76a;font-size:20px'>"+ltPosthumousRankName(ph)+"</b>"+
   "<br>🎖️ 追授「"+ph.medal+"」"+(ph.volunteer?"（請纓殉國，勳等升一級）":"")+
+  (ph.fromRank>=7?"<br><b style='color:#ffd76a'>以身殉國・追贈上將</b><br><span class='muted'>將軍死於疆場，國民革命軍為你舉行隆重葬禮，名字與北伐名將同列陣亡名錄首頁——這不是失敗，是悲壯的收尾。</span>":"")+
   "<br><span class='muted'>名字刻在"+ph.stageName+"的陣亡名錄上，部隊為你立了碑。</span></div>"}
 function mourningFx(ph,st){const el=$("promoFx");if(!el)return;
  el.innerHTML="<div class='promoCard'><div class='mournCandle'>🕯️</div>"+
@@ -3405,9 +3420,10 @@ function tacNew(){
   const b=ltBossKey(st);if(b)L.rel[b]=clamp(L.rel[b]-12,0,100);L.discipline=28;
   pre="⚠️ 開戰前軍紀崩壞，"+fled.toLocaleString()+" 人陣前逃散，你槍斃逃兵才穩住部隊（長官關係-12）。";}
  if(L.wounded)pre+="🩹 你負傷帶隊，部隊命中下降、★本部開局帶壓制。";
+ if(L.volunteer)pre+="✋ 請纓先鋒：★本部強制前線部署（往前一格），戰功×1.6的代價是真的站在火線上。";
  if(L.stage>0&&L.troops<RANKS[L.rank].troops*0.7)pre+="⚠️ 部隊未滿編（"+L.troops.toLocaleString()+" / "+RANKS[L.rank].troops.toLocaleString()+"，低於編制七成），敵軍規模以編制七成為下限、不隨你縮小——這一仗以寡敵眾，營區記得招募補員（但抓壯丁軍紀-6）。";
  const mine=[
-   {id:"p0",side:"me",name:"★本部"+w,x:1,y:6,hp:Math.round(hp*1.35),max:Math.round(hp*1.35), /* v10 本部警衛編制，血量+35%不單點 */sup:L.wounded?30:0,ap:2,mg:false,ow:false},
+   {id:"p0",side:"me",name:"★本部"+w,x:1,y:L.volunteer?5:6, /* v13.6 請纓強制前線部署,不能躲後排白賺x1.6 */hp:Math.round(hp*1.35),max:Math.round(hp*1.35), /* v10 本部警衛編制，血量+35%不單點 */sup:L.wounded?30:0,ap:2,mg:false,ow:false},
    {id:"p1",side:"me",name:"二"+w,x:2,y:7,hp:hp,max:hp,sup:0,ap:2,mg:false,ow:false},
    {id:"p2",side:"me",name:"三"+w,x:4,y:6,hp:hp,max:hp,sup:0,ap:2,mg:false,ow:false},
    {id:"p3",side:"me",name:tacMgName(),x:3,y:7,hp:Math.max(5,hp-Math.round(hp*0.25)),max:Math.max(5,hp-Math.round(hp*0.25)),sup:0,ap:2,mg:true,ow:false}];
@@ -3746,11 +3762,16 @@ function tacFinish(win,hqDead,reason){
  L.merit+=gain;if(win)L.wins++;else L.losses++;
  let msg=(win?"✅ 勝利":"❌ 敗北")+" — 原因："+(reason||(win?"完成主命令":"主命令未達成"))+"。\n主命令（"+cfg.main+"）："+(win?"達成":"未達成")+"；次命令："+ally.name+(ally.hp>0?"存活（血"+Math.max(0,ally.hp)+"/"+ally.max+"）+"+allyPts:"潰散 +0")+"、傷亡 "+Math.round(rate*100)+"%"+"（分級 +"+casPts+"：<15%給3、<30%給2、<45%給1）"+(cfg.sub3?"、"+cfg.sub3+" "+sub3Note:"")+"，次命令分級得分 "+subPts+" 分（完成 "+sub+"/"+subMax+" 項）。\n傷亡換算（只算我軍四單位，友軍不計）："+mine.map(u=>u.name+" 損"+Math.round(u.max-Math.max(0,u.hp))+"/"+u.max).join("、")+"，合計損血 "+Math.round(bloodLoss).toLocaleString()+"／編制血量 "+Math.round(max).toLocaleString()+"＝"+(max?Math.round(bloodLoss/max*100):0)+"%，開戰兵力 "+troops0.toLocaleString()+" 人×該比例＝傷亡 "+cas.toLocaleString()+" 人，戰後兵力 "+Math.max(0,troops0-cas).toLocaleString()+" 人（累計戰鬥傷亡 "+(L.battleCas||0).toLocaleString()+"＋逃散 "+(L.totalFled||0).toLocaleString()+"＝"+L.totalCas.toLocaleString()+"），戰功 +"+gain+(win?"（主命令14＋次命令分級"+subPts+"－傷亡扣"+Math.round(rate*10)+(L.volunteer?"，請纓×1.6":"")+"）":"")+"。";
  if(hqDead){
-  if(Math.random()<0.35){L.dead=true;L.over=true;const ph=ltPosthumous(st);
-   msg+=" ★本部被殲滅，你陣亡於"+st.name+"。\n🕯️ 國民革命軍總司令部令："+RANKS[ph.fromRank].r+" "+RANKS[ph.fromRank].post+"作戰殉國，追晉"+ltPosthumousRankName(ph)+"，追授「"+ph.medal+"」"+(ph.volunteer?"（請纓殉國，勳等升一級）":"")+"，入祀陣亡名錄。";
-   ltRecordHist({kind:"battle",name:st.name,date:st.date,win:false,label:"殉國",turns:Math.min(t.turn,cfg.turnLimit) /* v12.0 超時敗turn已+1,紀錄封頂期限回合 */,rate:Math.round(rate*100),cas:cas,gain:gain,sub:sub,subMax:subMax,volunteer:!!L.volunteer,wounded:true,dead:true,rankBefore:rankBefore,rankAfter:L.rank});
+  const _hq=tacU("p0"),_adj=t.units.some(u=>u.side==="foe"&&u.hp>0&&tacDist(u,_hq)<=1);
+  const _dr=ltDeathRate(_adj),_roll=Math.round(Math.random()*100);
+  const _formula="\n⚠️ 本部潰散，戰役中止——★本部"+tacWord()+"被殲滅，警衛拚死把你拖出火線。\n🕯️ 殉職判定："+_dr.parts+"＝"+_dr.rate+"%，擲骰 "+_roll+"（<"+_dr.rate+" 殉職）。";
+  if(_roll<_dr.rate){L.dead=true;L.over=true;const ph=ltPosthumous(st);
+   msg+=_formula+" 你陣亡於"+st.name+"。\n🕯️ 國民革命軍總司令部令："+RANKS[ph.fromRank].r+" "+RANKS[ph.fromRank].post+"作戰殉國，追晉"+ltPosthumousRankName(ph)+"，追授「"+ph.medal+"」"+(ph.volunteer?"（請纓殉國，勳等升一級）":"")+"，入祀陣亡名錄。"+(ph.fromRank>=7?"\n🎖️ 以身殉國・追贈上將：將軍死於疆場，名字與北伐名將同列陣亡名錄首頁。":"");
+   ltRecordHist({kind:"battle",name:st.name,date:st.date,win:false,label:"殉國",turns:Math.min(t.turn,cfg.turnLimit),rate:Math.round(rate*100),cas:cas,gain:gain,sub:sub,subMax:subMax,volunteer:!!L.volunteer,wounded:true,dead:true,rankBefore:rankBefore,rankAfter:L.rank});
    log(msg,"bad",st.date);mourningFx(ph,st);modal("🕯️ 殉國 · "+st.name,msg,[{t:"看結算",primary:true,fn:()=>ltFinal()}]);ltSave();ltRender();return}
-  L.wounds++;L.wounded=true;msg+=" ★本部被殲滅，你重傷送野戰醫院，升遷受阻。";
+  L.wounds++;L.wounded=true;msg+=_formula+" 九死一生——你重傷送野戰醫院，升遷受阻（營區可休整養傷消掉舊傷加成）。";
+ }else if(!win&&rate>=0.4){
+  L.wounds++;L.wounded=true;msg+=" 單場傷亡 "+Math.round(rate*100)+"% 且戰敗，你必定負傷送醫（★本部未全滅，不擲殉職骰），下一戰帶傷指揮、升遷順延。";
  }else if((!win&&Math.random()<0.25)||(win&&rate>0.25&&Math.random()<0.2)){
   L.wounds++;L.wounded=true;msg+=" 你負傷送醫，下一戰帶傷指揮、升遷順延。";
  }else if(L.wounded&&Math.random()<0.6){L.wounded=false;msg+=" 你的舊傷在這一仗後痊癒了。"}
@@ -4077,7 +4098,7 @@ function ltTacDetail(st,rk,next){
  doc+="<div class='ltobj'>📡 <b>指令到位率</b>：1926 年沒無線電、靠傳令兵。官越大規模越大、越指揮不動——你現為"+rk.r+rk.post+"，基礎到位率 <b>"+TAC_ORDER_BASE[clamp(L.rank,0,8)]+"%</b>（少尉100→上將55）。★本部是傳令中樞：離本部1格+18、2格+10、3格+3、5格以上-12；軍紀/素質越高越聽令（現軍紀"+Math.round(L.discipline)+"、素質"+Math.round(L.quality)+"），單位被壓制、離道路越遠越難傳令。每回合開始先判定並標在棋子上：<b>🐌延遲</b>只剩1 AP、<b>🛡️保守</b>不能"+tacGrenName()+"／不能踏勝利格、<b>🔥冒進</b>自行前進一格搶功。把★本部壓前可拉高到位率，但本部被殲滅可能陣亡；躲後方安全、前線常延遲。督戰／急令額度隨軍階（少尉0、中尉至少校1、中校至少將2、中將以上3；你現階每場 <b>"+tacSuperviseMax()+" 次</b>，剩 "+t.supervise+" 次），指定單位本回合強制到位（延遲只還扣掉的1AP，已開火不能再行動）。冒進衝完不扣AP、搶攻命中+10但吃警戒，無路降級保守；保守仍可進掩體射擊／架槍。<b>敵軍同吃到位率</b>（平衡）：同一基礎率，敵機槍指揮所是傳令中樞（本身100%，對稱你的★本部），距指揮所越遠、被壓制越重越容易不到位；敵<b>延遲</b>只剩1 AP（封堵也一樣）、<b>保守</b>不封堵不推進只原地射擊／警戒、<b>冒進</b>向封堵格搶前一格吃警戒。敵判定同樣回合開始鎖定並標在棋子上，看準敵延遲／保守的回合推進。</div>";
  doc+="<div class='ltobj'>📖 <b>機制說明</b>：每單位每回合 <b>2 AP</b>（被釘死或傳令延遲只剩 1 AP）。<b>壓制</b>0–100：≥40 輕壓（命中-12）、≥80 釘死（命中-25、只剩1 AP、警戒取消）；壓制≥40後新疊壓制打七五折（防雪球）；每回合結束自然降10＋壓制15%（壓得越重降越快）；整補耗1 AP降60。<b>士氣</b>（戰場即時、與長期軍紀分開，棋盤上方看得到）：開戰雙方100，任一單位全滅該方-20（友軍全滅我方-10）、殘部壓制+8，殲滅敵單位我方+10；≤80低迷命中／到位率-6、≤60動搖-12、≤40崩潰邊緣-18，敵我同吃——所以保住殘血單位、集火先殲一敵都有士氣收益。<b>警戒</b>：架槍後敵軍在3格射界內移動會被自動攔截射擊，只打敵軍、不打友軍，移動或被釘死即取消；同一次移動只由最威脅的一單位攔截一次（機槍優先，其他警戒保留），同單位一輪最多被攔截一次；攔截是倉促射擊（命中-20、傷害六成、壓制七折），威懾主要靠壓制、不是一發打殘，推進仍要先壓制守軍；守軍逼近時會上封堵格阻攔推進。<b>射程</b>：步兵3格、機槍／砲兵4格，站高地+1格（曼哈頓距離，斜向也算格數）；按「射擊」後橘框=射程內格子、紅框敵軍=可打（標距離）、灰色敵軍=射程外。"+tacGrenName()+"只能打上下左右相鄰1格（斜向不算），無視掩體，敵未被壓制會反擊；素質&lt;30 無法使用。<b>地形</b>（快慢／掩護／視野取捨，點單位狀態欄會寫所在格效果）：<b>道路</b>全程走道路移動+1格（3格急行軍）、傳令+5，但暴露受傷+15%受壓制+20%（橋面+25%）；<b>平地</b>空曠受壓制+15%，別在這裡對射；<b>掩體</b>被打命中-18、受傷-40%、受壓制-30%，是扛機槍的交戰點；<b>高地</b>命中+10、射程+1、對外壓制+20%、守高地受壓制-15%，但進高地移動即停；<b>碉堡工事</b>被打命中-15、受傷-50%、受壓制-35%，擲彈／迫擊砲無視；<b>河</b>不可過（不擋射擊，可隔河壓制）；<b>淺灘</b>可涉水繞側翼，進淺灘移動即停、暴露受傷+15%受壓制+25%、不能架槍"+(cfg.supplyCell?"、站上金框補給目標插旗後首次敵全體壓制+35、旗在敵壓制衰減變慢，敵回佔拔旗恢復":"")+"。血條=兵力，血條下4px橘條=壓制（刻度40/80）；壓制≥40棋子右上角才掛數字角標、邊框轉橘，≥80角標與邊框轉紅脈動（釘死）。看不懂就點該單位——棋盤下方狀態欄會白話寫壓制幾分、現在有什麼影響、怎麼自救。★本部被殲滅可能陣亡。<b>奪取判定</b>：★勝利格與⛔封堵格都須★本部親自站上才算奪取，子單位／友軍先站上只是搶佔陣地、要讓位給本部插旗；敵軍全滅是唯一例外（直接獲勝）。次命令佔格是<b>插旗制</b>：我軍四單位之一站上☆次命令格即插旗（格上⚑已插旗綠框），人離開旗仍在、結算時旗在才給次命令分；敵方本地守軍會回佔該格拔旗，次命令與斷補給一併失效（補給恢復），所以要留人守旗、先殲滅／釘死守軍，或插旗同回合結束主命令。首次插旗斷補給衝擊敵全體壓制+35只給一次，拔旗重插只恢復斷補給、不重複+35（防刷）。友軍站上不插旗，但可站在旗格擋回佔。<b>友軍方針</b>（同職級只能請求協同、不能命令，棋盤下方選）：<b>🪽左翼牽制</b>照原目標推進打最近敵（命中-10、壓制×0.7、逼近2格開火，執行100%）；<b>🎯協攻機槍</b>每回合請求判定（基礎65%，該關長官關係≥60加15、&lt;40減15，少將以上加10，上限90%），成功集火敵重武器（命中-15、壓制×0.6），失敗本回合只移動／警戒不開火、連續失敗2回合第3回合必成，結果寫在交火紀錄；<b>🛡️護翼守旗</b>主動前往次命令格旁守旗警戒（不插旗、擋敵回佔），無次命令格才守本部側翼，不主動開火。左翼被堵會繞路或就地牽制射擊，不整場閒置。開戰前（第1回合）免費選方針；中途一般改令免費一次、當回合友軍不開火，急令改向扣1次督戰立刻生效照常開火。友軍自動讓位不擋本部奪格路線、不站勝利／封堵格；子單位冒進也不會站上勝利／封堵格堵本部。</div>";
  doc+="<div class='guide'>🔎 "+st.hint+"<br>🪽 友軍方針：開戰前在棋盤下方選牽制／協攻／護翼；中途免費改令一次（當回合不開火），急令扣督戰立刻生效。</div>";
- let html="<h2>"+cfg.title+"</h2><div class='ltobj'>🎯 <b>"+cfg.main+"</b>（第 "+Math.min(t.turn,cfg.turnLimit)+" / "+cfg.turnLimit+" 回合）<br>"+_e0.name+" 血 "+Math.max(0,_e0.hp)+"/"+_e0.max+"、壓制 "+Math.round(_e0.sup)+(_e0.hp<=0?"（已殲滅）":_e0.sup>=80?"（已釘死）":_e0.sup>=40?"（輕壓，未釘死）":"（未釘死）")+(cfg.sub3?"・"+cfg.sub3+(tacSubCell()?(t.subFlag?" ⚑已插旗":" ☆未插旗"):t.subDone?" ✓":" ✗"):"")+(t.supplyCut?"・📦斷補給生效中（⚑旗在，敵壓制衰減變慢；敵回佔拔旗即恢復）":"")+"<br>🪖 開戰兵力 "+(t.troops0||L.troops).toLocaleString()+" / 編制 "+rk.troops.toLocaleString()+" 人；四單位血量合計 "+t.units.filter(u=>u.side==="me").reduce((a,u)=>a+Math.max(0,u.hp),0)+"/"+t.units.filter(u=>u.side==="me").reduce((a,u)=>a+u.max,0)+"（血量含★本部警衛+35%、支援單位七五折，與人數不同口徑，傷亡%＝損血/編制血量、傷亡人數＝開戰兵力×該%）<br>💔 士氣 我軍 <b>"+tacMorale("me")+"</b>（"+tacMoraleLab("me")+(tacMoralePen("me")?"，命中／到位-"+tacMoralePen("me"):"")+"）／敵軍 <b>"+tacMorale("foe")+"</b>（"+tacMoraleLab("foe")+(tacMoralePen("foe")?"，命中／到位-"+tacMoralePen("foe"):"")+"）——單位全滅該方士氣-20"+(cfg.exitHQ?"<br>勝利：★本部站上北門出口突圍，或死守滿"+cfg.turnLimit+"回合。":"<br>勝利兩路（都須★本部親自站上，子單位先站不結算；敵全滅例外）：①★本部站上★金框「"+(cfg.labels[cfg.objCell.x+","+cfg.objCell.y]||"勝利格")+"」 ②"+_e0.name+"釘死（壓制≥80）／殲滅後★本部站上⛔橘框「"+cfg.blockName+"」封堵格。☆藍虛框是次命令格，不決定勝負。")+"</div>"; /* v12.0 勝利判定兩路寫在棋盤上方,不必翻說明 */
+ let html="<h2>"+cfg.title+"</h2><div class='ltobj'>🎯 <b>"+cfg.main+"</b>（第 "+Math.min(t.turn,cfg.turnLimit)+" / "+cfg.turnLimit+" 回合）<br>"+_e0.name+" 血 "+Math.max(0,_e0.hp)+"/"+_e0.max+"、壓制 "+Math.round(_e0.sup)+(_e0.hp<=0?"（已殲滅）":_e0.sup>=80?"（已釘死）":_e0.sup>=40?"（輕壓，未釘死）":"（未釘死）")+(cfg.sub3?"・"+cfg.sub3+(tacSubCell()?(t.subFlag?" ⚑已插旗":" ☆未插旗"):t.subDone?" ✓":" ✗"):"")+(t.supplyCut?"・📦斷補給生效中（⚑旗在，敵壓制衰減變慢；敵回佔拔旗即恢復）":"")+"<br>🪖 開戰兵力 "+(t.troops0||L.troops).toLocaleString()+" / 編制 "+rk.troops.toLocaleString()+" 人；四單位血量合計 "+t.units.filter(u=>u.side==="me").reduce((a,u)=>a+Math.max(0,u.hp),0)+"/"+t.units.filter(u=>u.side==="me").reduce((a,u)=>a+u.max,0)+"（血量含★本部警衛+35%、支援單位七五折，與人數不同口徑，傷亡%＝損血/編制血量、傷亡人數＝開戰兵力×該%）<br>💔 士氣 我軍 <b>"+tacMorale("me")+"</b>（"+tacMoraleLab("me")+(tacMoralePen("me")?"，命中／到位-"+tacMoralePen("me"):"")+"）／敵軍 <b>"+tacMorale("foe")+"</b>（"+tacMoraleLab("foe")+(tacMoralePen("foe")?"，命中／到位-"+tacMoralePen("foe"):"")+"）——單位全滅該方士氣-20<br>🕯️ "+ltDeathRiskText(t.units.some(u=>u.side==="foe"&&u.hp>0&&tacDist(u,tacU("p0"))<=1))+(cfg.exitHQ?"<br>勝利：★本部站上北門出口突圍，或死守滿"+cfg.turnLimit+"回合。":"<br>勝利兩路（都須★本部親自站上，子單位先站不結算；敵全滅例外）：①★本部站上★金框「"+(cfg.labels[cfg.objCell.x+","+cfg.objCell.y]||"勝利格")+"」 ②"+_e0.name+"釘死（壓制≥80）／殲滅後★本部站上⛔橘框「"+cfg.blockName+"」封堵格。☆藍虛框是次命令格，不決定勝負。")+"</div>"; /* v12.0 勝利判定兩路寫在棋盤上方,不必翻說明 */
  if(t.msg)html+="<div class='guide"+(t.fx?" fx":"")+"' style='margin-top:8px'>"+t.msg+"</div>";
  /* v10.9 已選單位狀態移到棋盤下方狀態欄（見 ltstatus），上方不再一行帶過 */
  /* 棋盤 6x8 */
@@ -4132,7 +4153,7 @@ function ltTacDetail(st,rk,next){
    "<br>壓制 <span class='supnum'>"+_sup+"</span>/100・"+_lab+"——"+_desc+
    "<span class='ltstatusbar'><i class='"+(_sup>=80?"high":"")+"' style='width:"+_sup+"%'></i></span>"+
    "<span class='ltstatusticks'><span>0 正常</span><span>40 輕壓・命中-12</span><span>80 釘死・只剩1 AP</span><span>100</span></span>"+
-   "所在<b>"+TAC_TNAME[tacTerr(sel.x,sel.y)]+"</b>："+tacTerrLab(sel.x,sel.y)+"。<br>我軍士氣 <b>"+tacMorale("me")+"</b>（"+tacMoraleLab("me")+(tacMoralePen("me")?"，全軍命中／到位-"+tacMoralePen("me"):"，無懲罰")+"）。點綠框移動、點敵軍直接射擊（不必先切模式）；點其他我軍單位換看它的狀態。</div>";
+   "所在<b>"+TAC_TNAME[tacTerr(sel.x,sel.y)]+"</b>："+tacTerrLab(sel.x,sel.y)+(sel.id==="p0"?"<br>🕯️ "+ltDeathRiskText(t.units.some(u=>u.side==="foe"&&u.hp>0&&tacDist(u,sel)<=1)):"")+"<br>我軍士氣 <b>"+tacMorale("me")+"</b>（"+tacMoraleLab("me")+(tacMoralePen("me")?"，全軍命中／到位-"+tacMoralePen("me"):"，無懲罰")+"）。點綠框移動、點敵軍直接射擊（不必先切模式）；點其他我軍單位換看它的狀態。</div>";
  }else{
   html+="<div class='ltstatus' id='lt-status'>👆 點棋盤上任一<b>我軍單位</b>，這裡會顯示它的血量、AP 與壓制說明（壓制 40 輕壓命中-12、80 釘死命中-25只剩 1 AP）。</div>";
  }
@@ -4453,7 +4474,7 @@ function ltCodexText(){
 }
 function ltTitle(){
  const rk=RANKS[L.rank];
- if(L.dead){const ph=ltPosthumous(null);return "【殉國 · 追晉"+ltPosthumousRankName(ph)+"】生前"+rk.r+" "+rk.post+"，追授「"+ph.medal+"」——你倒在北伐的路上。部隊為你立了碑，名字刻在"+ph.stageName+"的陣亡名錄上。"}
+ if(L.dead){const ph=ltPosthumous(null);return (ph.fromRank>=7?"【以身殉國・追贈上將】":"【殉國 · 追晉"+ltPosthumousRankName(ph)+"】")+"生前"+rk.r+" "+rk.post+"，追授「"+ph.medal+"」——你倒在北伐的路上。部隊為你立了碑，名字刻在"+ph.stageName+"的陣亡名錄上"+(ph.fromRank>=7?"首頁，與北伐名將同列。":"。")}
  const tpl=ltGeneralTemplate();
  if(tpl)return "【名將模板 · "+tpl.name+"「"+tpl.title+"」】"+tpl.desc+"（你以"+rk.r+" "+rk.post+"之姿走完北伐。）";
  if(L.rank>=4)return "【無名軍官 · "+rk.r+" "+rk.post+"】中堅軍官，北伐的功勞簿上有你一筆——但少將以下，不入名將圖鑑。";
@@ -4526,7 +4547,7 @@ function startLt(fresh){
  const isNewLt=fresh||!ltLoad();
  if(isNewLt){ltNew();ltSave()}
  if(isNewLt)modal("新手引導 · 少尉的第一戰",
-  "排長，這樣打：\n\n1️⃣ 九場戰役全是格子兵推：你管 4 個單位，每回合 2 AP，移動、射擊疊壓制、擲彈、架槍警戒；按鍵上寫明消耗與射程，機制說明在戰場上方，走錯可回復上一步。升階後棋子代表的規模變大（班→排→連→團→旅→師），數量不變；沒升階就以原規模打下一關。\n2️⃣ 傷亡真的扣兵，不自動補滿；營區日常可招募補員，但抓壯丁拉低素質與軍紀。軍紀低於25開戰會逃兵，素質低於30擲彈／砲擊命中大降。\n3️⃣ 請纓戰功高，但傷亡、負傷、殉國風險都大。負傷下一戰戰力下降、升遷順延；真殉國了，追晉一級授勳、入陣亡名錄。\n4️⃣ 升階要戰功＋長官關係（≥40），上將是極少數人走完的路。最後一關東北易幟談判分級：尉官軍使傳話1輪（兩選項獎勵不同）、校官兩輪談局部（元老滿意度明寫增減）、少將以上三輪雙條談判（意願／日方警戒，開局局勢三選一明示寫死）正式簽署。",
+  "排長，這樣打：\n\n1️⃣ 九場戰役全是格子兵推：你管 4 個單位，每回合 2 AP，移動、射擊疊壓制、擲彈、架槍警戒；按鍵上寫明消耗與射程，機制說明在戰場上方，走錯可回復上一步。升階後棋子代表的規模變大（班→排→連→團→旅→師），數量不變；沒升階就以原規模打下一關。\n2️⃣ 傷亡真的扣兵，不自動補滿；營區日常可招募補員，但抓壯丁拉低素質與軍紀。軍紀低於25開戰會逃兵，素質低於30擲彈／砲擊命中大降。\n3️⃣ 請纓戰功×1.6，但本部強制前線部署、殉職率+15%。只有本部被殲滅才擲殉職（尉40／校25／少將16／中將12／上將8%，舊傷與相鄰各+10%，封頂70%），戰敗超時不會暴斃；負傷下一戰戰力下降、升遷順延，休整可消舊傷加成；真殉國了追晉授勳入陣亡名錄，中將以上以身殉國・追贈上將。\n4️⃣ 升階要戰功＋長官關係（≥40），上將是極少數人走完的路。最後一關東北易幟談判分級：尉官軍使傳話1輪（兩選項獎勵不同）、校官兩輪談局部（元老滿意度明寫增減）、少將以上三輪雙條談判（意願／日方警戒，開局局勢三選一明示寫死）正式簽署。",
   [{t:"知道了，打汀泗橋！",primary:true}]);
  ltRender();
  const st=STAGES[Math.min(L.stage,STAGES.length-1)],c=LABEL_OFF[st.prov]||CENT[st.prov];
