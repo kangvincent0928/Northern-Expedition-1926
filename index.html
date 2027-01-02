@@ -196,6 +196,18 @@ body.lt main{padding-bottom:calc(116px + env(safe-area-inset-bottom))}
 .ltcell.fxshot{animation:ltfxshot .55s ease-in-out 3}
 .guide.fx{border-color:#ff8a7a;background:rgba(229,72,77,.12);font-size:14px}
 .ltobj{border:1px dashed var(--gold);border-radius:10px;padding:7px 10px;margin-top:8px;font-size:13px;line-height:1.65;background:rgba(0,0,0,.22)}
+/* v10.9 點格狀態欄：棋盤下方、動作按鍵上方，選單位就白話寫壓制分級 */
+.ltstatus{border:1.5px solid rgba(230,211,163,.55);border-radius:10px;padding:8px 10px;margin-top:2px;font-size:13px;line-height:1.55;background:linear-gradient(165deg,rgba(46,107,69,.32),rgba(10,16,22,.55));color:#e8eef7}
+.ltstatus.mid{border-color:#ff9a3c;background:linear-gradient(165deg,rgba(201,122,22,.34),rgba(10,16,22,.55))}
+.ltstatus.high{border-color:#ff2e2e;background:linear-gradient(165deg,rgba(200,30,30,.36),rgba(10,16,22,.55))}
+.ltstatus b{color:var(--gold)}.ltstatus .supnum{font-size:16px;font-weight:900}
+.ltstatusbar{position:relative;display:block;height:10px;border-radius:99px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.28);margin:5px 0 3px;overflow:hidden}
+.ltstatusbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#e8b13c,#ff7a45);transition:width .35s}
+.ltstatusbar i.high{background:linear-gradient(90deg,#ff7a45,#e5484d)}
+.ltstatusbar::before,.ltstatusbar::after{content:"";position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.85);z-index:2}
+.ltstatusbar::before{left:40%}.ltstatusbar::after{left:80%}
+.ltstatusticks{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);line-height:1.3}
+@media(max-width:699px){.ltstatus{font-size:12.5px;padding:7px 9px}}
 @media(max-width:699px){
  .ltgrid{gap:3px;margin:8px 0}
  .ltcell{min-height:78px;aspect-ratio:auto;padding:1px;font-size:10px}
@@ -251,7 +263,7 @@ body.lt main{padding-bottom:calc(116px + env(safe-area-inset-bottom))}
 <div class="muted" style="margin-top:8px">進度自動存在這個瀏覽器。地圖為真實省份邊界，依 1926 年省制標示（直隸、綏遠、察哈爾、熱河）。</div></section>
 </div>
 </main>
-<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v10.8 參謀制 · 少尉格子戰場（九場戰役全格子兵推＋東北易幟談判／抽象比例尺／指令到位率摩擦） · 30 回合</footer>
+<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v10.9 參謀制 · 少尉格子戰場（九場戰役全格子兵推＋東北易幟談判／抽象比例尺／指令到位率摩擦） · 30 回合</footer>
 <nav id="dock"></nav>
 <div id="toast"></div>
 <div class="promoFx" id="promoFx"></div><div class="overlay" id="modal"><div class="sheet"><h2 id="m-title"></h2><p id="m-body"></p><div class="btns" id="m-btns"></div></div></div>
@@ -3721,11 +3733,11 @@ function ltTacDetail(st,rk,next){
  doc+="<div class='ltobj'>🎯 <b>勝利條件</b>："+cfg.winDesc+
   "<br>目前："+_e0.name+" 血 "+Math.max(0,_e0.hp)+"/"+_e0.max+"、壓制 "+Math.round(_e0.sup)+(_e0.hp<=0?"（已殲滅）":_e0.sup>=80?"（已釘死、警戒取消）":"（未釘死，先射它疊壓制）")+(cfg.sub3?"；次命令「"+cfg.sub3+"」"+(t.subDone?"已達成 ✓":"未達成"):"")+"；期限剩 "+Math.max(0,cfg.turnLimit+1-t.turn)+" 回合（含本回合）。走錯可按「↩ 回復上一步」（只退沒開火的移動；開火、結束回合後不能退，本回合到位判定回合開始已鎖定、不能回復重擲）。</div>";
  doc+="<div class='ltobj'>📡 <b>指令到位率</b>：1926 年沒無線電、靠傳令兵。官越大規模越大、越指揮不動——你現為"+rk.r+rk.post+"，基礎到位率 <b>"+TAC_ORDER_BASE[clamp(L.rank,0,8)]+"%</b>（少尉100→上將55）。★本部是傳令中樞：離本部1格+18、2格+10、3格+3、5格以上-12；軍紀/素質越高越聽令（現軍紀"+Math.round(L.discipline)+"、素質"+Math.round(L.quality)+"），單位被壓制、離道路越遠越難傳令。每回合開始先判定並標在棋子上：<b>🐌延遲</b>只剩1 AP、<b>🛡️保守</b>不能"+tacGrenName()+"／不能踏勝利格、<b>🔥冒進</b>自行前進一格搶功。把★本部壓前可拉高到位率，但本部被殲滅可能陣亡；躲後方安全、前線常延遲。督戰／急令額度隨軍階（少尉0、中尉至少校1、中校至少將2、中將以上3；你現階每場 <b>"+tacSuperviseMax()+" 次</b>，剩 "+t.supervise+" 次），指定單位本回合強制到位（延遲只還扣掉的1AP，已開火不能再行動）。冒進衝完不扣AP、搶攻命中+10但吃警戒，無路降級保守；保守仍可進掩體射擊／架槍。</div>";
- doc+="<div class='ltobj'>📖 <b>機制說明</b>：每單位每回合 <b>2 AP</b>（被釘死或傳令延遲只剩 1 AP）。<b>壓制</b>0–100：≥40 命中大降；≥80 釘死（只剩1 AP、警戒取消）；每回合結束自然降（我軍-10）。<b>警戒</b>：架槍後敵軍在3格射界內移動會被自動攔截射擊，只打敵軍、不打友軍，移動或被釘死即取消；同一次移動只由最威脅的一單位攔截一次（機槍優先，其他警戒保留），攔截是倉促射擊、命中與壓制較低；守軍逼近時會上封堵格阻攔推進。<b>射程</b>：步兵3格、機槍／砲兵4格（曼哈頓距離，斜向也算格數）；按「射擊」後橘框=射程內格子、紅框敵軍=可打（標距離）、灰色敵軍=射程外。"+tacGrenName()+"只能打上下左右相鄰1格（斜向不算），無視掩體，敵未被壓制會反擊；素質&lt;30 無法使用。<b>地形</b>：掩體減傷減壓制、高地命中+10、碉堡工事普通射擊減傷、河不可過、淺灘可過、道路無掩護但傳令+5"+(cfg.supplyCell?"、佔領金框補給目標後敵全體壓制+40":"")+"。血條=兵力，血條下4px橘條=壓制（刻度40/80）；壓制≥40棋子右上角才掛數字角標、邊框轉橘，≥80角標與邊框轉紅脈動（釘死）。★本部被殲滅可能陣亡。</div>";
+ doc+="<div class='ltobj'>📖 <b>機制說明</b>：每單位每回合 <b>2 AP</b>（被釘死或傳令延遲只剩 1 AP）。<b>壓制</b>0–100：≥40 命中大降；≥80 釘死（只剩1 AP、警戒取消）；每回合結束自然降（我軍-10）。<b>警戒</b>：架槍後敵軍在3格射界內移動會被自動攔截射擊，只打敵軍、不打友軍，移動或被釘死即取消；同一次移動只由最威脅的一單位攔截一次（機槍優先，其他警戒保留），攔截是倉促射擊、命中與壓制較低；守軍逼近時會上封堵格阻攔推進。<b>射程</b>：步兵3格、機槍／砲兵4格（曼哈頓距離，斜向也算格數）；按「射擊」後橘框=射程內格子、紅框敵軍=可打（標距離）、灰色敵軍=射程外。"+tacGrenName()+"只能打上下左右相鄰1格（斜向不算），無視掩體，敵未被壓制會反擊；素質&lt;30 無法使用。<b>地形</b>：掩體減傷減壓制、高地命中+10、碉堡工事普通射擊減傷、河不可過、淺灘可過、道路無掩護但傳令+5"+(cfg.supplyCell?"、佔領金框補給目標後敵全體壓制+40":"")+"。血條=兵力，血條下4px橘條=壓制（刻度40/80）；壓制≥40棋子右上角才掛數字角標、邊框轉橘，≥80角標與邊框轉紅脈動（釘死）。看不懂就點該單位——棋盤下方狀態欄會白話寫壓制幾分、現在有什麼影響、怎麼自救。★本部被殲滅可能陣亡。</div>";
  doc+="<div class='guide'>🔎 "+st.hint+"</div>";
  let html="<h2>"+cfg.title+"</h2><div class='ltobj'>🎯 <b>"+cfg.main+"</b>（第 "+Math.min(t.turn,cfg.turnLimit)+" / "+cfg.turnLimit+" 回合）<br>"+_e0.name+" 血 "+Math.max(0,_e0.hp)+"/"+_e0.max+"、壓制 "+Math.round(_e0.sup)+(_e0.hp<=0?"（已殲滅）":_e0.sup>=80?"（已釘死）":_e0.sup>=40?"（輕壓，未釘死）":"（未釘死）")+(cfg.sub3?"・"+cfg.sub3+(t.subDone?" ✓":" ✗"):"")+"</div>";
  if(t.msg)html+="<div class='guide"+(t.fx?" fx":"")+"' style='margin-top:8px'>"+t.msg+"</div>";
- if(sel&&sel.side==="me")html+="<div class='muted' style='margin-top:8px'>已選 <b style='color:var(--gold)'>"+sel.name+"</b>：血 "+Math.max(0,sel.hp)+"/"+sel.max+"、AP "+sel.ap+"、"+tacGrenName()+"剩 "+t.grenades+"、指令 "+tacFricLabel(sel)+"（到位率 "+(sel.id==="p0"?100:tacOrderRate(sel))+"%"+(sel.id==="p0"?"，親自帶隊":"，距★本部 "+tacDist(sel,tacU("p0"))+" 格")+"）、壓制 "+Math.round(sel.sup)+(sel.sup>=80?"（釘死）":sel.sup>=40?"（輕壓）":"")+"。點綠框移動、點敵軍直接射擊（不必先切模式）。</div>";
+ /* v10.9 已選單位狀態移到棋盤下方狀態欄（見 ltstatus），上方不再一行帶過 */
  /* 棋盤 6x8 */
  html+="<div class='ltgrid' id='lt-grid'>";
  for(let y=0;y<8;y++)for(let x=0;x<6;x++){
@@ -3759,6 +3771,24 @@ function ltTacDetail(st,rk,next){
   html+=rangeLab+"</button>";
  }
  html+="</div>";
+ /* v10.9 點格狀態欄：按該格選單位，下方立刻白話說明壓制（棋子上只有橘條，數字在這裡看） */
+ if(sel&&sel.side==="me"){
+  const _sup=Math.round(clamp(sel.sup,0,100));
+  const _cls=_sup>=80?" high":_sup>=40?" mid":"";
+  const _lab=_sup>=80?"🔴 釘死":_sup>=40?"🟠 輕壓":"🟢 正常";
+  const _desc=_sup>=80
+   ?"已被火力釘在原地：只剩 <b>1 AP</b>、<b>不能架槍警戒</b>。按下方「🧰 整補」耗 1 AP 降壓制 50 自救，或等回合結束自然降 10。"
+   :_sup>=40
+   ?"被壓得抬不起頭：<b>射擊命中大降</b>，再被疊到 80 就釘死。進掩體、整補（壓制-50）或先打掉壓制你的敵軍。"
+   :"還沒到 40 的懲罰線，<b>命中不受影響</b>。棋子血條下那條橘條就是壓制，滿格 100、白刻度是 40／80 兩條線。";
+  html+="<div class='ltstatus"+_cls+"' id='lt-status'>已選 <b>"+sel.name+"</b>：血 "+Math.max(0,sel.hp)+"/"+sel.max+"、AP "+sel.ap+"、"+tacGrenName()+"剩 "+t.grenades+"、指令 "+tacFricLabel(sel)+"（到位率 "+(sel.id==="p0"?100:tacOrderRate(sel))+"%"+(sel.id==="p0"?"，親自帶隊":"，距★本部 "+tacDist(sel,tacU("p0"))+" 格")+"）"+
+   "<br>壓制 <span class='supnum'>"+_sup+"</span>/100・"+_lab+"——"+_desc+
+   "<span class='ltstatusbar'><i class='"+(_sup>=80?"high":"")+"' style='width:"+_sup+"%'></i></span>"+
+   "<span class='ltstatusticks'><span>0 正常</span><span>40 輕壓・命中大降</span><span>80 釘死・只剩1 AP</span><span>100</span></span>"+
+   "點綠框移動、點敵軍直接射擊（不必先切模式）；點其他我軍單位換看它的狀態。</div>";
+ }else{
+  html+="<div class='ltstatus' id='lt-status'>👆 點棋盤上任一<b>我軍單位</b>，這裡會顯示它的血量、AP 與壓制說明（壓制 40 輕壓命中大降、80 釘死只剩 1 AP）。</div>";
+ }
  html+="<div id='lt-act'></div>";
  doc+="<div class='muted' style='margin-top:10px'>你現為 <b style='color:var(--gold)'>"+rk.r+" "+rk.post+"</b>，戰功 "+L.merit+"，蔣中正關係 "+L.rel["蔣中正"]+
   (next?"，距升"+next.r+"還差 "+Math.max(0,next.need-L.merit)+" 戰功。":"，已至軍階頂點。")+"</div>";
