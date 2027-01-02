@@ -166,9 +166,6 @@ body.lt main{max-width:1420px}
 .ltsupwrap{display:block;width:100%;margin-top:3px;text-align:left}
 .ltsupwrap .ltsup{height:14px}
 .ltsupwrap .ltsup b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;line-height:1;color:#fff;text-shadow:0 1px 2px #000,0 0 3px #000;z-index:3;letter-spacing:.5px}
-.ltsupwrap.big{max-width:420px;margin:6px 0 2px}
-.ltsupwrap.big .ltsup{height:20px}
-.ltsupwrap.big .ltsup b{font-size:13px}
 .ltsup i{background:linear-gradient(90deg,#43d17c,#e8b13c 45%,#ff7a45 70%,#e5484d)}
 .ltsup i.mid{background:linear-gradient(90deg,#e8b13c,#ff9a3c 55%,#ff7a45)}
 .ltsup i.high{background:linear-gradient(90deg,#ff7a45,#e5484d 55%,#ff2e2e)}
@@ -225,7 +222,7 @@ body.lt main{max-width:1420px}
 <div class="muted" style="margin-top:8px">進度自動存在這個瀏覽器。地圖為真實省份邊界，依 1926 年省制標示（直隸、綏遠、察哈爾、熱河）。</div></section>
 </div>
 </main>
-<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v10.1 參謀制 · 少尉格子戰場（九場戰役全格子兵推＋東北易幟談判／抽象比例尺／指令到位率摩擦） · 30 回合</footer>
+<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v10.2 參謀制 · 少尉格子戰場（九場戰役全格子兵推＋東北易幟談判／抽象比例尺／指令到位率摩擦） · 30 回合</footer>
 <nav id="dock"></nav>
 <div id="toast"></div>
 <div class="promoFx" id="promoFx"></div><div class="overlay" id="modal"><div class="sheet"><h2 id="m-title"></h2><p id="m-body"></p><div class="btns" id="m-btns"></div></div></div>
@@ -3095,7 +3092,7 @@ function ltLoad(){try{const d=JSON.parse(localStorage.getItem(LT_KEY));
  if(d.rel["蔣中正"]==null)d.rel["蔣中正"]=50;
  if(d.rel["陳銘樞"]==null)d.rel["陳銘樞"]=50;
  L=d;$("log").innerHTML=d.log||"";return true}catch(e){return false}}
-function tacSupBar(u,big){const v=Math.round(clamp(u.sup,0,100));const lab=v>=80?"釘死":v>=40?"輕壓":"";return "<span class='ltsupwrap"+(big?" big":"")+"'><span class='ltsup'><i class='"+(v>=80?"high":v>=40?"mid":"")+"' style='width:"+v+"%'></i><b>壓制 "+v+(lab?"・"+lab:"")+"</b></span></span>"}
+function tacSupBar(u){const v=Math.round(clamp(u.sup,0,100));const lab=v>=80?"釘死":v>=40?"輕壓":"";return "<span class='ltsupwrap'><span class='ltsup'><i class='"+(v>=80?"high":v>=40?"mid":"")+"' style='width:"+v+"%'></i><b>壓制 "+v+(lab?"・"+lab:"")+"</b></span></span>"}
 function ltRender(){
  $("jump").hidden=true;
  const st=STAGES[Math.min(L.stage,STAGES.length-1)],rk=RANKS[L.rank];
@@ -3691,9 +3688,9 @@ function ltTacDetail(st,rk,next){
  doc+="<div class='ltobj'>📡 <b>指令到位率</b>：1926 年沒無線電、靠傳令兵。官越大規模越大、越指揮不動——你現為"+rk.r+rk.post+"，基礎到位率 <b>"+TAC_ORDER_BASE[clamp(L.rank,0,8)]+"%</b>（少尉100→上將55）。★本部是傳令中樞：離本部1格+18、2格+10、3格+3、5格以上-12；軍紀/素質越高越聽令（現軍紀"+Math.round(L.discipline)+"、素質"+Math.round(L.quality)+"），單位被壓制、離道路越遠越難傳令。每回合開始先判定並標在棋子上：<b>🐌延遲</b>只剩1 AP、<b>🛡️保守</b>不能"+tacGrenName()+"／不能踏勝利格、<b>🔥冒進</b>自行前進一格搶功。把★本部壓前可拉高到位率，但本部被殲滅可能陣亡；躲後方安全、前線常延遲。督戰／急令額度隨軍階（少尉0、中尉至少校1、中校至少將2、中將以上3；你現階每場 <b>"+tacSuperviseMax()+" 次</b>，剩 "+t.supervise+" 次），指定單位本回合強制到位（延遲只還扣掉的1AP，已開火不能再行動）。冒進衝完不扣AP、搶攻命中+10但吃警戒，無路降級保守；保守仍可進掩體射擊／架槍。</div>";
  doc+="<div class='ltobj'>📖 <b>機制說明</b>：每單位每回合 <b>2 AP</b>（被釘死或傳令延遲只剩 1 AP）。<b>壓制</b>0–100：≥40 命中大降；≥80 釘死（只剩1 AP、警戒取消）；每回合結束自然降（我軍-10）。<b>警戒</b>：架槍後敵軍在3格射界內移動會被自動攔截射擊，只打敵軍、不打友軍，移動或被釘死即取消；同一次移動只由最威脅的一單位攔截一次（機槍優先，其他警戒保留），攔截是倉促射擊、命中與壓制較低；守軍逼近時會上封堵格阻攔推進。<b>射程</b>：步兵3格、機槍／砲兵4格（曼哈頓距離，斜向也算格數）；按「射擊」後橘框=射程內格子、紅框敵軍=可打（標距離）、灰色敵軍=射程外。"+tacGrenName()+"只能打上下左右相鄰1格（斜向不算），無視掩體，敵未被壓制會反擊；素質&lt;30 無法使用。<b>地形</b>：掩體減傷減壓制、高地命中+10、碉堡工事普通射擊減傷、河不可過、淺灘可過、道路無掩護但傳令+5"+(cfg.supplyCell?"、佔領金框補給目標後敵全體壓制+40":"")+"。血條=兵力、壓制條綠→黃→橘→紅漸層（白刻度40輕壓／80釘死，紅色脈動=釘死）。★本部被殲滅可能陣亡。</div>";
  doc+="<div class='guide'>🔎 "+st.hint+"</div>";
- let html="<h2>"+cfg.title+"</h2><div class='ltobj'>🎯 <b>"+cfg.main+"</b>（第 "+Math.min(t.turn,cfg.turnLimit)+" / "+cfg.turnLimit+" 回合）<br>"+_e0.name+" 血 "+Math.max(0,_e0.hp)+"/"+_e0.max+(_e0.hp<=0?"（已殲滅）":_e0.sup>=80?"（已釘死）":"（未釘死）")+(cfg.sub3?"・"+cfg.sub3+(t.subDone?" ✓":" ✗"):"")+tacSupBar(_e0,true)+"</div>";
+ let html="<h2>"+cfg.title+"</h2><div class='ltobj'>🎯 <b>"+cfg.main+"</b>（第 "+Math.min(t.turn,cfg.turnLimit)+" / "+cfg.turnLimit+" 回合）<br>"+_e0.name+" 血 "+Math.max(0,_e0.hp)+"/"+_e0.max+"、壓制 "+Math.round(_e0.sup)+(_e0.hp<=0?"（已殲滅）":_e0.sup>=80?"（已釘死）":_e0.sup>=40?"（輕壓，未釘死）":"（未釘死）")+(cfg.sub3?"・"+cfg.sub3+(t.subDone?" ✓":" ✗"):"")+"</div>";
  if(t.msg)html+="<div class='guide"+(t.fx?" fx":"")+"' style='margin-top:8px'>"+t.msg+"</div>";
- if(sel&&sel.side==="me")html+="<div class='muted' style='margin-top:8px'>已選 <b style='color:var(--gold)'>"+sel.name+"</b>：血 "+Math.max(0,sel.hp)+"/"+sel.max+"、AP "+sel.ap+"、"+tacGrenName()+"剩 "+t.grenades+"、指令 "+tacFricLabel(sel)+"（到位率 "+(sel.id==="p0"?100:tacOrderRate(sel))+"%"+(sel.id==="p0"?"，親自帶隊":"，距★本部 "+tacDist(sel,tacU("p0"))+" 格")+"）。點綠框移動、點敵軍直接射擊（不必先切模式）。"+tacSupBar(sel,true)+"</div>";
+ if(sel&&sel.side==="me")html+="<div class='muted' style='margin-top:8px'>已選 <b style='color:var(--gold)'>"+sel.name+"</b>：血 "+Math.max(0,sel.hp)+"/"+sel.max+"、AP "+sel.ap+"、"+tacGrenName()+"剩 "+t.grenades+"、指令 "+tacFricLabel(sel)+"（到位率 "+(sel.id==="p0"?100:tacOrderRate(sel))+"%"+(sel.id==="p0"?"，親自帶隊":"，距★本部 "+tacDist(sel,tacU("p0"))+" 格")+"）、壓制 "+Math.round(sel.sup)+(sel.sup>=80?"（釘死）":sel.sup>=40?"（輕壓）":"")+"。點綠框移動、點敵軍直接射擊（不必先切模式）。</div>";
  /* 棋盤 6x8 */
  html+="<div class='ltgrid' id='lt-grid'>";
  for(let y=0;y<8;y++)for(let x=0;x<6;x++){
