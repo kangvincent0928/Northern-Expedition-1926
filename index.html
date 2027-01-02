@@ -263,7 +263,7 @@ body.lt main{padding-bottom:calc(116px + env(safe-area-inset-bottom))}
 <div class="muted" style="margin-top:8px">進度自動存在這個瀏覽器。地圖為真實省份邊界，依 1926 年省制標示（直隸、綏遠、察哈爾、熱河）。</div></section>
 </div>
 </main>
-<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v12.0 參謀制 · 少尉格子戰場（九場戰役全格子兵推＋東北易幟談判／抽象比例尺／指令到位率摩擦） · 30 回合</footer>
+<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v12.1 參謀制 · 少尉格子戰場（九場戰役全格子兵推＋東北易幟談判／抽象比例尺／指令到位率摩擦） · 30 回合</footer>
 <nav id="dock"></nav>
 <div id="toast"></div>
 <div class="promoFx" id="promoFx"></div><div class="overlay" id="modal"><div class="sheet"><h2 id="m-title"></h2><p id="m-body"></p><div class="btns" id="m-btns"></div></div></div>
@@ -3255,7 +3255,7 @@ function ltAdvance(st){
  L.volunteer=false;L.tac=null;L.rival=clamp(L.rival+rnd(-6,10),0,100);
  L.stage++;L.phase=L.stage<STAGES.length?"daily":"fight";
  ltSave();
- if(L.stage===4&&!L.purgeDone){L.purgeDone=true;ltPurge();ltSave()}
+ if(L.stage===5&&!L.purgeDone){L.purgeDone=true;ltPurge();ltSave()} /* v12.1 清黨1927年4月在南京之戰(1927年3月)之後、龍潭(8月)之前觸發,軍旅史時序不再倒置 */
  if(L.stage>=STAGES.length){L.over=true;ltSave();ltRender();ltFinal();return}
  ltRender();
  const ns=STAGES[L.stage],c=LABEL_OFF[ns.prov]||CENT[ns.prov];
