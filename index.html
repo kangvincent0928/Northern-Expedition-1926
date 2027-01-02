@@ -242,7 +242,7 @@ body.lt main{padding-bottom:calc(116px + env(safe-area-inset-bottom))}
 .mournCandle{font-size:34px;animation:mournFlicker 1.8s ease-in-out infinite}
 @keyframes mournFlicker{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.72;transform:scale(.96)}}
 .mournMedal{font-size:19px;color:#ffd76a;margin-top:10px;letter-spacing:2px}
-.memorial{border:2px solid #e8c96a;border-radius:12px;padding:14px 16px;margin-top:10px;background:linear-gradient(165deg,rgba(39,77,54,.35),rgba(10,16,12,.6));box-shadow:inset 0 0 0 4px rgba(232,201,106,.15);text-align:center;line-height:1.9}
+.lthist{margin-top:12px;text-align:left}.lthist h3{margin:0 0 8px;color:var(--gold);font-size:16px}.lthistRow{display:flex;gap:8px;padding:7px 9px;border-radius:10px;background:rgba(255,255,255,.05);margin-bottom:6px;font-size:13px;line-height:1.55}.lthistRow .tag{flex:none;font-weight:800}.lthistRow.win .tag{color:#8fe3a8}.lthistRow.big .tag{color:#ffd76a}.lthistRow.lose .tag{color:#ffb0a6}.lthistRow.event .tag{color:#9fc7ff}.memorial{border:2px solid #e8c96a;border-radius:12px;padding:14px 16px;margin-top:10px;background:linear-gradient(165deg,rgba(39,77,54,.35),rgba(10,16,12,.6));box-shadow:inset 0 0 0 4px rgba(232,201,106,.15);text-align:center;line-height:1.9}
 </style></head><body>
 <header>
 <h1>北伐 <span class="yr">1926</span>｜統一兵推</h1>
@@ -263,7 +263,7 @@ body.lt main{padding-bottom:calc(116px + env(safe-area-inset-bottom))}
 <div class="muted" style="margin-top:8px">進度自動存在這個瀏覽器。地圖為真實省份邊界，依 1926 年省制標示（直隸、綏遠、察哈爾、熱河）。</div></section>
 </div>
 </main>
-<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v11.4 參謀制 · 少尉格子戰場（九場戰役全格子兵推＋東北易幟談判／抽象比例尺／指令到位率摩擦） · 30 回合</footer>
+<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v11.5 參謀制 · 少尉格子戰場（九場戰役全格子兵推＋東北易幟談判／抽象比例尺／指令到位率摩擦） · 30 回合</footer>
 <nav id="dock"></nav>
 <div id="toast"></div>
 <div class="promoFx" id="promoFx"></div><div class="overlay" id="modal"><div class="sheet"><h2 id="m-title"></h2><p id="m-body"></p><div class="btns" id="m-btns"></div></div></div>
@@ -3095,7 +3095,7 @@ function ltNew(){
  L={stage:0,merit:0,rank:0,wounds:0,wins:0,losses:0,over:false,purgeDone:false,phase:"fight",
     quality:50,discipline:50,rival:Math.round(rnd(35,65)),purgeChoice:"",
     troops:RANKS[0].troops,totalCas:0,battleCas:0,totalFled:0,wounded:false,promoDelay:false,dead:false,posthumous:null,
-    negStep:0,negScore:0,negChoice:"",negResult:"",
+    negStep:0,negScore:0,negChoice:"",negResult:"",history:[], /* v11.5 逐場軍旅史，結算列出 */
     stageMods:STAGES.map(()=>Math.round(rnd(-7,8))),
     rel:{"何應欽":50,"白崇禧":50,"李宗仁":50,"葉挺":60,"蔣中正":50,"陳銘樞":50}};
  $("log").innerHTML="";
@@ -3116,6 +3116,7 @@ function ltLoad(){try{const d=JSON.parse(localStorage.getItem(LT_KEY));
  if(typeof d.negScore!=="number")d.negScore=0;
  if(d.negChoice==null)d.negChoice="";
  if(d.negResult==null)d.negResult="";
+ if(!Array.isArray(d.history))d.history=[]; /* v11.5 舊存檔無逐場紀錄，之後場次開始記 */
  if(d.rel["蔣中正"]==null)d.rel["蔣中正"]=50;
  if(d.rel["陳銘樞"]==null)d.rel["陳銘樞"]=50;
  L=d;$("log").innerHTML=d.log||"";return true}catch(e){return false}}
@@ -3150,7 +3151,7 @@ function ltWarnHTML(){
 }
 function ltDetail(st,rk,next){
  const box=$("detail");
- if(L.over){box.innerHTML="<h2>軍旅結算</h2>"+(L.dead?ltMemorialHTML():"<div class='muted'>"+ltTitle()+"</div>");return}
+ if(L.over){box.innerHTML="<h2>軍旅結算</h2>"+(L.dead?ltMemorialHTML():"<div class='muted'>"+ltTitle()+"</div>")+ltHistoryHTML();return}
  if(L.phase==="daily"){
   box.innerHTML="<h2>營區日常 · "+st.date+"前</h2><div class='muted'>下一戰是<b style='color:var(--gold)'>"+st.name+"</b>，敵將 "+st.enemy+"。兵力 "+L.troops.toLocaleString()+" / "+ltMaxTroops().toLocaleString()+"，素質 "+Math.round(L.quality)+"、軍紀 "+Math.round(L.discipline)+"。同袍競爭指數 "+Math.round(L.rival)+"。</div>"+
    ltWarnHTML()+ltRelHTML()+"<div class='btns' id='lt-btns'></div>";
@@ -3603,6 +3604,7 @@ function tacCheckEnd(){
 }
 function tacFinish(win,hqDead,reason){
  const t=L.tac;if(t.done)return;t.done=true;
+ const rankBefore=L.rank,woundsBefore=L.wounds;
  const st=STAGES[L.stage],cfg=tacCfg(),bossName=ltBossKey(st);
  const mine=t.units.filter(u=>u.side==="me");
  const max=mine.reduce((a,u)=>a+u.max,0),alive=mine.reduce((a,u)=>a+Math.max(0,u.hp),0);
@@ -3631,6 +3633,7 @@ function tacFinish(win,hqDead,reason){
  if(hqDead){
   if(Math.random()<0.35){L.dead=true;L.over=true;const ph=ltPosthumous(st);
    msg+=" ★本部被殲滅，你陣亡於"+st.name+"。\n🕯️ 國民革命軍總司令部令："+RANKS[ph.fromRank].r+" "+RANKS[ph.fromRank].post+"作戰殉國，追晉"+ltPosthumousRankName(ph)+"，追授「"+ph.medal+"」"+(ph.volunteer?"（請纓殉國，勳等升一級）":"")+"，入祀陣亡名錄。";
+   ltRecordHist({kind:"battle",name:st.name,date:st.date,win:false,label:"殉國",turns:t.turn,rate:Math.round(rate*100),cas:cas,gain:gain,sub:sub,subMax:subMax,volunteer:!!L.volunteer,wounded:true,dead:true,rankBefore:rankBefore,rankAfter:L.rank});
    log(msg,"bad",st.date);mourningFx(ph,st);modal("🕯️ 殉國 · "+st.name,msg,[{t:"看結算",primary:true,fn:()=>ltFinal()}]);ltSave();ltRender();return}
   L.wounds++;L.wounded=true;msg+=" ★本部被殲滅，你重傷送野戰醫院，升遷受阻。";
  }else if((!win&&Math.random()<0.25)||(win&&rate>0.25&&Math.random()<0.2)){
@@ -3643,6 +3646,7 @@ function tacFinish(win,hqDead,reason){
   msg+=" 屢戰不利，降為"+RANKS[L.rank].r+" "+RANKS[L.rank].post+"。";
  }
  const promo=ltPromote(st,bossName,L.wounded);if(promo)msg+=promo;
+ ltRecordHist({kind:"battle",name:st.name,date:st.date,win:win,label:win?(rate<0.15?"大勝":rate<0.30?"獲勝":rate<0.45?"苦戰獲勝":"慘勝"):(rate>=0.45?"慘敗":"敗北"),turns:t.turn,rate:Math.round(rate*100),cas:cas,gain:gain,sub:sub,subMax:subMax,volunteer:!!L.volunteer,wounded:L.wounds>woundsBefore,dead:false,rankBefore:rankBefore,rankAfter:L.rank});
  /* v9.7 戰後素質不再額外衰減：傷亡已反映在補員稀釋，避免雙重扣分造成螺旋 */
  if(rate>0.20)L.discipline=clamp(L.discipline-3,0,100);
  log(msg,win?"good":"bad",st.date);
@@ -3954,6 +3958,7 @@ function ltNegotiate1(id){
  ltSave();ltRender();
 }
 function ltNegotiate2(id){
+ const rankBefore=L.rank;
  const st=STAGES[L.stage];
  let score=L.negScore;
  if(id==="insist")score+=L.negChoice==="pressure"?2:6;
@@ -3973,6 +3978,7 @@ function ltNegotiate2(id){
  L.rel["蔣中正"]=clamp(L.rel["蔣中正"]+(result==="大成功"||result==="成功"?8:result==="僵持"?2:-4),0,100);
  const promoMsg=ltPromote(st,"蔣中正",false);
  if(promoMsg)msg+=promoMsg;
+ ltRecordHist({kind:"neg",name:st.name,date:st.date,win:result==="大成功"||result==="成功",label:result,gain:gain,rankBefore:rankBefore,rankAfter:L.rank});
  log("東北易幟談判"+result+"："+msg,result==="破裂"?"bad":"good",st.date);
  modal("🕊️ 談判"+result+" · 東北易幟",msg,[{t:"看結算",primary:true}]);
  aiBossTalk(st,result==="大成功"||result==="成功",gain,RANKS[L.rank].r+" "+RANKS[L.rank].post);
@@ -3985,14 +3991,14 @@ function ltPurge(){
      L.rel["何應欽"]=clamp(L.rel["何應欽"]+8,0,100);L.rel["白崇禧"]=clamp(L.rel["白崇禧"]+8,0,100);
      L.rel["李宗仁"]=clamp(L.rel["李宗仁"]+8,0,100);L.rel["葉挺"]=clamp(L.rel["葉挺"]-25,0,100);
      L.discipline=clamp(L.discipline+5,0,100);
-     L.purgeChoice="qingdang";log("清黨之後，你被調入何應欽第一軍系統，仕途看漲。只是再也沒見過葉挺團長。","","1927/4");ltSave();ltRender();}},
+     L.purgeChoice="qingdang";ltRecordHist({kind:"event",name:"清黨抉擇",date:"1927 年 4 月",label:"跟隨蔣中正清黨",note:"調入何應欽第一軍系統"});log("清黨之後，你被調入何應欽第一軍系統，仕途看漲。只是再也沒見過葉挺團長。","","1927/4");ltSave();ltRender();}},
    {t:"保持中立，只管打仗（各方 -3，部隊素質 +4）",fn:()=>{
      Object.keys(L.rel).forEach(k=>L.rel[k]=clamp(L.rel[k]-3,0,100));
      L.quality=clamp(L.quality+4,0,100);
-     L.purgeChoice="neutral";log("你埋頭整訓部隊，兩邊都不靠。長官們覺得你「不識時務」，但也挑不出錯。","","1927/4");ltSave();ltRender();}},
+     L.purgeChoice="neutral";ltRecordHist({kind:"event",name:"清黨抉擇",date:"1927 年 4 月",label:"保持中立，只管打仗",note:"兩邊都不靠"});log("你埋頭整訓部隊，兩邊都不靠。長官們覺得你「不識時務」，但也挑不出錯。","","1927/4");ltSave();ltRender();}},
    {t:"同情左派，暗中掩護同志（葉挺 +15，何應欽 -15，有降職風險）",fn:()=>{
      L.rel["葉挺"]=clamp(L.rel["葉挺"]+15,0,100);L.rel["何應欽"]=clamp(L.rel["何應欽"]-15,0,100);
-     L.purgeChoice="left";
+     L.purgeChoice="left";ltRecordHist({kind:"event",name:"清黨抉擇",date:"1927 年 4 月",label:"同情左派，暗中掩護同志"});
      if(Math.random()<0.4&&L.rank>0){L.rank--;L.merit=Math.min(L.merit,RANKS[L.rank+1].need-8);
        L.troops=Math.min(L.troops,RANKS[L.rank].troops);
        log("掩護同志的事被查到，你被降為"+RANKS[L.rank].r+" "+RANKS[L.rank].post+"，調離主力。","bad","1927/4");}
@@ -4008,13 +4014,38 @@ function ltTitle(){
  if(L.rank>=2)return "【"+rk.r+" "+rk.post+"】基層骨幹，仗打得踏實，升遷差了點運氣或關係。";
  return "【"+rk.r+" "+rk.post+"】九死一生活到統一，雖未飛黃騰達，也對得起這身軍裝。";
 }
+
+/* v11.5 結算歷史：逐場記錄結果（大勝／慘勝／敗北…）、回合、傷亡、戰功與軍階變化，存進存檔 */
+function ltRecordHist(e){if(!Array.isArray(L.history))L.history=[];
+ const i=L.history.findIndex(x=>x.kind===e.kind&&x.name===e.name);
+ if(i>=0)L.history[i]=e;else L.history.push(e);}
+function ltHistLine(e){
+ const rankTxt=e.rankAfter!=null&&e.rankBefore!=null?(e.rankAfter>e.rankBefore?"，晉升"+RANKS[e.rankAfter].r+" "+RANKS[e.rankAfter].post:e.rankAfter<e.rankBefore?"，降為"+RANKS[e.rankAfter].r+" "+RANKS[e.rankAfter].post:"，"+RANKS[e.rankAfter].r+" "+RANKS[e.rankAfter].post):"";
+ if(e.kind==="event")return e.date+" "+e.name+"——"+e.label+(e.note?"（"+e.note+"）":"");
+ if(e.kind==="neg")return e.date+" "+e.name+"——"+e.label+"，戰功 +"+e.gain+rankTxt;
+ return e.date+" "+e.name+"——"+e.label+"（第 "+e.turns+" 回合，傷亡 "+e.rate+"%／"+e.cas.toLocaleString()+" 人，次命令 "+e.sub+"/"+e.subMax+"，戰功 +"+e.gain+(e.volunteer?"，請纓先鋒":"")+(e.wounded?"，負傷":"")+(e.dead?"，殉國":"")+rankTxt+"）";
+}
+function ltHistoryText(){
+ const h=Array.isArray(L.history)?L.history:[];
+ if(!h.length)return "📜 軍旅史：此存檔啟用逐場記錄前已結束，無逐場資料。";
+ const battles=h.filter(x=>x.kind==="battle").length;
+ const note=(L.over&&!L.dead&&battles<9)?"\n（舊存檔啟用逐場記錄前的場次未列）":"";
+ return "📜 軍旅史（逐場）\n"+h.map((e,i)=>(i+1)+". "+ltHistLine(e)).join("\n")+note;
+}
+function ltHistoryHTML(){
+ const h=Array.isArray(L.history)?L.history:[];
+ if(!h.length)return "<div class='lthist'><h3>📜 軍旅史（逐場）</h3><div class='muted'>此存檔啟用逐場記錄前已結束，無逐場資料。</div></div>";
+ return "<div class='lthist'><h3>📜 軍旅史（逐場）</h3>"+h.map(e=>{
+  const cls=e.kind==="event"?"event":e.label==="大勝"||e.label==="大成功"?"big":(e.win||e.label==="成功"||e.label==="僵持")?"win":"lose";
+  return "<div class='lthistRow "+cls+"'><span class='tag'>"+e.label+"</span><span>"+ltHistLine(e)+"</span></div>"}).join("")+"</div>";
+}
 function ltFinal(){
  const st=STAGES[Math.min(L.stage,STAGES.length-1)];
  const ph=L.dead?ltPosthumous(st):null;
  const summary="你的軍旅：少尉排長 → "+RANKS[L.rank].r+" "+RANKS[L.rank].post+(ph?" → 🕯️ 追晉"+ltPosthumousRankName(ph)+"（追授「"+ph.medal+"」）":"")+
   "\n戰績 "+L.wins+" 勝 "+L.losses+" 敗，戰功 "+L.merit+"，負傷 "+L.wounds+" 次，累計傷亡 "+L.totalCas.toLocaleString()+" 人（戰鬥傷亡 "+(L.battleCas||0).toLocaleString()+"＋陣前逃散 "+(L.totalFled||0).toLocaleString()+"），現有兵力 "+L.troops.toLocaleString()+" / "+ltMaxTroops().toLocaleString()+
   "，部隊素質 "+Math.round(L.quality)+"、軍紀 "+Math.round(L.discipline)+"。\n\n"+ltTitle()+
-  (L.purgeChoice==="left"?"\n清黨那年你掩護過同志——這段往事，將在日後某個年代再次找上你。":L.purgeChoice==="qingdang"?"\n清黨之後你仕途順遂，只是偶爾想起葉挺團長。":"");
+  (L.purgeChoice==="left"?"\n清黨那年你掩護過同志——這段往事，將在日後某個年代再次找上你。":L.purgeChoice==="qingdang"?"\n清黨之後你仕途順遂，只是偶爾想起葉挺團長。":"")+"\n\n"+ltHistoryText();
  if(L.dead){
   modal("🕯️ 殉國 · "+st.name+" 【為國捐軀】",
    "北伐還在繼續，你的軍旅停在了"+st.date+"。\n\n"+summary,
