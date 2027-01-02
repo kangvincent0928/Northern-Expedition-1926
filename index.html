@@ -203,6 +203,15 @@ body.lt main{max-width:1420px}
 .promoSub{font-size:16px;margin-top:4px}.promoHint{font-size:12px;opacity:.75;margin-top:14px}
 .promoSpark{position:absolute;font-size:20px;color:#ffd76a;animation:promoFall 2.4s ease-in both}
 @keyframes promoFall{from{transform:translateY(-12vh) rotate(0);opacity:1}to{transform:translateY(46vh) rotate(300deg);opacity:0}}
+/* v10.4 殉國追晉授勳：肅穆版，無星屑、金框陣亡名錄 */
+.promoFx.mourn{background:radial-gradient(circle at 50% 40%,rgba(232,201,106,.16),rgba(3,5,9,.94) 64%)}
+.promoFx.mourn .promoCard{animation:mournIn 1.6s ease both}
+@keyframes mournIn{from{transform:translateY(18px);opacity:0}to{transform:translateY(0);opacity:1}}
+.promoFx.mourn .promoBoard{background:linear-gradient(165deg,#1d2b21,#0e1712);animation:none;box-shadow:0 0 26px rgba(232,201,106,.35),inset 0 0 0 4px rgba(232,201,106,.18)}
+.mournCandle{font-size:34px;animation:mournFlicker 1.8s ease-in-out infinite}
+@keyframes mournFlicker{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.72;transform:scale(.96)}}
+.mournMedal{font-size:19px;color:#ffd76a;margin-top:10px;letter-spacing:2px}
+.memorial{border:2px solid #e8c96a;border-radius:12px;padding:14px 16px;margin-top:10px;background:linear-gradient(165deg,rgba(39,77,54,.35),rgba(10,16,12,.6));box-shadow:inset 0 0 0 4px rgba(232,201,106,.15);text-align:center;line-height:1.9}
 </style></head><body>
 <header>
 <h1>北伐 <span class="yr">1926</span>｜統一兵推</h1>
@@ -223,7 +232,7 @@ body.lt main{max-width:1420px}
 <div class="muted" style="margin-top:8px">進度自動存在這個瀏覽器。地圖為真實省份邊界，依 1926 年省制標示（直隸、綏遠、察哈爾、熱河）。</div></section>
 </div>
 </main>
-<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v10.3 參謀制 · 少尉格子戰場（九場戰役全格子兵推＋東北易幟談判／抽象比例尺／指令到位率摩擦） · 30 回合</footer>
+<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v10.4 參謀制 · 少尉格子戰場（九場戰役全格子兵推＋東北易幟談判／抽象比例尺／指令到位率摩擦） · 30 回合</footer>
 <nav id="dock"></nav>
 <div id="toast"></div>
 <div class="promoFx" id="promoFx"></div><div class="overlay" id="modal"><div class="sheet"><h2 id="m-title"></h2><p id="m-body"></p><div class="btns" id="m-btns"></div></div></div>
@@ -281,7 +290,7 @@ body.lt main{max-width:1420px}
 <ul>
 <li>你是黃埔軍官，從少尉排長打 9 場歷史戰役＋1 場東北易幟談判。九場戰役全是 6×8 格子兵推（汀泗橋→京津）：你親手管 4 個單位移動、射擊疊壓制、擲彈／迫擊砲／砲火覆蓋、架槍警戒，聽長官主／次命令打；升階只放大比例尺（班→排→營→團），棋子數不變，沒升階就以原規模打下一關。按鍵上寫明 AP 消耗、射程與效果，走錯可回復上一步。官越大指令到位率越低（少尉100%→上將55%，★本部距離、軍紀、壓制都會影響），失敗分延遲／保守／冒進，督戰額度隨軍階（少尉0、中尉至少校1、中校至少將2、中將以上3）強制到位；到位判定回合開始鎖定，回復上一步不能重擲。最後一關東北易幟是談判。</li>
 <li>傷亡真的扣兵、不自動補滿，升階也只補六成編制差額；營區日常可招募補員，但抓壯丁拉低素質與軍紀。軍紀&lt;25 開戰會陣前逃兵，素質&lt;30 擲彈／迫擊砲／砲火覆蓋命中大降。營區日常另有訓練／整肅軍紀／休整養傷／同袍競爭／主動請纓（戰功×1.6，但傷亡、負傷、殉國風險大增）。</li>
-<li>負傷下一戰戰力下降、升遷順延；單場傷亡率≥40% 或累計負傷≥3次又請纓／正面強攻戰敗，可能殉國。升階要戰功＋該關長官關係≥40，關係不夠只記功不升階；正常通關多落在上校～少將，上將是隱藏結局。最後東北易幟是兩段談判，吃軍階、戰功與蔣中正關係，資格不夠元老不理你。</li>
+<li>負傷下一戰戰力下降、升遷順延；單場傷亡率≥40% 或累計負傷≥3次又請纓／正面強攻戰敗，可能殉國；殉國者追晉一級（生前已是上將者追授一級上將）並依戰功追授勳章（青天白日／寶鼎／雲麾／北伐紀念章，請纓殉國勳等升一級），名字入陣亡名錄。升階要戰功＋該關長官關係≥40，關係不夠只記功不升階；正常通關多落在上校～少將，上將是隱藏結局。最後東北易幟是兩段談判，吃軍階、戰功與蔣中正關係，資格不夠元老不理你。</li>
 </ul>
 <h3>🤖 AI 層（選用，玩家自備 Key）</h3>
 <ul>
@@ -3054,7 +3063,7 @@ function ltMaxTroops(){return RANKS[L.rank].troops}
 function ltNew(){
  L={stage:0,merit:0,rank:0,wounds:0,wins:0,losses:0,over:false,purgeDone:false,phase:"fight",
     quality:50,discipline:50,rival:Math.round(rnd(35,65)),purgeChoice:"",
-    troops:RANKS[0].troops,totalCas:0,battleCas:0,totalFled:0,wounded:false,promoDelay:false,dead:false,
+    troops:RANKS[0].troops,totalCas:0,battleCas:0,totalFled:0,wounded:false,promoDelay:false,dead:false,posthumous:null,
     negStep:0,negScore:0,negChoice:"",negResult:"",
     stageMods:STAGES.map(()=>Math.round(rnd(-7,8))),
     rel:{"何應欽":50,"白崇禧":50,"李宗仁":50,"葉挺":60,"蔣中正":50,"陳銘樞":50}};
@@ -3071,6 +3080,7 @@ function ltLoad(){try{const d=JSON.parse(localStorage.getItem(LT_KEY));
  if(d.wounded==null)d.wounded=false;
  if(d.promoDelay==null)d.promoDelay=false;
  if(d.dead==null)d.dead=false;
+ if(d.posthumous===undefined)d.posthumous=null; /* v10.4 殉國追晉授勳，舊殉國存檔結算時補算 */
  if(typeof d.negStep!=="number")d.negStep=0;
  if(typeof d.negScore!=="number")d.negScore=0;
  if(d.negChoice==null)d.negChoice="";
@@ -3109,7 +3119,7 @@ function ltWarnHTML(){
 }
 function ltDetail(st,rk,next){
  const box=$("detail");
- if(L.over){box.innerHTML="<h2>軍旅結算</h2><div class='muted'>"+ltTitle()+"</div>";return}
+ if(L.over){box.innerHTML="<h2>軍旅結算</h2>"+(L.dead?ltMemorialHTML():"<div class='muted'>"+ltTitle()+"</div>");return}
  if(L.phase==="daily"){
   box.innerHTML="<h2>營區日常 · "+st.date+"前</h2><div class='muted'>下一戰是<b style='color:var(--gold)'>"+st.name+"</b>，敵將 "+st.enemy+"。兵力 "+L.troops.toLocaleString()+" / "+ltMaxTroops().toLocaleString()+"，素質 "+Math.round(L.quality)+"、軍紀 "+Math.round(L.discipline)+"。同袍競爭指數 "+Math.round(L.rival)+"。</div>"+
    ltWarnHTML()+ltRelHTML()+"<div class='btns' id='lt-btns'></div>";
@@ -3150,12 +3160,44 @@ function ltDock(st){
  $("d-map").onclick=()=>{const c=LABEL_OFF[st.prov]||CENT[st.prov];view.w=520;view.h=395;
   view.x=clamp(c[0]-260,0,480);view.y=clamp(c[1]-197,0,365);applyView();toast(st.name+" · "+prov[st.prov].name)};
 }
-function promoFx(nr){const el=$("promoFx");if(!el)return;/* 肩章：尉官直槓1-3、校官梅花1-3、將官金星1-3（上將=二級上將3星），不可一路累加星數 */
- const _tier=Math.floor(L.rank/3),_n=L.rank%3+1;
- const stars=_tier===0?"<span class='promoBar'></span>".repeat(_n):_tier===1?"✿".repeat(_n):"★".repeat(_n);
+/* 肩章（陸軍制）：尉官直槓1-3、校官梅花1-3、將官金星1-3（上將=二級上將3星；追授一級上將4星），不可一路累加星數 */
+function rankInsignia(rankIdx,firstClass){if(firstClass)return "★★★★";
+ const tier=Math.floor(rankIdx/3),n=rankIdx%3+1;
+ return tier===0?"<span class='promoBar'></span>".repeat(n):tier===1?"✿".repeat(n):"★".repeat(n)}
+/* v10.4 殉國追晉授勳：追晉一級＋依戰功授勳，請纓殉國勳等升一級；只算一次存進存檔，舊殉國存檔補算結果一致 */
+function ltPosthumous(st){
+ if(L.posthumous)return L.posthumous;
+ const medals=["北伐紀念章","雲麾勳章","寶鼎勳章","青天白日勳章"];
+ let tier=(L.merit>=140||L.wins>=8)?3:(L.merit>=76||L.wins>=5)?2:(L.merit>=30||L.wins>=2)?1:0;
+ const volunteer=!!L.volunteer;
+ if(volunteer)tier=Math.min(3,tier+1);
+ const firstClass=L.rank>=RANKS.length-1;
+ L.posthumous={fromRank:L.rank,toRank:Math.min(RANKS.length-1,L.rank+1),firstClass:firstClass,
+  medal:medals[tier],volunteer:volunteer,stageName:st?st.name:STAGES[Math.min(L.stage,STAGES.length-1)].name};
+ return L.posthumous;
+}
+function ltPosthumousRankName(ph){return ph.firstClass?"一級上將":RANKS[ph.toRank].r+" "+RANKS[ph.toRank].post}
+function ltMemorialHTML(){const ph=ltPosthumous(null);
+ return "<div class='memorial'>🕯️ <b>陣亡名錄</b> 🕯️<br>生前 "+RANKS[ph.fromRank].r+" "+RANKS[ph.fromRank].post+"，陣亡於"+ph.stageName+
+  "<br>追晉 <b style='color:#ffd76a;font-size:20px'>"+ltPosthumousRankName(ph)+"</b>"+
+  "<br>🎖️ 追授「"+ph.medal+"」"+(ph.volunteer?"（請纓殉國，勳等升一級）":"")+
+  "<br><span class='muted'>名字刻在"+ph.stageName+"的陣亡名錄上，部隊為你立了碑。</span></div>"}
+function mourningFx(ph,st){const el=$("promoFx");if(!el)return;
+ el.innerHTML="<div class='promoCard'><div class='mournCandle'>🕯️</div>"+
+  "<div class='promoBoard'><div class='promoStars'>"+rankInsignia(ph.toRank,ph.firstClass)+"</div>"+
+  "<div style='font-size:12px;letter-spacing:6px'>北 伐 軍</div></div>"+
+  "<div class='promoRank'>追晉 "+ltPosthumousRankName(ph)+"</div>"+
+  "<div class='mournMedal'>🎖️ 追授「"+ph.medal+"」</div>"+
+  "<div class='promoSub'>生前 "+RANKS[ph.fromRank].r+" "+RANKS[ph.fromRank].post+" · 陣亡於"+st.name+(ph.volunteer?" · 請纓殉國":"")+"</div>"+
+  "<div class='promoHint'>點一下看結算</div></div>";
+ el.classList.add("show","mourn");
+ const close=()=>{el.classList.remove("show","mourn");el.innerHTML=""};
+ el.onclick=close;setTimeout(close,5200)}
+function promoFx(nr){const el=$("promoFx");if(!el)return;
+ const stars=rankInsignia(L.rank,false);
  let sparks="";for(let i=0;i<26;i++)sparks+="<span class='promoSpark' style='left:"+(4+Math.random()*92)+"%;top:"+(Math.random()*22)+"%;animation-delay:"+(Math.random()*0.9)+"s'>"+(i%3?"✦":"★")+"</span>";
  el.innerHTML=sparks+"<div class='promoCard'><div class='promoRays'>✦ ✦ ✦ ✦ ✦ ✦</div><div class='promoBoard'><div class='promoStars'>"+stars+"</div><div style='font-size:12px;letter-spacing:6px'>北 伐 軍</div></div><div class='promoRank'>"+nr.r+" "+nr.post+"</div><div class='promoSub'>授階晉升 · 編制 "+nr.troops.toLocaleString()+" 人</div><div class='promoHint'>點一下繼續</div></div>";
- el.classList.add("show");const close=()=>{el.classList.remove("show");el.innerHTML=""};el.onclick=close;setTimeout(close,3400)}
+ el.classList.remove("mourn");el.classList.add("show");const close=()=>{el.classList.remove("show");el.innerHTML=""};el.onclick=close;setTimeout(close,3400)}
 function ltPromote(st,bossName,newWound){
  /* 晉升：戰功門檻＋長官關係≥40＋負傷順延；升階只補六成編制差額，不自動補滿 */
  if(L.promoDelay||newWound)return "";
@@ -3511,8 +3553,9 @@ function tacFinish(win,hqDead,reason){
  L.merit+=gain;if(win)L.wins++;else L.losses++;
  let msg=(win?"✅ 勝利":"❌ 敗北")+" — 原因："+(reason||(win?"完成主命令":"主命令未達成"))+"。\n主命令（"+cfg.main+"）："+(win?"達成":"未達成")+"；次命令："+ally.name+(ally.hp>0?"存活 ✓":"潰散 ✗")+"、傷亡 "+Math.round(rate*100)+"%"+(rate<casThr?"（<"+Math.round(casThr*100)+"% ✓）":"（≥"+Math.round(casThr*100)+"% ✗）")+(cfg.sub3?"、"+cfg.sub3+(t.subDone?" ✓":" ✗"):"")+"，完成 "+sub+"/"+subMax+"。\n單位血量損失 "+Math.round(max-alive).toLocaleString()+"／編制血量 "+Math.round(max).toLocaleString()+"，換算傷亡 "+cas.toLocaleString()+" 人（累計戰鬥傷亡 "+(L.battleCas||0).toLocaleString()+"＋逃散 "+(L.totalFled||0).toLocaleString()+"＝"+L.totalCas.toLocaleString()+"），戰功 +"+gain+(win?"（主命令14＋次命令"+(sub*2)+"－傷亡扣"+Math.round(rate*10)+(L.volunteer?"，請纓×1.6":"")+"）":"")+"。";
  if(hqDead){
-  if(Math.random()<0.35){L.dead=true;L.over=true;msg+=" ★本部被殲滅，你陣亡於"+st.name+"。";
-   log(msg,"bad",st.date);modal("🕯️ 殉國 · "+st.name,msg,[{t:"看結算",primary:true,fn:()=>ltFinal()}]);ltSave();ltRender();return}
+  if(Math.random()<0.35){L.dead=true;L.over=true;const ph=ltPosthumous(st);
+   msg+=" ★本部被殲滅，你陣亡於"+st.name+"。\n🕯️ 國民革命軍總司令部令："+RANKS[ph.fromRank].r+" "+RANKS[ph.fromRank].post+"作戰殉國，追晉"+ltPosthumousRankName(ph)+"，追授「"+ph.medal+"」"+(ph.volunteer?"（請纓殉國，勳等升一級）":"")+"，入祀陣亡名錄。";
+   log(msg,"bad",st.date);mourningFx(ph,st);modal("🕯️ 殉國 · "+st.name,msg,[{t:"看結算",primary:true,fn:()=>ltFinal()}]);ltSave();ltRender();return}
   L.wounds++;L.wounded=true;msg+=" ★本部被殲滅，你重傷送野戰醫院，升遷受阻。";
  }else if((!win&&Math.random()<0.25)||(win&&rate>0.25&&Math.random()<0.2)){
   L.wounds++;L.wounded=true;msg+=" 你負傷送醫，下一戰帶傷指揮、升遷順延。";
@@ -3832,7 +3875,7 @@ function ltPurge(){
 }
 function ltTitle(){
  const rk=RANKS[L.rank];
- if(L.dead)return "【殉國】"+rk.r+" "+rk.post+"——你倒在北伐的路上。部隊為你立了碑，名字刻在"+STAGES[Math.min(L.stage,STAGES.length-1)].name+"的陣亡名錄上。";
+ if(L.dead){const ph=ltPosthumous(null);return "【殉國 · 追晉"+ltPosthumousRankName(ph)+"】生前"+rk.r+" "+rk.post+"，追授「"+ph.medal+"」——你倒在北伐的路上。部隊為你立了碑，名字刻在"+ph.stageName+"的陣亡名錄上。"}
  if(L.rank>=8)return "【北伐名將】上將軍長——從少尉排長到軍長，你的名字寫進了北伐戰史。這是極少數人走完的路。";
  if(L.rank>=6)return "【"+rk.r+" "+rk.post+"】獨當一面的將領，黃埔同學中出類拔萃。";
  if(L.rank>=4)return "【"+rk.r+" "+rk.post+"】中堅軍官，北伐的功勞簿上有你一筆。";
@@ -3841,7 +3884,8 @@ function ltTitle(){
 }
 function ltFinal(){
  const st=STAGES[Math.min(L.stage,STAGES.length-1)];
- const summary="你的軍旅：少尉排長 → "+RANKS[L.rank].r+" "+RANKS[L.rank].post+
+ const ph=L.dead?ltPosthumous(st):null;
+ const summary="你的軍旅：少尉排長 → "+RANKS[L.rank].r+" "+RANKS[L.rank].post+(ph?" → 🕯️ 追晉"+ltPosthumousRankName(ph)+"（追授「"+ph.medal+"」）":"")+
   "\n戰績 "+L.wins+" 勝 "+L.losses+" 敗，戰功 "+L.merit+"，負傷 "+L.wounds+" 次，累計傷亡 "+L.totalCas.toLocaleString()+" 人（戰鬥傷亡 "+(L.battleCas||0).toLocaleString()+"＋陣前逃散 "+(L.totalFled||0).toLocaleString()+"），現有兵力 "+L.troops.toLocaleString()+" / "+ltMaxTroops().toLocaleString()+
   "，部隊素質 "+Math.round(L.quality)+"、軍紀 "+Math.round(L.discipline)+"。\n\n"+ltTitle()+
   (L.purgeChoice==="left"?"\n清黨那年你掩護過同志——這段往事，將在日後某個年代再次找上你。":L.purgeChoice==="qingdang"?"\n清黨之後你仕途順遂，只是偶爾想起葉挺團長。":"");
@@ -3863,7 +3907,7 @@ function startLt(fresh){
  const isNewLt=fresh||!ltLoad();
  if(isNewLt){ltNew();ltSave()}
  if(isNewLt)modal("新手引導 · 少尉的第一戰",
-  "排長，這樣打：\n\n1️⃣ 九場戰役全是格子兵推：你管 4 個單位，每回合 2 AP，移動、射擊疊壓制、擲彈、架槍警戒；按鍵上寫明消耗與射程，機制說明在戰場上方，走錯可回復上一步。升階後棋子代表的規模變大（班→排→營→團），數量不變；沒升階就以原規模打下一關。\n2️⃣ 傷亡真的扣兵，不自動補滿；營區日常可招募補員，但抓壯丁拉低素質與軍紀。軍紀低於25開戰會逃兵，素質低於30擲彈／砲擊命中大降。\n3️⃣ 請纓戰功高，但傷亡、負傷、殉國風險都大。負傷下一戰戰力下降、升遷順延。\n4️⃣ 升階要戰功＋長官關係（≥40），上將是極少數人走完的路。最後一關東北易幟是談判，吃軍階與關係。",
+  "排長，這樣打：\n\n1️⃣ 九場戰役全是格子兵推：你管 4 個單位，每回合 2 AP，移動、射擊疊壓制、擲彈、架槍警戒；按鍵上寫明消耗與射程，機制說明在戰場上方，走錯可回復上一步。升階後棋子代表的規模變大（班→排→營→團），數量不變；沒升階就以原規模打下一關。\n2️⃣ 傷亡真的扣兵，不自動補滿；營區日常可招募補員，但抓壯丁拉低素質與軍紀。軍紀低於25開戰會逃兵，素質低於30擲彈／砲擊命中大降。\n3️⃣ 請纓戰功高，但傷亡、負傷、殉國風險都大。負傷下一戰戰力下降、升遷順延；真殉國了，追晉一級授勳、入陣亡名錄。\n4️⃣ 升階要戰功＋長官關係（≥40），上將是極少數人走完的路。最後一關東北易幟是談判，吃軍階與關係。",
   [{t:"知道了，打汀泗橋！",primary:true}]);
  ltRender();
  const st=STAGES[Math.min(L.stage,STAGES.length-1)],c=LABEL_OFF[st.prov]||CENT[st.prov];
