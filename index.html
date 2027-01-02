@@ -264,7 +264,7 @@ body.lt main{padding-bottom:calc(116px + env(safe-area-inset-bottom))}
 <div class="muted" style="margin-top:8px">進度自動存在這個瀏覽器。地圖為真實省份邊界，依 1926 年省制標示（直隸、綏遠、察哈爾、熱河）。</div></section>
 </div>
 </main>
-<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v13.4 參謀制 · 少尉格子戰場（九場戰役全格子兵推＋東北易幟談判／抽象比例尺／指令到位率摩擦） · 30 回合</footer>
+<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v13.5 參謀制 · 少尉格子戰場（九場戰役全格子兵推＋東北易幟談判／抽象比例尺／指令到位率摩擦） · 30 回合</footer>
 <nav id="dock"></nav>
 <div id="toast"></div>
 <div class="promoFx" id="promoFx"></div><div class="overlay" id="modal"><div class="sheet"><h2 id="m-title"></h2><p id="m-body"></p><div class="btns" id="m-btns"></div></div></div>
@@ -3390,7 +3390,7 @@ function tacCfg(){return TAC_CFG[Math.min(L.stage,TAC_CFG.length-1)]}
    指揮官管下一級：排長管班、副連長／連長管排、副營長／營長管連、副旅長／旅長管團、軍團指揮官管旅、二級上將管師 */
 const TAC_WORD=["班","排","排","連","連","團","團","旅","師"]; /* 少尉..上將：你管的下一級 */
 const TAC_ALLY_WORD=["排","連","連","營","營","旅","旅","軍團","集團軍"]; /* v13.2 友軍同職級（使用者定案：營長合作對象是友軍營、不是友軍連）：友軍棋=與你同級的友軍整支部隊（排長配友軍排、營長配友軍營、旅長配友軍旅），血量約你一個下級單位的4倍（整營縱深）；火力仍是協同射擊（命中-10、壓制x0.7、逼近2格才開火），主力在左翼牽制、與你協同的是其前衛火力，不因血厚就變免費清障 */
-const TAC_MG=["輕機槍組","重機槍班","機槍排","機槍連","機槍連","砲兵營","砲兵營","砲兵團","砲兵旅"];
+const TAC_MG=["輕機槍組","機槍排","機槍排","機槍連","機槍連","機槍營","機槍營","砲兵團","砲兵旅"]; /* v13.5 歷史兼平衡:支援單位與下級步兵同級(連長配營部配屬機槍排、營長直屬機槍連、旅長機槍營、軍團砲兵團),人數七五折;舊重機槍班22人班級名實不符且連長本無重機槍班 */
 const TAC_SCALE=["1格≈10公尺 · 1棋=1班（約10人）","1格≈30公尺 · 1棋=1排","1格≈30公尺 · 1棋=1排","1格≈60公尺 · 1棋=1連","1格≈60公尺 · 1棋=1連","1格≈300公尺 · 1棋=1團","1格≈300公尺 · 1棋=1團","1格≈600公尺 · 1棋=1旅","1格≈1公里 · 1棋=1師"];
 function tacWord(){return TAC_WORD[clamp(L.rank,0,8)]}
 function tacAllyWord(){return TAC_ALLY_WORD[clamp(L.rank,0,8)]}
@@ -3774,7 +3774,7 @@ function tacFinish(win,hqDead,reason){
    護翼代價=放棄約9.7/回合期望壓制換警戒攔截。同職級只能請求協同不能命令：協攻每回合判定，失敗不退回牽制輸出。） ===== */
 const TAC_ALLY_STANCE={pin:{t:"🪽 左翼牽制",d:"照原目標推進、打最近敵（命中-10、壓制×0.7、逼近2格開火），執行100%，穩健吃滿輸出"},
  focus:{t:"🎯 協攻機槍",d:"請求集火敵重武器（命中-15、壓制×0.6），失敗本回合不開火，連續失敗2回合第3回合必成"},
- guard:{t:"🛡️ 護翼守旗",d:"守次命令格／本部側翼2格內警戒攔截，不主動推進開火，執行100%，放棄正面火力換次命令安全"}};
+ guard:{t:"🛡️ 護翼守旗",d:"主動前往次命令格旁守旗警戒（不插旗、擋回佔），無次命令守本部側翼；不主動開火，執行100%"}};
 function tacAllyInit(){const t=L.tac;if(!t)return "pin";
  if(!TAC_ALLY_STANCE[t.allyStance])t.allyStance="pin"; /* 舊存檔預設左翼牽制 */
  if(t.allyStanceSet==null)t.allyStanceSet=t.turn>1;
@@ -3801,13 +3801,24 @@ function tacAllyYield(){const t=L.tac;if(!t)return "";
  if(!opts.length)return ""; /* 找不到空格原地不動 */
  ally.x=opts[0][0];ally.y=opts[0][1];ally.ow=false;
  return "↪️ "+ally.name+" 自動讓位一格，不擋★本部奪格路線。"}
-function tacAllyStep(ally,goal,msgs){ /* 朝goal走一格:避勝利/封堵格,通道格加罰分,吃警戒 */
- const opts=[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>[ally.x+dx,ally.y+dy])
-  .filter(([x,y])=>x>=0&&x<6&&y>=0&&y<8&&tacPass(x,y)&&!tacKeyCell(x,y))
-  .sort((a,b)=>((Math.abs(a[0]-goal.x)+Math.abs(a[1]-goal.y))+(tacAllyCorridor(a[0],a[1])?1.5:0)-(tacTerr(a[0],a[1])==="T"?0.3:0))
-              -((Math.abs(b[0]-goal.x)+Math.abs(b[1]-goal.y))+(tacAllyCorridor(b[0],b[1])?1.5:0)-(tacTerr(b[0],b[1])==="T"?0.3:0)));
- if(!opts.length)return false;
- ally.x=opts[0][0];ally.y=opts[0][1];ally.ow=false;
+function tacAllyStep(ally,goal,msgs){ /* v13.5 BFS繞路:避勝利/封堵格與佔據格,通道格加成本,被自軍堵住會繞、不原地打轉 */
+ const key=(x,y)=>x+","+y,dist={[key(ally.x,ally.y)]:0},prev={},q=[[ally.x,ally.y]];
+ while(q.length){q.sort((a,b)=>dist[key(a[0],a[1])]-dist[key(b[0],b[1])]);const [x,y]=q.shift();
+  if(x===goal.x&&y===goal.y)break;
+  for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;
+   if(nx<0||nx>=6||ny<0||ny>=8||tacTerr(nx,ny)==="~"||tacKeyCell(nx,ny))continue;
+   const occ=tacAt(nx,ny);if(occ&&occ.id!==ally.id)continue;
+   const c=dist[key(x,y)]+1+(tacAllyCorridor(nx,ny)?1.5:0)-(tacTerr(nx,ny)==="T"?0.3:0);
+   if(dist[key(nx,ny)]===undefined||c<dist[key(nx,ny)]){dist[key(nx,ny)]=c;prev[key(nx,ny)]=[x,y];q.push([nx,ny])}}}
+ let cur=[goal.x,goal.y];
+ if(dist[key(cur[0],cur[1])]===undefined){ /* 目標格被佔/不可達:改朝目標相鄰空格 */
+  const adj=[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>[goal.x+dx,goal.y+dy])
+   .filter(([x,y])=>x>=0&&x<6&&y>=0&&y<8&&dist[key(x,y)]!==undefined)
+   .sort((a,b)=>dist[key(a[0],a[1])]-dist[key(b[0],b[1])]);
+  if(!adj.length)return false;cur=adj[0]}
+ if(cur[0]===ally.x&&cur[1]===ally.y)return false;
+ while(prev[key(cur[0],cur[1])]&&!(prev[key(cur[0],cur[1])][0]===ally.x&&prev[key(cur[0],cur[1])][1]===ally.y))cur=prev[key(cur[0],cur[1])];
+ ally.x=cur[0];ally.y=cur[1];ally.ow=false;
  const fm=tacSyncSubFlag();if(fm)msgs.push(fm);
  const owTxt=tacOverwatch(ally);if(owTxt)msgs.push("警戒射擊！"+owTxt);
  return true}
@@ -3829,10 +3840,10 @@ function tacAllyTurn(){const t=L.tac,msgs=[],ally=tacU("a0");
  if(stance==="guard"){
   const sub=tacSubCell(),hq=tacU("p0"),goal=sub||{x:hq.x,y:hq.y};
   let guard=0;
-  while(ap>0&&(tacDist(ally,goal)>2||tacKeyCell(ally.x,ally.y))&&guard++<4){
+  while(ap>0&&(tacDist(ally,goal)>(sub?1:2)||tacKeyCell(ally.x,ally.y))&&guard++<4){ /* v13.5 護翼前往次命令格旁距≤1守旗,不插旗擋回佔;無次命令守本部距≤2 */
    if(!tacAllyStep(ally,goal,msgs))break;ap--;if(ally.hp<=0)break}
   if(ally.hp>0){ally.ow=ally.sup<80&&tacTerr(ally.x,ally.y)!=="f";
-   msgs.push("🛡️ "+ally.name+" 護翼守旗：守在"+(sub?"次命令格":"★本部")+"側翼警戒（射界3格，敵移動攔截），不主動推進開火。")}
+   msgs.push("🛡️ "+ally.name+" 護翼守旗："+(sub?(tacDist(ally,sub)<=1?"已抵次命令格旁守旗警戒（不插旗，擋敵回佔；射界3格攔截）":"正前往次命令格守旗（距旗格 "+tacDist(ally,sub)+" 格）"):"守在★本部側翼警戒（射界3格，敵移動攔截）")+"，不主動推進開火。")}
  }else if(stance==="focus"){
   const rate=tacAllyReqRate(),pity=t.allyFailStreak>=2;
   const ok=pity||Math.random()*100<rate;
@@ -3852,6 +3863,7 @@ function tacAllyTurn(){const t=L.tac,msgs=[],ally=tacU("a0");
      else msgs.push(tacShoot(ally,tgt,{allyFocus:true}));
      ap=0;break}
     if(!tacAllyStep(ally,tgt,msgs))break;ap--;if(ally.hp<=0)break}
+   if(ally.hp>0&&tgt&&tgt.hp>0&&tacDist(ally,tgt)>2&&!noFire)msgs.push("🎯 "+ally.name+" 照辦但射程不足（距"+tgt.name+" "+tacDist(ally,tgt)+" 格，須逼近2格才開火），先推進、未開火。");
   }
  }else{ /* pin 左翼牽制:現行行為,移動避通道/關鍵格 */
   const goal={x:(cfg.allyGoal||[0,2])[0],y:(cfg.allyGoal||[0,2])[1]};let guard=0;
@@ -3864,7 +3876,13 @@ function tacAllyTurn(){const t=L.tac,msgs=[],ally=tacU("a0");
      msgs.push("↪️ 一般改令傳令未到："+ally.name+" 本回合只警戒、不開火。")}
     else msgs.push(tacShoot(ally,f));
     ap=0;break}
-   if(!tacAllyStep(ally,goal,msgs))break;ap--;if(ally.hp<=0)break}
+   const _before={x:ally.x,y:ally.y};
+   if(!tacAllyStep(ally,goal,msgs)||(ally.x===_before.x&&ally.y===_before.y)){
+    /* v13.5 左翼被堵死不閒置:就地打射程內最近敵,無敵在射程就警戒 */
+    if(!noFire&&tacDist(ally,f)<=tacRange(ally)){msgs.push("🪽 "+ally.name+" 左翼推進受阻，就地牽制射擊最近敵。");msgs.push(tacShoot(ally,f))}
+    else{ally.ow=ally.sup<80&&tacTerr(ally.x,ally.y)!=="f";msgs.push("🪽 "+ally.name+" 左翼推進受阻（路徑被堵），原地警戒牽制。")}
+    ap=0;break}
+   ap--;if(ally.hp<=0)break}
  }
  if(ally.hp>0)ally.sup=clamp(ally.sup-tacSupDecay(ally),0,100);
  return msgs}
@@ -4043,7 +4061,7 @@ function ltTacDetail(st,rk,next){
  if(t.supervise==null)t.supervise=tacSuperviseMax();
  t.units.forEach(u=>{if(u.side==="me"&&!u.fric){u.fric="ok";u.fricRate=tacOrderRate(u)}
   if(u.side==="foe"&&!u.fric){u.fric="ok";u.fricRate=tacEnemyOrderRate(u)}});
- {const _ally0=tacU("a0");if(_ally0){_ally0.name="友軍"+tacAllyWord();const _expAlly=Math.max(10,Math.round((t.troops0||L.troops)/3))*4;if(_ally0.max<_expAlly*0.6){const _r=_ally0.max?_ally0.hp/_ally0.max:1;_ally0.max=_expAlly;_ally0.hp=_ally0.hp>0?Math.max(1,Math.round(_expAlly*_r)):0}}} /* v13.2 舊存檔友軍改同職級口徑（友軍連→友軍營等）並放大血量至四倍，保留剩血比例 */
+ {const _p3=tacU("p3");if(_p3)_p3.name=tacMgName();const _ally0=tacU("a0");if(_ally0){_ally0.name="友軍"+tacAllyWord();const _expAlly=Math.max(10,Math.round((t.troops0||L.troops)/3))*4;if(_ally0.max<_expAlly*0.6){const _r=_ally0.max?_ally0.hp/_ally0.max:1;_ally0.max=_expAlly;_ally0.hp=_ally0.hp>0?Math.max(1,Math.round(_expAlly*_r)):0}}} /* v13.2 舊存檔友軍改同職級口徑（友軍連→友軍營等）並放大血量至四倍，保留剩血比例 */
  if(L.stage===0){const _e1=tacU("e1"),_e2=tacU("e2");if(_e1)_e1.name="西守軍班";if(_e2)_e2.name="東守軍班";
  if(!t.v){t.v=3;const _e0m=tacU("e0"),_e1m=tacU("e1"),_e2m=tacU("e2");
   if(_e0m.x===2&&_e0m.y===2){_e0m.x=2;_e0m.y=1}
@@ -4057,9 +4075,9 @@ function ltTacDetail(st,rk,next){
  doc+="<div class='ltobj'>🎯 <b>勝利條件</b>："+cfg.winDesc+
   "<br>目前："+_e0.name+" 血 "+Math.max(0,_e0.hp)+"/"+_e0.max+"、壓制 "+Math.round(_e0.sup)+(_e0.hp<=0?"（已殲滅）":_e0.sup>=80?"（已釘死、警戒取消）":"（未釘死，先射它疊壓制）")+(cfg.sub3?"；次命令「"+cfg.sub3+"」"+(tacSubCell()?(t.subFlag?"⚑已插旗（敵回佔拔旗，結算旗在才給分）":"☆未插旗（站上次命令格插旗）"):t.subDone?"已達成 ✓":"未達成"):"")+"；期限剩 "+Math.max(0,cfg.turnLimit+1-t.turn)+" 回合（含本回合）。走錯可按「↩ 回復上一步」（只退沒開火的移動；開火、結束回合後不能退，本回合到位判定回合開始已鎖定、不能回復重擲）。</div>";
  doc+="<div class='ltobj'>📡 <b>指令到位率</b>：1926 年沒無線電、靠傳令兵。官越大規模越大、越指揮不動——你現為"+rk.r+rk.post+"，基礎到位率 <b>"+TAC_ORDER_BASE[clamp(L.rank,0,8)]+"%</b>（少尉100→上將55）。★本部是傳令中樞：離本部1格+18、2格+10、3格+3、5格以上-12；軍紀/素質越高越聽令（現軍紀"+Math.round(L.discipline)+"、素質"+Math.round(L.quality)+"），單位被壓制、離道路越遠越難傳令。每回合開始先判定並標在棋子上：<b>🐌延遲</b>只剩1 AP、<b>🛡️保守</b>不能"+tacGrenName()+"／不能踏勝利格、<b>🔥冒進</b>自行前進一格搶功。把★本部壓前可拉高到位率，但本部被殲滅可能陣亡；躲後方安全、前線常延遲。督戰／急令額度隨軍階（少尉0、中尉至少校1、中校至少將2、中將以上3；你現階每場 <b>"+tacSuperviseMax()+" 次</b>，剩 "+t.supervise+" 次），指定單位本回合強制到位（延遲只還扣掉的1AP，已開火不能再行動）。冒進衝完不扣AP、搶攻命中+10但吃警戒，無路降級保守；保守仍可進掩體射擊／架槍。<b>敵軍同吃到位率</b>（平衡）：同一基礎率，敵機槍指揮所是傳令中樞（本身100%，對稱你的★本部），距指揮所越遠、被壓制越重越容易不到位；敵<b>延遲</b>只剩1 AP（封堵也一樣）、<b>保守</b>不封堵不推進只原地射擊／警戒、<b>冒進</b>向封堵格搶前一格吃警戒。敵判定同樣回合開始鎖定並標在棋子上，看準敵延遲／保守的回合推進。</div>";
- doc+="<div class='ltobj'>📖 <b>機制說明</b>：每單位每回合 <b>2 AP</b>（被釘死或傳令延遲只剩 1 AP）。<b>壓制</b>0–100：≥40 輕壓（命中-12）、≥80 釘死（命中-25、只剩1 AP、警戒取消）；壓制≥40後新疊壓制打七五折（防雪球）；每回合結束自然降10＋壓制15%（壓得越重降越快）；整補耗1 AP降60。<b>士氣</b>（戰場即時、與長期軍紀分開，棋盤上方看得到）：開戰雙方100，任一單位全滅該方-20（友軍全滅我方-10）、殘部壓制+8，殲滅敵單位我方+10；≤80低迷命中／到位率-6、≤60動搖-12、≤40崩潰邊緣-18，敵我同吃——所以保住殘血單位、集火先殲一敵都有士氣收益。<b>警戒</b>：架槍後敵軍在3格射界內移動會被自動攔截射擊，只打敵軍、不打友軍，移動或被釘死即取消；同一次移動只由最威脅的一單位攔截一次（機槍優先，其他警戒保留），同單位一輪最多被攔截一次；攔截是倉促射擊（命中-20、傷害六成、壓制七折），威懾主要靠壓制、不是一發打殘，推進仍要先壓制守軍；守軍逼近時會上封堵格阻攔推進。<b>射程</b>：步兵3格、機槍／砲兵4格，站高地+1格（曼哈頓距離，斜向也算格數）；按「射擊」後橘框=射程內格子、紅框敵軍=可打（標距離）、灰色敵軍=射程外。"+tacGrenName()+"只能打上下左右相鄰1格（斜向不算），無視掩體，敵未被壓制會反擊；素質&lt;30 無法使用。<b>地形</b>（快慢／掩護／視野取捨，點單位狀態欄會寫所在格效果）：<b>道路</b>全程走道路移動+1格（3格急行軍）、傳令+5，但暴露受傷+15%受壓制+20%（橋面+25%）；<b>平地</b>空曠受壓制+15%，別在這裡對射；<b>掩體</b>被打命中-18、受傷-40%、受壓制-30%，是扛機槍的交戰點；<b>高地</b>命中+10、射程+1、對外壓制+20%、守高地受壓制-15%，但進高地移動即停；<b>碉堡工事</b>被打命中-15、受傷-50%、受壓制-35%，擲彈／迫擊砲無視；<b>河</b>不可過（不擋射擊，可隔河壓制）；<b>淺灘</b>可涉水繞側翼，進淺灘移動即停、暴露受傷+15%受壓制+25%、不能架槍"+(cfg.supplyCell?"、站上金框補給目標插旗後首次敵全體壓制+35、旗在敵壓制衰減變慢，敵回佔拔旗恢復":"")+"。血條=兵力，血條下4px橘條=壓制（刻度40/80）；壓制≥40棋子右上角才掛數字角標、邊框轉橘，≥80角標與邊框轉紅脈動（釘死）。看不懂就點該單位——棋盤下方狀態欄會白話寫壓制幾分、現在有什麼影響、怎麼自救。★本部被殲滅可能陣亡。<b>奪取判定</b>：★勝利格與⛔封堵格都須★本部親自站上才算奪取，子單位／友軍先站上只是搶佔陣地、要讓位給本部插旗；敵軍全滅是唯一例外（直接獲勝）。次命令佔格是<b>插旗制</b>：我軍四單位之一站上☆次命令格即插旗（格上⚑已插旗綠框），人離開旗仍在、結算時旗在才給次命令分；敵方本地守軍會回佔該格拔旗，次命令與斷補給一併失效（補給恢復），所以要留人守旗、先殲滅／釘死守軍，或插旗同回合結束主命令。首次插旗斷補給衝擊敵全體壓制+35只給一次，拔旗重插只恢復斷補給、不重複+35（防刷）。友軍站上不插旗，但可站在旗格擋回佔。<b>友軍方針</b>（同職級只能請求協同、不能命令，棋盤下方選）：<b>🪽左翼牽制</b>照原目標推進打最近敵（命中-10、壓制×0.7、逼近2格開火，執行100%）；<b>🎯協攻機槍</b>每回合請求判定（基礎65%，該關長官關係≥60加15、&lt;40減15，少將以上加10，上限90%），成功集火敵重武器（命中-15、壓制×0.6），失敗本回合只移動／警戒不開火、連續失敗2回合第3回合必成，結果寫在交火紀錄；<b>🛡️護翼守旗</b>守次命令格／本部側翼2格內警戒攔截，不主動推進開火。開戰前（第1回合）免費選方針；中途一般改令免費一次、當回合友軍不開火，急令改向扣1次督戰立刻生效照常開火。友軍自動讓位不擋本部奪格路線、不站勝利／封堵格；子單位冒進也不會站上勝利／封堵格堵本部。</div>";
+ doc+="<div class='ltobj'>📖 <b>機制說明</b>：每單位每回合 <b>2 AP</b>（被釘死或傳令延遲只剩 1 AP）。<b>壓制</b>0–100：≥40 輕壓（命中-12）、≥80 釘死（命中-25、只剩1 AP、警戒取消）；壓制≥40後新疊壓制打七五折（防雪球）；每回合結束自然降10＋壓制15%（壓得越重降越快）；整補耗1 AP降60。<b>士氣</b>（戰場即時、與長期軍紀分開，棋盤上方看得到）：開戰雙方100，任一單位全滅該方-20（友軍全滅我方-10）、殘部壓制+8，殲滅敵單位我方+10；≤80低迷命中／到位率-6、≤60動搖-12、≤40崩潰邊緣-18，敵我同吃——所以保住殘血單位、集火先殲一敵都有士氣收益。<b>警戒</b>：架槍後敵軍在3格射界內移動會被自動攔截射擊，只打敵軍、不打友軍，移動或被釘死即取消；同一次移動只由最威脅的一單位攔截一次（機槍優先，其他警戒保留），同單位一輪最多被攔截一次；攔截是倉促射擊（命中-20、傷害六成、壓制七折），威懾主要靠壓制、不是一發打殘，推進仍要先壓制守軍；守軍逼近時會上封堵格阻攔推進。<b>射程</b>：步兵3格、機槍／砲兵4格，站高地+1格（曼哈頓距離，斜向也算格數）；按「射擊」後橘框=射程內格子、紅框敵軍=可打（標距離）、灰色敵軍=射程外。"+tacGrenName()+"只能打上下左右相鄰1格（斜向不算），無視掩體，敵未被壓制會反擊；素質&lt;30 無法使用。<b>地形</b>（快慢／掩護／視野取捨，點單位狀態欄會寫所在格效果）：<b>道路</b>全程走道路移動+1格（3格急行軍）、傳令+5，但暴露受傷+15%受壓制+20%（橋面+25%）；<b>平地</b>空曠受壓制+15%，別在這裡對射；<b>掩體</b>被打命中-18、受傷-40%、受壓制-30%，是扛機槍的交戰點；<b>高地</b>命中+10、射程+1、對外壓制+20%、守高地受壓制-15%，但進高地移動即停；<b>碉堡工事</b>被打命中-15、受傷-50%、受壓制-35%，擲彈／迫擊砲無視；<b>河</b>不可過（不擋射擊，可隔河壓制）；<b>淺灘</b>可涉水繞側翼，進淺灘移動即停、暴露受傷+15%受壓制+25%、不能架槍"+(cfg.supplyCell?"、站上金框補給目標插旗後首次敵全體壓制+35、旗在敵壓制衰減變慢，敵回佔拔旗恢復":"")+"。血條=兵力，血條下4px橘條=壓制（刻度40/80）；壓制≥40棋子右上角才掛數字角標、邊框轉橘，≥80角標與邊框轉紅脈動（釘死）。看不懂就點該單位——棋盤下方狀態欄會白話寫壓制幾分、現在有什麼影響、怎麼自救。★本部被殲滅可能陣亡。<b>奪取判定</b>：★勝利格與⛔封堵格都須★本部親自站上才算奪取，子單位／友軍先站上只是搶佔陣地、要讓位給本部插旗；敵軍全滅是唯一例外（直接獲勝）。次命令佔格是<b>插旗制</b>：我軍四單位之一站上☆次命令格即插旗（格上⚑已插旗綠框），人離開旗仍在、結算時旗在才給次命令分；敵方本地守軍會回佔該格拔旗，次命令與斷補給一併失效（補給恢復），所以要留人守旗、先殲滅／釘死守軍，或插旗同回合結束主命令。首次插旗斷補給衝擊敵全體壓制+35只給一次，拔旗重插只恢復斷補給、不重複+35（防刷）。友軍站上不插旗，但可站在旗格擋回佔。<b>友軍方針</b>（同職級只能請求協同、不能命令，棋盤下方選）：<b>🪽左翼牽制</b>照原目標推進打最近敵（命中-10、壓制×0.7、逼近2格開火，執行100%）；<b>🎯協攻機槍</b>每回合請求判定（基礎65%，該關長官關係≥60加15、&lt;40減15，少將以上加10，上限90%），成功集火敵重武器（命中-15、壓制×0.6），失敗本回合只移動／警戒不開火、連續失敗2回合第3回合必成，結果寫在交火紀錄；<b>🛡️護翼守旗</b>主動前往次命令格旁守旗警戒（不插旗、擋敵回佔），無次命令格才守本部側翼，不主動開火。左翼被堵會繞路或就地牽制射擊，不整場閒置。開戰前（第1回合）免費選方針；中途一般改令免費一次、當回合友軍不開火，急令改向扣1次督戰立刻生效照常開火。友軍自動讓位不擋本部奪格路線、不站勝利／封堵格；子單位冒進也不會站上勝利／封堵格堵本部。</div>";
  doc+="<div class='guide'>🔎 "+st.hint+"<br>🪽 友軍方針：開戰前在棋盤下方選牽制／協攻／護翼；中途免費改令一次（當回合不開火），急令扣督戰立刻生效。</div>";
- let html="<h2>"+cfg.title+"</h2><div class='ltobj'>🎯 <b>"+cfg.main+"</b>（第 "+Math.min(t.turn,cfg.turnLimit)+" / "+cfg.turnLimit+" 回合）<br>"+_e0.name+" 血 "+Math.max(0,_e0.hp)+"/"+_e0.max+"、壓制 "+Math.round(_e0.sup)+(_e0.hp<=0?"（已殲滅）":_e0.sup>=80?"（已釘死）":_e0.sup>=40?"（輕壓，未釘死）":"（未釘死）")+(cfg.sub3?"・"+cfg.sub3+(tacSubCell()?(t.subFlag?" ⚑已插旗":" ☆未插旗"):t.subDone?" ✓":" ✗"):"")+(t.supplyCut?"・📦斷補給生效中（⚑旗在，敵壓制衰減變慢；敵回佔拔旗即恢復）":"")+"<br>💔 士氣 我軍 <b>"+tacMorale("me")+"</b>（"+tacMoraleLab("me")+(tacMoralePen("me")?"，命中／到位-"+tacMoralePen("me"):"")+"）／敵軍 <b>"+tacMorale("foe")+"</b>（"+tacMoraleLab("foe")+(tacMoralePen("foe")?"，命中／到位-"+tacMoralePen("foe"):"")+"）——單位全滅該方士氣-20"+(cfg.exitHQ?"<br>勝利：★本部站上北門出口突圍，或死守滿"+cfg.turnLimit+"回合。":"<br>勝利兩路（都須★本部親自站上，子單位先站不結算；敵全滅例外）：①★本部站上★金框「"+(cfg.labels[cfg.objCell.x+","+cfg.objCell.y]||"勝利格")+"」 ②"+_e0.name+"釘死（壓制≥80）／殲滅後★本部站上⛔橘框「"+cfg.blockName+"」封堵格。☆藍虛框是次命令格，不決定勝負。")+"</div>"; /* v12.0 勝利判定兩路寫在棋盤上方,不必翻說明 */
+ let html="<h2>"+cfg.title+"</h2><div class='ltobj'>🎯 <b>"+cfg.main+"</b>（第 "+Math.min(t.turn,cfg.turnLimit)+" / "+cfg.turnLimit+" 回合）<br>"+_e0.name+" 血 "+Math.max(0,_e0.hp)+"/"+_e0.max+"、壓制 "+Math.round(_e0.sup)+(_e0.hp<=0?"（已殲滅）":_e0.sup>=80?"（已釘死）":_e0.sup>=40?"（輕壓，未釘死）":"（未釘死）")+(cfg.sub3?"・"+cfg.sub3+(tacSubCell()?(t.subFlag?" ⚑已插旗":" ☆未插旗"):t.subDone?" ✓":" ✗"):"")+(t.supplyCut?"・📦斷補給生效中（⚑旗在，敵壓制衰減變慢；敵回佔拔旗即恢復）":"")+"<br>🪖 開戰兵力 "+(t.troops0||L.troops).toLocaleString()+" / 編制 "+rk.troops.toLocaleString()+" 人；四單位血量合計 "+t.units.filter(u=>u.side==="me").reduce((a,u)=>a+Math.max(0,u.hp),0)+"/"+t.units.filter(u=>u.side==="me").reduce((a,u)=>a+u.max,0)+"（血量含★本部警衛+35%、支援單位七五折，與人數不同口徑，傷亡%＝損血/編制血量、傷亡人數＝開戰兵力×該%）<br>💔 士氣 我軍 <b>"+tacMorale("me")+"</b>（"+tacMoraleLab("me")+(tacMoralePen("me")?"，命中／到位-"+tacMoralePen("me"):"")+"）／敵軍 <b>"+tacMorale("foe")+"</b>（"+tacMoraleLab("foe")+(tacMoralePen("foe")?"，命中／到位-"+tacMoralePen("foe"):"")+"）——單位全滅該方士氣-20"+(cfg.exitHQ?"<br>勝利：★本部站上北門出口突圍，或死守滿"+cfg.turnLimit+"回合。":"<br>勝利兩路（都須★本部親自站上，子單位先站不結算；敵全滅例外）：①★本部站上★金框「"+(cfg.labels[cfg.objCell.x+","+cfg.objCell.y]||"勝利格")+"」 ②"+_e0.name+"釘死（壓制≥80）／殲滅後★本部站上⛔橘框「"+cfg.blockName+"」封堵格。☆藍虛框是次命令格，不決定勝負。")+"</div>"; /* v12.0 勝利判定兩路寫在棋盤上方,不必翻說明 */
  if(t.msg)html+="<div class='guide"+(t.fx?" fx":"")+"' style='margin-top:8px'>"+t.msg+"</div>";
  /* v10.9 已選單位狀態移到棋盤下方狀態欄（見 ltstatus），上方不再一行帶過 */
  /* 棋盤 6x8 */
@@ -4208,7 +4226,7 @@ function ltNegDetail(st,rk,next){
   head.innerHTML="<b>局部談判第 "+(L.negXiaoStep+1)+" / 2 輪｜"+round.title+"</b><br>"+round.desc+
    "<div style='margin-top:8px'>🧓 元老滿意度 <b>"+Math.round(L.negSat)+"</b> / 100（≥85 談成、65–84 進展、&lt;65 破裂）"+
    "<div style='height:10px;background:#333;border-radius:5px;overflow:hidden'><div style='height:100%;width:"+clamp(L.negSat,0,100)+"%;background:#4caf7d'></div></div>"+
-   (L.negXiaoCost?"已承諾代價：戰功 -"+L.negXiaoCost+"（結算時扣）":"")+"</div>";
+   (L.negXiaoCost?"已承諾代價：戰功 -"+L.negXiaoCost+"（"+(L.negXiaoCostNote||"")+"，結算時扣）":"")+"</div>";
   box.insertBefore(head,bb);
   round.opts.forEach(o=>{
    const btn=document.createElement("button");
@@ -4256,7 +4274,7 @@ function ltNegWei(id){
 function ltNegXiaoInit(){
  if(typeof L.negSat==="number")return;
  L.negSat=Math.round(clamp(30+(L.rank-3)*5+L.merit/10+L.rel["蔣中正"]*0.2,20,75));
- L.negXiaoStep=0;L.negXiaoCost=0;L.negXiaoHard=false;ltSave();
+ L.negXiaoStep=0;L.negXiaoCost=0;L.negXiaoHard=false;L.negXiaoCostNote="";ltSave();
 }
 function ltNegXiaoRounds(){
  return [
@@ -4273,7 +4291,7 @@ function ltNegXiaoRounds(){
 function ltNegXiao(id){
  const st=STAGES[L.stage],round=ltNegXiaoRounds()[clamp(L.negXiaoStep,0,1)],o=round.opts.find(x=>x.id===id);
  if(!o)return;
- L.negSat=clamp(L.negSat+o.ds,0,100);L.negXiaoCost+=o.cost;if(o.hard)L.negXiaoHard=true;
+ L.negSat=clamp(L.negSat+o.ds,0,100);L.negXiaoCost+=o.cost;if(o.cost)L.negXiaoCostNote=(L.negXiaoCostNote?L.negXiaoCostNote+"＋":"")+o.t.replace(/^\S+ /,"")+" -"+o.cost;if(o.hard)L.negXiaoHard=true;
  let note="";
  if(o.risk&&Math.random()<o.risk){L.negSat=clamp(L.negSat-o.backlash,0,100);note="元老當場反彈：滿意度 -"+o.backlash+"。";}
  log("局部談判第 "+(L.negXiaoStep+1)+" 輪「"+o.t.replace(/^\S+ /,"")+"」：元老滿意度 "+Math.round(L.negSat)+"。"+note,"",st.date);
@@ -4289,7 +4307,7 @@ function ltNegXiao(id){
  const net=Math.max(0,gross-L.negXiaoCost);
  L.negResult=result;L.merit+=net;
  L.rel["蔣中正"]=clamp(L.rel["蔣中正"]+(result==="局部談成"?5:result==="局部進展"?2:-3),0,100);
- msg+="\n元老滿意度 "+sat+"。戰功毛額 "+gross+(L.negXiaoCost?"－代價 "+L.negXiaoCost:"")+"＝淨 +"+net+"。";
+ msg+="\n元老滿意度 "+sat+"。戰功毛額 "+gross+(L.negXiaoCost?"－代價 "+L.negXiaoCost+"（"+(L.negXiaoCostNote||"承諾代價")+"）":"（無代價）")+"＝淨 +"+net+"。";
  const promoMsg=ltPromote(st,"蔣中正",false);
  ltRecordHist({kind:"neg",name:st.name,date:st.date,win:result==="局部談成",label:result,gain:net,rankBefore:rankBefore,rankAfter:L.rank});
  log("東北易幟・校官局部談判"+result+"："+msg,result==="局部破裂"?"bad":"good",st.date);
