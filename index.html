@@ -264,7 +264,7 @@ body.lt main{padding-bottom:calc(116px + env(safe-area-inset-bottom))}
 <div class="muted" style="margin-top:8px">進度自動存在這個瀏覽器。地圖為真實省份邊界，依 1926 年省制標示（直隸、綏遠、察哈爾、熱河）。</div></section>
 </div>
 </main>
-<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v12.8 參謀制 · 少尉格子戰場（九場戰役全格子兵推＋東北易幟談判／抽象比例尺／指令到位率摩擦） · 30 回合</footer>
+<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v12.9 參謀制 · 少尉格子戰場（九場戰役全格子兵推＋東北易幟談判／抽象比例尺／指令到位率摩擦） · 30 回合</footer>
 <nav id="dock"></nav>
 <div id="toast"></div>
 <div class="promoFx" id="promoFx"></div><div class="overlay" id="modal"><div class="sheet"><h2 id="m-title"></h2><p id="m-body"></p><div class="btns" id="m-btns"></div></div></div>
@@ -321,10 +321,10 @@ body.lt main{padding-bottom:calc(116px + env(safe-area-inset-bottom))}
 <h3>⭐ 少尉從軍模式</h3>
 <ul>
 <li>你是黃埔軍官，從少尉排長打 9 場歷史戰役＋1 場東北易幟談判。九場戰役全是 6×8 格子兵推（汀泗橋→京津）：你親手管 4 個單位移動、射擊疊壓制、擲彈／迫擊砲／砲火覆蓋、架槍警戒，聽長官主／次命令打；升階只放大比例尺（班→排→連→團→旅→師；副營長／營長同管連、副旅長／旅長同管團），棋子數不變，沒升階就以原規模打下一關。按鍵上寫明 AP 消耗、射程與效果，走錯可回復上一步。官越大指令到位率越低（少尉100%→上將55%，★本部距離、軍紀、壓制都會影響；敵軍同吃到位率，以敵機槍指揮所為中樞），失敗分延遲／保守／冒進，督戰額度隨軍階（少尉0、中尉至少校1、中校至少將2、中將以上3）強制到位；到位判定回合開始鎖定，回復上一步不能重擲。最後一關東北易幟談判分級：尉官只能當軍使傳話、校官只能談局部接收與編制細節、少將以上才能正式談判簽署易幟。</li>
-<li>傷亡真的扣兵、不自動補滿，升階也只補六成編制差額；營區日常可招募補員，但一次最多補編制 30%、不能瞬間補滿，抓壯丁新兵素質以 24 計稀釋全軍、軍紀 -6；部隊未滿編 70% 時敵軍規模不隨你縮小（以編制七成為下限），缺額不補是真的吃虧、連抓壯丁又會軍紀崩壞，要與訓練／整肅輪換。左翼友軍與你同級、會被敵軍集火（不再免疫），但協同射擊命中較低、壓制較弱，次命令友軍分要保住它七成五血量才拿滿 +2、剩四成以下不給分。軍紀&lt;25 開戰會陣前逃兵，素質&lt;30 擲彈／迫擊砲／砲火覆蓋命中大降。<b>士氣</b>是戰場即時狀態（與長期軍紀分開）：任一單位全滅，該方士氣-20（友軍全滅我方-10），殲滅敵單位我方士氣+10；士氣≤80 低迷（命中／到位率-6）、≤60 動搖（-12）、≤40 崩潰邊緣（-18），敵我同吃。營區日常另有訓練／整肅軍紀／休整養傷／同袍競爭／主動請纓（戰功×1.6，但傷亡、負傷、殉國風險大增）。</li>
+<li>傷亡真的扣兵、不自動補滿，升階也只補六成編制差額；營區日常可招募補員，但一次最多補編制 30%、不能瞬間補滿，抓壯丁新兵素質以 24 計稀釋全軍、軍紀 -6；部隊未滿編 70% 時敵軍規模不隨你縮小（以編制七成為下限），缺額不補是真的吃虧、連抓壯丁又會軍紀崩壞，要與訓練／整肅輪換。左翼友軍棋是同級友軍派來協同的下一級單位（一棋，人數與你一個下級單位同級）、會被敵軍集火（不再免疫），但協同射擊命中較低、壓制較弱，次命令友軍分要保住它七成五血量才拿滿 +2、剩四成以下不給分。軍紀&lt;25 開戰會陣前逃兵，素質&lt;30 擲彈／迫擊砲／砲火覆蓋命中大降。<b>士氣</b>是戰場即時狀態（與長期軍紀分開）：任一單位全滅，該方士氣-20（友軍全滅我方-10），殲滅敵單位我方士氣+10；士氣≤80 低迷（命中／到位率-6）、≤60 動搖（-12）、≤40 崩潰邊緣（-18），敵我同吃。營區日常另有訓練／整肅軍紀／休整養傷／同袍競爭／主動請纓（戰功×1.6，但傷亡、負傷、殉國風險大增）。</li>
 <li><b>地形取捨</b>：道路全程走可多走1格急行軍、傳令順暢，但停在路上／橋面最暴露（受傷與受壓制都加重）；平地空曠受壓制+15%；掩體減傷又減壓制，是跟機槍對射的交戰點；高地命中+10、射程+1、壓制更強，進高地移動即停；碉堡工事最硬，靠擲彈／迫擊砲無視工事打；河不可過但可隔河射擊，淺灘能涉水繞側翼，代價是走不遠、暴露、不能架槍。點單位，棋盤下方狀態欄會直接寫所在格地形效果，不用背表。</li>
 <li><b>名將圖鑑（結算）</b>：少將以上才留名——結算依你「怎麼贏的」（勝場、平均傷亡率、負傷、關鍵戰、清黨立場）對應 7 位歷史將軍模板（陳誠上將專屬、葉挺、白崇禧、薛岳、李宗仁、蔡廷鍇、何應欽），判定有明確優先序、不會撞模板；圖鑑進度獨立保存，重開新局不消失，結算頁會列已解鎖與未解鎖提示。少將以下為無名軍官，不入圖鑑。</li>
-<li>負傷下一戰戰力下降、升遷順延；單場傷亡率≥40% 或累計負傷≥3次又請纓／正面強攻戰敗，可能殉國；殉國者追晉一級（生前已是上將者追授一級上將）並依戰功追授勳章（青天白日／寶鼎／雲麾／北伐紀念章，請纓殉國勳等升一級），名字入陣亡名錄。次命令分級給分（友軍存活血量、傷亡率、次命令接近程度都有部分分，不必全拿才有分，但中將以上仍要打得漂亮）。升階要戰功＋該關長官關係≥40，關係不夠只記功不升階；正常通關多落在上校～少將，上將是隱藏結局。最後東北易幟談判分級：尉官軍使傳話（只傳口信、記錄態度）、校官談局部（接收安排、編制細節，談不成易幟本身）、少將以上正式兩段談判簽署易幟，再吃戰功與蔣中正關係。</li>
+<li>負傷下一戰戰力下降、升遷順延；單場傷亡率≥40% 或累計負傷≥3次又請纓／正面強攻戰敗，可能殉國；殉國者追晉一級（生前已是上將者追授一級上將）並依戰功追授勳章（青天白日／寶鼎／雲麾／北伐紀念章，請纓殉國勳等升一級），名字入陣亡名錄。次命令分級給分（友軍存活血量、傷亡率、次命令接近程度都有部分分，不必全拿才有分，但中將以上仍要打得漂亮）。升階要戰功＋該關長官關係≥40，關係不夠只記功不升階；正常通關多落在上校～少將，上將是隱藏結局。最後東北易幟談判分級：尉官軍使傳話（只傳口信、記錄態度）、校官談局部（接收安排、編制細節，談不成易幟本身）、少將以上正式三輪談判簽署易幟：易幟意願（≥70成功、≥85大成功）與日方警戒（≥100破局）雙條拉鋸，前九關的軍階、戰功、蔣中正關係決定起點與可用籌碼，讓步與軍械承諾要扣戰功。</li>
 </ul>
 <h3>🤖 AI 層（選用，玩家自備 Key）</h3>
 <ul>
@@ -3098,7 +3098,7 @@ function ltNew(){
  L={stage:0,merit:0,rank:0,wounds:0,wins:0,losses:0,over:false,purgeDone:false,phase:"fight",
     quality:50,discipline:50,rival:Math.round(rnd(35,65)),purgeChoice:"",
     troops:RANKS[0].troops,totalCas:0,battleCas:0,totalFled:0,wounded:false,promoDelay:false,dead:false,posthumous:null,
-    negStep:0,negScore:0,negChoice:"",negResult:"",history:[], /* v11.5 逐場軍旅史，結算列出 */
+    negStep:0,negScore:0,negChoice:"",negResult:"",negWill:null,negAlert:null,negCost:0,negConc:0,negCapGreat:false,history:[], /* v12.9 談判雙條:易幟意願/日方警戒 */ /* v11.5 逐場軍旅史，結算列出 */
     stageMods:STAGES.map(()=>Math.round(rnd(-7,8))),
     rel:{"何應欽":50,"白崇禧":50,"李宗仁":50,"葉挺":60,"蔣中正":50,"陳銘樞":50}};
  $("log").innerHTML="";
@@ -3117,6 +3117,11 @@ function ltLoad(){try{const d=JSON.parse(localStorage.getItem(LT_KEY));
  if(d.posthumous===undefined)d.posthumous=null; /* v10.4 殉國追晉授勳，舊殉國存檔結算時補算 */
  if(typeof d.negStep!=="number")d.negStep=0;
  if(typeof d.negScore!=="number")d.negScore=0;
+ if(typeof d.negWill!=="number"){d.negWill=null;d.negStep=0;d.negCost=0;d.negConc=0;d.negCapGreat=false} /* v12.9 舊版兩段談判存檔:未結算不扣分,重進三輪雙條 */
+ if(typeof d.negAlert!=="number")d.negAlert=null;
+ if(typeof d.negCost!=="number")d.negCost=0;
+ if(typeof d.negConc!=="number")d.negConc=0;
+ if(d.negCapGreat==null)d.negCapGreat=false;
  if(d.negChoice==null)d.negChoice="";
  if(d.negResult==null)d.negResult="";
  if(!Array.isArray(d.history))d.history=[]; /* v11.5 舊存檔無逐場紀錄，之後場次開始記 */
@@ -3376,7 +3381,7 @@ function tacCfg(){return TAC_CFG[Math.min(L.stage,TAC_CFG.length-1)]}
 /* v11.3 軍階編制照參考表：少尉排長／中尉副連長／上尉連長／少校副營長／中校營長／上校副旅長／少將旅長／中將軍團指揮官／上將二級上將（一級上將非戰時不設，僅追晉）。
    指揮官管下一級：排長管班、副連長／連長管排、副營長／營長管連、副旅長／旅長管團、軍團指揮官管旅、二級上將管師 */
 const TAC_WORD=["班","排","排","連","連","團","團","旅","師"]; /* 少尉..上將：你管的下一級 */
-const TAC_ALLY_WORD=["排","連","連","營","營","旅","旅","軍團","軍"]; /* v11.1 友軍與你同級：排長對友軍排、連長對友軍連、副營長／營長對友軍營、副旅長／旅長對友軍旅、軍團指揮官對友軍軍團 */
+const TAC_ALLY_WORD=TAC_WORD; /* v12.9 編制修正：友軍棋是同級友軍派來協同的下一級單位（一棋），人數與你一個下級單位同級——舊版標「友軍旅」卻只有一個團的人數（京津實測被抓），其他關同錯；改標友軍班/排/連/團/旅/師，與二、三單位同口徑，砲兵營等支援單位本就較小 */
 const TAC_MG=["輕機槍組","重機槍班","機槍排","機槍連","機槍連","砲兵營","砲兵營","砲兵團","砲兵旅"];
 const TAC_SCALE=["1格≈10公尺 · 1棋=1班（約10人）","1格≈30公尺 · 1棋=1排","1格≈30公尺 · 1棋=1排","1格≈60公尺 · 1棋=1連","1格≈60公尺 · 1棋=1連","1格≈300公尺 · 1棋=1團","1格≈300公尺 · 1棋=1團","1格≈600公尺 · 1棋=1旅","1格≈1公里 · 1棋=1師"];
 function tacWord(){return TAC_WORD[clamp(L.rank,0,8)]}
@@ -3865,7 +3870,7 @@ function ltTacDetail(st,rk,next){
  if(t.supervise==null)t.supervise=tacSuperviseMax();
  t.units.forEach(u=>{if(u.side==="me"&&!u.fric){u.fric="ok";u.fricRate=tacOrderRate(u)}
   if(u.side==="foe"&&!u.fric){u.fric="ok";u.fricRate=tacEnemyOrderRate(u)}});
- {const _ally0=tacU("a0");if(_ally0)_ally0.name="友軍"+tacAllyWord();} /* v11.1 舊存檔友軍改與你同級 */
+ {const _ally0=tacU("a0");if(_ally0)_ally0.name="友軍"+tacAllyWord();} /* v12.9 舊存檔友軍改協同單位口徑（友軍旅→友軍團等） */
  if(L.stage===0){const _e1=tacU("e1"),_e2=tacU("e2");if(_e1)_e1.name="西守軍班";if(_e2)_e2.name="東守軍班";
  if(!t.v){t.v=3;const _e0m=tacU("e0"),_e1m=tacU("e1"),_e2m=tacU("e2");
   if(_e0m.x===2&&_e0m.y===2){_e0m.x=2;_e0m.y=1}
@@ -3943,7 +3948,7 @@ function ltTacDetail(st,rk,next){
  html+="<div id='lt-act'></div>";
  doc+="<div class='muted' style='margin-top:10px'>你現為 <b style='color:var(--gold)'>"+rk.r+" "+rk.post+"</b>，戰功 "+L.merit+"，蔣中正關係 "+L.rel["蔣中正"]+
   (next?"，距升"+next.r+"還差 "+Math.max(0,next.need-L.merit)+" 戰功。":"，已至軍階頂點。")+"</div>";
- doc+="<div class='muted' style='margin-top:8px'>棋子圖例：<b>交叉</b>＝步兵"+tacWord()+"　<b>箭頭</b>＝"+tacMgName()+"　<b>交叉＋金星</b>＝你的本部"+tacWord()+"（你管"+tacWord()+"，不是管自己那一級）。底色：綠＝我軍、藍＝友軍（與你同級）、紅＝敵軍。</div>";
+ doc+="<div class='muted' style='margin-top:8px'>棋子圖例：<b>交叉</b>＝步兵"+tacWord()+"　<b>箭頭</b>＝"+tacMgName()+"　<b>交叉＋金星</b>＝你的本部"+tacWord()+"（你管"+tacWord()+"，不是管自己那一級）。底色：綠＝我軍、藍＝友軍協同單位（同級友軍派來的一棋，與你下級單位同級）、紅＝敵軍。</div>";
  doc+=ltRelHTML();
  html+="<details id='lt-doc'"+(L.docOpen?" open":"")+"><summary>📖 任務說明・規則・長官關係</summary>"+doc+"</details>";
  box.innerHTML=html;
@@ -4002,42 +4007,26 @@ function ltNegDetail(st,rk,next){
    btn.onclick=()=>ltNegXiao(o.id);bb.appendChild(btn);});
   return;
  }
+ /* v12.9 談判三輪雙條（模擬:6種履歷全路徑枚舉+隨機2萬局/履歷）：舊兩段選一次就結束、戰功+30幾乎白送。
+    起點意願=22+(軍階-6)*5+戰功/關係修正(典型少將27、中將36),警戒起點50、每拖一輪+10(日方施壓)。
+    強硬+保留編制警戒衝破100日方介入破局,密談-25/英美-20可救;最佳淨戰功少將16(大成功靠讓步)、中將22(乾淨大成功),讓步/軍械都扣戰功,不再免費。 */
+ ltNegInit();
  const head=document.createElement("div");head.className="muted";head.style.marginTop="10px";
- if(L.negStep===0){
-  head.textContent="談判第一段：你以什麼姿態進瀋陽？";
-  box.insertBefore(head,bb);
-  const canDeal=true; /* v11.9 少將以上正式談判 */
-  const opts=[
-   {id:"pressure",t:"💢 硬性施壓",d:"限期易幟，否則兵戎相見。聲勢強，但日方可能介入翻臉",ok:true},
-   {id:"deal",t:"🤝 利益交換",d:"承諾保留東北軍編制與張學良地位（少將以上才有分量開這個條件）",ok:canDeal},
-   {id:"righteous",t:"📜 曉以大義",d:"以民族大義勸進（戰功≥120 才有分量，否則被元老敷衍）",ok:true},
-   {id:"lowkey",t:"🕊️ 低調聯絡",d:"只做聯絡紀錄，不求主導。最安全，戰功也最少",ok:true}
-  ];
-  opts.forEach(o=>{
-   const btn=document.createElement("button");
-   btn.innerHTML=o.t+"<br><span style='font-size:12px;color:var(--muted)'>"+o.d+(o.ok?"":"（資格不足，元老不會理你）")+"</span>";
-   btn.disabled=!o.ok;
-   btn.onclick=()=>ltNegotiate1(o.id);
-   bb.appendChild(btn);
-  });
- }else{
-  head.textContent="談判第二段：張作相、湯玉麟等元老反對，日方領事也放話施壓。你怎麼應對？";
-  box.insertBefore(head,bb);
-  const canAsk=L.rel["蔣中正"]>=60;
-  const opts=[
-   {id:"insist",t:"🧱 堅持到底",d:"不退讓，賭張學良本人想易幟",ok:true},
-   {id:"concede",t:"🎁 讓步保留編制",d:"東北軍全體保留、軍餉照發，換元老點頭",ok:true},
-   {id:"askboss",t:"📞 請總司令親自出面",d:"蔣中正親電張學良（須蔣中正關係≥60）",ok:canAsk}
-  ];
-  opts.forEach(o=>{
-   const btn=document.createElement("button");
-   btn.innerHTML=o.t+"<br><span style='font-size:12px;color:var(--muted)'>"+o.d+(o.ok?"":"（關係不足，總司令不會為你出面）")+"</span>";
-   btn.disabled=!o.ok;
-   btn.onclick=()=>ltNegotiate2(o.id);
-   bb.appendChild(btn);
-  });
- }
-
+ const rounds=ltNegRounds(),round=rounds[clamp(L.negStep,0,2)];
+ head.innerHTML="<b>談判第 "+(L.negStep+1)+" / 3 輪｜"+round.title+"</b><br>"+round.desc+
+  "<div style='margin-top:8px'>🕊️ 易幟意願 <b>"+Math.round(L.negWill)+"</b> / 100（≥70 成功、≥85 大成功）"+
+  "<div style='height:10px;background:#333;border-radius:5px;overflow:hidden'><div style='height:100%;width:"+clamp(L.negWill,0,100)+"%;background:#4caf7d'></div></div>"+
+  "⚠️ 日方警戒 <b>"+Math.round(L.negAlert)+"</b> / 100（≥100 日方介入破局；每拖一輪 +10）"+
+  "<div style='height:10px;background:#333;border-radius:5px;overflow:hidden'><div style='height:100%;width:"+clamp(L.negAlert,0,100)+"%;background:#d9534f'></div></div>"+
+  (L.negCost?"已承諾代價：戰功 -"+L.negCost+"（結算時扣）":"")+"</div>";
+ box.insertBefore(head,bb);
+ round.opts.forEach(o=>{
+  const btn=document.createElement("button");
+  btn.innerHTML=o.t+"<br><span style='font-size:12px;color:var(--muted)'>"+o.d+"<br>意願 "+(o.dw>=0?"+":"")+o.dw+" · 日警戒 "+(o.da>=0?"+":"")+o.da+(o.cost?" · 戰功 -"+o.cost:"")+(o.ok?"":"（"+o.why+"）")+"</span>";
+  btn.disabled=!o.ok;
+  btn.onclick=()=>ltNegotiate(o.id);
+  bb.appendChild(btn);
+ });
 }
 function ltNegWei(id){
  const st=STAGES[L.stage],rankBefore=L.rank;
@@ -4072,43 +4061,67 @@ function ltNegXiao(id){
  modal("🤝 局部談判"+result+" · 東北易幟",msg+promoMsg,[{t:"看結算",primary:true}]);
  ltAdvance(st);
 }
-function ltNegotiate1(id){
- const st=STAGES[L.stage];
- L.negChoice=id;L.negStep=1;
- let score=L.rank*6+L.merit/8+L.rel["蔣中正"]*0.3+L.quality*0.1+rnd(-8,8);
- if(id==="pressure")score+=10;
- else if(id==="deal")score+=14;
- else if(id==="righteous")score+=L.merit>=120?8:-6;
- L.negScore=score;
- const names={pressure:"硬性施壓",deal:"利益交換",righteous:"曉以大義",lowkey:"低調聯絡"};
- log("瀋陽談判：你以「"+names[id]+"」開場，張學良不置可否，元老們臉色各異。","",st.date);
+function ltNegInit(){
+ if(typeof L.negWill==="number"&&typeof L.negAlert==="number")return;
+ L.negWill=Math.round(22+(L.rank-6)*5+clamp((L.merit-120)/10,-5,10)+clamp((L.rel["蔣中正"]-50)/5,-6,8));
+ L.negAlert=50;L.negStep=0;L.negCost=0;L.negConc=0;L.negCapGreat=false;
+}
+function ltNegRounds(){
+ const canAuth=L.rank>=7||L.rel["蔣中正"]>=65;
+ return [
+  {title:"摸底開場",desc:"剛進瀋陽，張學良不置可否，張作相、湯玉麟等元老先看你夠不夠格。",opts:[
+   {id:"auth",t:"📜 出示總司令授權",d:"氣場壓住場子（須中將以上或蔣中正關係≥65）",dw:25,da:5,cost:0,conc:0,ok:canAuth,why:"軍階／關係不足，元老不買帳"},
+   {id:"righteous",t:"🕊️ 曉以大義",d:"以民族大義勸進"+(L.merit>=120?"（戰功≥120，說話有分量）":"（戰功未達120，分量較輕）"),dw:L.merit>=120?18:12,da:5,cost:0,conc:0,ok:true},
+   {id:"pressure",t:"💢 強硬施壓",d:"限期易幟，否則兵戎相見——元老怕了，日方也盯上了",dw:22,da:25,cost:0,conc:0,ok:true}]},
+  {title:"籌碼交換",desc:"張學良想換旗，元老怕丟地盤與軍權。這一輪每個選項都要付出代價。",opts:[
+   {id:"retain",t:"🎁 保留東北軍編制與自治",d:"元老點頭最快，但只是形式統一，結算戰功打折",dw:35,da:10,cost:8,conc:10,ok:true},
+   {id:"arms",t:"🪖 承諾軍械與邊防協防",d:"幫張學良壯膽、不刺激元老內鬥，代價是戰功",dw:25,da:-5,cost:8,conc:0,ok:true},
+   {id:"stall",t:"🤫 密談暫緩、對外放風不談",d:"先把日方警戒壓下來，意願會冷掉——救火專用",dw:-5,da:-25,cost:0,conc:0,ok:true}]},
+  {title:"臨門一腳",desc:"日方領事警告：若掛起青天白日旗，關東軍將採取行動。怎麼收尾？",opts:[
+   {id:"rush",t:"🏳️ 搶先通電換旗",d:"賭前面累積的意願直接結算（警戒≥85 會爆邊境衝突，戰功再扣8）",dw:0,da:0,cost:0,conc:0,ok:true},
+   {id:"west",t:"🌐 拉英美輿論壓日方",d:"穩妥收尾，但引外力進來，談不成「大成功」",dw:10,da:-20,cost:0,conc:0,capGreat:true,ok:true},
+   {id:"yield",t:"🤝 默許保留部分條件換簽字",d:"救火保通關，戰功再扣",dw:20,da:-10,cost:6,conc:8,ok:true}]}
+ ];
+}
+function ltNegotiate(id){
+ const st=STAGES[L.stage],round=ltNegRounds()[clamp(L.negStep,0,2)],o=round.opts.find(x=>x.id===id);
+ if(!o||!o.ok)return;
+ L.negChoice=id;L.negWill=clamp(L.negWill+o.dw,0,100);L.negAlert=clamp(L.negAlert+o.da,0,100);
+ L.negCost+=o.cost;L.negConc+=o.conc;if(o.capGreat)L.negCapGreat=true;
+ const names={auth:"出示授權",righteous:"曉以大義",pressure:"強硬施壓",retain:"保留編制自治",arms:"軍械邊防協防",stall:"密談暫緩",rush:"搶先通電換旗",west:"英美輿論壓日",yield:"默許保留條件"};
+ let note="";const roundNo=L.negStep+1;
+ if(L.negStep<2){L.negAlert=clamp(L.negAlert+10,0,100);note="拖了一輪，日方施壓，警戒 +10。";L.negStep++;}
+ log("瀋陽談判第 "+roundNo+" 輪「"+names[id]+"」：意願 "+Math.round(L.negWill)+"、日警戒 "+Math.round(L.negAlert)+"。"+note,"",st.date);
+ if(L.negAlert>=100){ltNegFinish(true);return}
+ if(L.negStep>=2&&(id==="rush"||id==="west"||id==="yield")){ltNegFinish(false);return}
  ltSave();ltRender();
 }
-function ltNegotiate2(id){
- const rankBefore=L.rank;
- const st=STAGES[L.stage];
- let score=L.negScore;
- if(id==="insist")score+=L.negChoice==="pressure"?2:6;
- else if(id==="concede")score+=8;
- else if(id==="askboss")score+=10;
- if(L.negChoice==="pressure"&&Math.random()<0.3)score-=12; /* 日方介入翻臉 */
- let gain=0,result="",msg="";
- if(score>=92){result="大成功";gain=30;L.wins++;
-  msg="張學良當場拍板：東北易幟，通電全國。你主導談判的消息傳回南京，總司令親自嘉獎。戰功 +30。";}
- else if(score>=80){result="成功";gain=20;L.wins++;
-  msg="幾番折衝，張學良同意易幟，元老們默認。你在談判桌上的表現，長官都看在眼裡。戰功 +20。";}
- else if(score>=66){result="僵持";gain=10;
-  msg="談判僵持數日，最後靠總司令與張學良直接通電才定案。你跑前跑後，沒有功勞也有苦勞。戰功 +10。";}
- else{result="破裂";gain=4;L.losses++;
-  msg="元老翻臉、日方施壓，你被請出瀋陽。易幟靠的是大勢與總司令親自交涉，與你無關。戰功 +4。";}
- L.negResult=result;L.merit+=gain;
- L.rel["蔣中正"]=clamp(L.rel["蔣中正"]+(result==="大成功"||result==="成功"?8:result==="僵持"?2:-4),0,100);
+function ltNegFinish(jpBroke){
+ const rankBefore=L.rank,st=STAGES[L.stage];
+ const will=Math.round(L.negWill),alert=Math.round(L.negAlert);
+ let gross=0,result="",msg="";
+ if(jpBroke){result="破裂";gross=0;
+  msg="日方警戒衝破上限，關東軍強硬介入，你被請出瀋陽。易幟只能延後，靠大勢與總司令親自交涉再定案——打完九關的軍階保留，這一關白談。";}
+ else if(will>=85&&alert<85&&L.negConc<=8&&!L.negCapGreat){result="大成功";gross=30;
+  msg="張學良當場拍板：東北易幟，通電全國。你主導談判的消息傳回南京，總司令親自嘉獎。";}
+ else if(will>=70){result=L.negConc>=10?"成功（形式統一）":"成功";gross=L.negConc>=10?14:20;
+  msg=L.negConc>=10?"元老們點頭了——編制與自治保留，青天白日旗掛上瀋陽。雖為形式統一，仍避免戰火。":"幾番折衝，張學良同意易幟，元老們默認。你在談判桌上的表現，長官都看在眼裡。";}
+ else if(will>=55){result="延後易幟";gross=10;
+  msg="意願還差一口氣，談判延後。最後靠總司令與張學良直接通電才定案——易幟是成了，但不是你談成的。";}
+ else{result="破裂";gross=0;
+  msg="元老翻臉，你被請出瀋陽。易幟靠的是大勢與總司令親自交涉，與你無關。";}
+ if(L.negChoice==="rush"&&alert>=85&&will>=70){gross=Math.max(0,gross-8);msg+="搶先換旗觸發邊境小衝突，戰功再扣 8。";}
+ const net=gross-L.negCost;
+ if(result==="大成功"||result.indexOf("成功")===0)L.wins++;else if(result==="破裂")L.losses++;
+ L.negResult=result;L.merit=Math.max(0,L.merit+net);
+ L.rel["蔣中正"]=clamp(L.rel["蔣中正"]+(result==="大成功"||result.indexOf("成功")===0?8:result==="延後易幟"?2:-4),0,100);
+ msg+="\n易幟意願 "+will+"、日方警戒 "+alert+"。戰功 "+gross+(L.negCost?"－承諾代價 "+L.negCost:"")+"＝淨 "+(net>=0?"+":"")+net+"。";
  const promoMsg=ltPromote(st,"蔣中正",false);
  if(promoMsg)msg+=promoMsg;
- ltRecordHist({kind:"neg",name:st.name,date:st.date,win:result==="大成功"||result==="成功",label:result,gain:gain,rankBefore:rankBefore,rankAfter:L.rank});
+ ltRecordHist({kind:"neg",name:st.name,date:st.date,win:result==="大成功"||result.indexOf("成功")===0,label:result,gain:net,rankBefore:rankBefore,rankAfter:L.rank});
  log("東北易幟談判"+result+"："+msg,result==="破裂"?"bad":"good",st.date);
  modal("🕊️ 談判"+result+" · 東北易幟",msg,[{t:"看結算",primary:true}]);
- aiBossTalk(st,result==="大成功"||result==="成功",gain,RANKS[L.rank].r+" "+RANKS[L.rank].post);
+ aiBossTalk(st,result==="大成功"||result.indexOf("成功")===0,net,RANKS[L.rank].r+" "+RANKS[L.rank].post);
  ltAdvance(st);
 }
 function ltPurge(){
@@ -4197,7 +4210,7 @@ function ltRecordHist(e){if(!Array.isArray(L.history))L.history=[];
 function ltHistLine(e){
  const rankTxt=e.rankAfter!=null&&e.rankBefore!=null?(e.rankAfter>e.rankBefore?"，晉升"+RANKS[e.rankAfter].r+" "+RANKS[e.rankAfter].post:e.rankAfter<e.rankBefore?"，降為"+RANKS[e.rankAfter].r+" "+RANKS[e.rankAfter].post:"，"+RANKS[e.rankAfter].r+" "+RANKS[e.rankAfter].post):"";
  if(e.kind==="event")return e.date+" "+e.name+"——"+e.label+(e.note?"（"+e.note+"）":"");
- if(e.kind==="neg")return e.date+" "+e.name+"——"+e.label+"，戰功 +"+e.gain+rankTxt;
+ if(e.kind==="neg")return e.date+" "+e.name+"——"+e.label+"，戰功 "+(e.gain>=0?"+":"")+e.gain+rankTxt;
  return e.date+" "+e.name+"——"+e.label+"（第 "+e.turns+" 回合，傷亡 "+e.rate+"%／"+e.cas.toLocaleString()+" 人，次命令 "+e.sub+"/"+e.subMax+"，戰功 +"+e.gain+(e.volunteer?"，請纓先鋒":"")+(e.wounded?"，負傷":"")+(e.dead?"，殉國":"")+rankTxt+"）";
 }
 function ltHistoryText(){
@@ -4230,10 +4243,10 @@ function ltFinal(){
  const _tpl=ltGeneralTemplate();
  const ending=_tpl?"【"+_tpl.name+" · "+_tpl.title+"】":L.losses>=6?"【屢敗屢戰】":L.purgeChoice==="left"?"【暗流中的軍官】":"【統一的見證者】";
  /* v11.8 文案修正：談判破裂／未參與不可寫成你談成了易幟；易幟最終靠大勢與總司令交涉，與你的談判結果分開寫 */
- const negIntro=(L.negResult==="大成功"||L.negResult==="成功")
+ const negIntro=(L.negResult==="大成功"||L.negResult.indexOf("成功")===0)
   ?"張學良通電全國，東北易幟，青天白日滿地紅旗插遍全國。北伐成功，全國統一——這場談判，有你的一份功勞。\n談判結果："+L.negResult+"。"
-  :L.negResult==="僵持"
-  ?"你主導的談判一度僵持，最後靠總司令與張學良直接通電才定案：張學良通電全國，東北易幟，全國形式統一。易幟是成了，但不是你談成的。\n談判結果：僵持。"
+  :(L.negResult==="僵持"||L.negResult==="延後易幟")
+  ?"你主導的談判一度僵持，最後靠總司令與張學良直接通電才定案：張學良通電全國，東北易幟，全國形式統一。易幟是成了，但不是你談成的。\n談判結果："+L.negResult+"。"
   :L.negResult==="破裂"
   ?"你在瀋陽的談判破裂，被元老請出門。東北易幟最終靠大勢所趨與總司令親自交涉才定案，張學良通電全國、全國形式統一——那是總司令談成的，不是你。\n談判結果：破裂。"
   :L.negResult==="傳話完成"
@@ -4255,7 +4268,7 @@ function startLt(fresh){
  const isNewLt=fresh||!ltLoad();
  if(isNewLt){ltNew();ltSave()}
  if(isNewLt)modal("新手引導 · 少尉的第一戰",
-  "排長，這樣打：\n\n1️⃣ 九場戰役全是格子兵推：你管 4 個單位，每回合 2 AP，移動、射擊疊壓制、擲彈、架槍警戒；按鍵上寫明消耗與射程，機制說明在戰場上方，走錯可回復上一步。升階後棋子代表的規模變大（班→排→連→團→旅→師），數量不變；沒升階就以原規模打下一關。\n2️⃣ 傷亡真的扣兵，不自動補滿；營區日常可招募補員，但抓壯丁拉低素質與軍紀。軍紀低於25開戰會逃兵，素質低於30擲彈／砲擊命中大降。\n3️⃣ 請纓戰功高，但傷亡、負傷、殉國風險都大。負傷下一戰戰力下降、升遷順延；真殉國了，追晉一級授勳、入陣亡名錄。\n4️⃣ 升階要戰功＋長官關係（≥40），上將是極少數人走完的路。最後一關東北易幟談判分級：尉官軍使傳話、校官談局部、少將以上正式簽署。",
+  "排長，這樣打：\n\n1️⃣ 九場戰役全是格子兵推：你管 4 個單位，每回合 2 AP，移動、射擊疊壓制、擲彈、架槍警戒；按鍵上寫明消耗與射程，機制說明在戰場上方，走錯可回復上一步。升階後棋子代表的規模變大（班→排→連→團→旅→師），數量不變；沒升階就以原規模打下一關。\n2️⃣ 傷亡真的扣兵，不自動補滿；營區日常可招募補員，但抓壯丁拉低素質與軍紀。軍紀低於25開戰會逃兵，素質低於30擲彈／砲擊命中大降。\n3️⃣ 請纓戰功高，但傷亡、負傷、殉國風險都大。負傷下一戰戰力下降、升遷順延；真殉國了，追晉一級授勳、入陣亡名錄。\n4️⃣ 升階要戰功＋長官關係（≥40），上將是極少數人走完的路。最後一關東北易幟談判分級：尉官軍使傳話、校官談局部、少將以上三輪雙條談判（意願／日方警戒）正式簽署。",
   [{t:"知道了，打汀泗橋！",primary:true}]);
  ltRender();
  const st=STAGES[Math.min(L.stage,STAGES.length-1)],c=LABEL_OFF[st.prov]||CENT[st.prov];
