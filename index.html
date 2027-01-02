@@ -142,7 +142,7 @@ body.cmd .stats:not(.all) .stat:nth-child(n+8){display:none}
 .ltunit.me{background:linear-gradient(165deg,#2e6b45,#1d4a2e);--stripe:#e8c96a;color:#cfe3ae}
 .ltunit.ally{background:linear-gradient(165deg,#2f6d9e,#1f4c70);--stripe:#9fc6e8;color:#bcd9f2}
 .ltunit.foe{background:linear-gradient(165deg,#8a3535,#5f2222);--stripe:#e0a458;color:#f0c9a8}
-.lticon{display:block;width:54px;height:37px;margin-top:4px}
+.lticon{display:block;width:52px;height:39px;margin-top:5px}
 .lticon svg{width:100%;height:100%;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
 .ltuname{color:#f5ecd7;text-shadow:0 1px 2px rgba(0,0,0,.7);white-space:nowrap}
 .ltpop{position:absolute;top:2px;right:2px;z-index:3;font-size:10px;font-weight:900;padding:1px 5px;border-radius:99px;color:#111;animation:ltpop 1.2s ease-in-out 2}.ltpop.delay{background:#ffd76a}.ltpop.cons{background:#9fc6e8}.ltpop.rush{background:#ff9a7a}@keyframes ltpop{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}.ltcell.fric-delay{box-shadow:inset 0 0 0 3px #ffd76a}.ltcell.fric-cons{box-shadow:inset 0 0 0 3px #9fc6e8}.ltcell.fric-rush{box-shadow:inset 0 0 0 3px #ff9a7a}.ltwarnbadge{display:inline-block;background:#e5484d;color:#fff;border-radius:99px;padding:0 5px;font-size:9px;font-weight:800}.ltow{display:inline-block;background:#e8c96a;color:#3a2c10;border-radius:99px;padding:0 6px;font-size:9.5px;font-weight:800;margin-top:1px}
@@ -152,7 +152,7 @@ body.cmd .stats:not(.all) .stat:nth-child(n+8){display:none}
 /* v8.4 少尉：中國地圖縮小、戰場為主 */
 body.lt main{max-width:1420px}
 @media(min-width:900px){body.lt main{grid-template-columns:.36fr 1.64fr}body.lt #mapwrap{opacity:.94}body.lt .legend{display:none}body.lt .zoom{display:none}}
-@media(max-width:899px){body.lt #mapwrap{display:none}body.lt .legend{display:none}.ltcell{min-height:60px}.lticon{width:38px;height:26px}.ltunit{font-size:9.5px;padding:1px}.ltbarlab{font-size:8.5px}.ltactions button{min-height:44px}}
+@media(max-width:899px){body.lt #mapwrap{display:none}body.lt .legend{display:none}.ltcell{min-height:60px}.lticon{width:38px;height:29px}.ltunit{font-size:9.5px;padding:1px}.ltbarlab{font-size:8.5px}.ltactions button{min-height:44px}}
 .ltcell{min-height:98px}
 @media(max-width:899px){.ltcell{min-height:60px}}
 .lthp,.ltsup{position:relative;display:block;width:100%;min-width:64px;height:11px;box-sizing:border-box;background:#0a0f18;border:1px solid rgba(255,255,255,.3);border-radius:99px;margin-top:3px;overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.7)}
@@ -182,8 +182,8 @@ body.lt main{max-width:1420px}
  .ltcell{min-height:78px;aspect-ratio:auto;padding:1px;font-size:10px}
  .ltcell:has(.ltunit)>span:first-child,.ltunit .ltow,.ltwarnbadge,.ltpop{display:none}
  .ltunit{margin:0;padding:1px;width:100%;box-sizing:border-box}
- .lticon{width:24px;height:16px;margin-top:2px}
- .ltuname{font-size:9px;max-width:100%;overflow:hidden}
+ .lticon{width:36px;height:27px;margin-top:4px;flex-shrink:0}
+ .ltuname{font-size:9px;max-width:100%;overflow:hidden;flex-shrink:0;line-height:1.35;margin-top:1px}
  .ltunit .ltbarlab{font-size:9px;margin:0;white-space:nowrap}.ltbarlab .full{display:none}
  .lthp{width:100%;min-width:0;height:8px;margin-top:2px}.ltsupwrap .ltsup{height:15px}.ltsupwrap .ltsup b{font-size:9px}
  .ltrangelab{font-size:8.5px;line-height:1.2}
@@ -197,7 +197,8 @@ body.lt main{max-width:1420px}
 @keyframes promoSpin{to{transform:rotate(360deg)}}
 .promoBoard{margin:10px auto;width:190px;padding:14px 0 10px;border-radius:14px;background:linear-gradient(165deg,#274d36,#16281d);border:2px solid #e8c96a;box-shadow:0 0 34px rgba(232,201,106,.55),inset 0 0 0 4px rgba(232,201,106,.25);animation:promoGlow 1.1s ease-in-out infinite alternate}
 @keyframes promoGlow{from{box-shadow:0 0 16px rgba(232,201,106,.35)}to{box-shadow:0 0 44px rgba(232,201,106,.8)}}
-.promoStars{font-size:34px;color:#ffd76a;text-shadow:0 2px 8px #000;letter-spacing:4px}
+.promoStars{font-size:34px;color:#ffd76a;text-shadow:0 2px 8px #000;letter-spacing:4px;min-height:44px}
+.promoBar{display:inline-block;width:9px;height:34px;margin:4px 6px 0;border-radius:2px;background:linear-gradient(90deg,#b98a2e,#ffd76a,#b98a2e);box-shadow:0 2px 6px #000;vertical-align:middle}
 .promoRank{font-size:38px;font-weight:900;color:#ffd76a;text-shadow:0 3px 12px #000;margin-top:6px}
 .promoSub{font-size:16px;margin-top:4px}.promoHint{font-size:12px;opacity:.75;margin-top:14px}
 .promoSpark{position:absolute;font-size:20px;color:#ffd76a;animation:promoFall 2.4s ease-in both}
@@ -222,7 +223,7 @@ body.lt main{max-width:1420px}
 <div class="muted" style="margin-top:8px">進度自動存在這個瀏覽器。地圖為真實省份邊界，依 1926 年省制標示（直隸、綏遠、察哈爾、熱河）。</div></section>
 </div>
 </main>
-<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v10.2 參謀制 · 少尉格子戰場（九場戰役全格子兵推＋東北易幟談判／抽象比例尺／指令到位率摩擦） · 30 回合</footer>
+<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v10.3 參謀制 · 少尉格子戰場（九場戰役全格子兵推＋東北易幟談判／抽象比例尺／指令到位率摩擦） · 30 回合</footer>
 <nav id="dock"></nav>
 <div id="toast"></div>
 <div class="promoFx" id="promoFx"></div><div class="overlay" id="modal"><div class="sheet"><h2 id="m-title"></h2><p id="m-body"></p><div class="btns" id="m-btns"></div></div></div>
@@ -809,6 +810,15 @@ function showCorpsDrawer(){
   "總兵力 "+totalTroops().toFixed(1)+" 萬（軍團＋支隊 "+corpsTroops().toFixed(1)+" 萬＋地方守備 "+localGarrisonTroops().toFixed(1)+" 萬，口徑統一；糧耗含地方守備（半耗））。調動全靠參謀部提案，玩家只看部署。每支軍團有固定特性徽章（攻／守／機／夜／穩），配屬全軍合計最多2個（現 "+allAttachments().length+" / 2）。參謀部月初自動集結、批准進攻時再調兵；機動特性可跨兩省，其餘跨兩省只能鐵路。\n\n"+rows,btns);
 }
 
+/* v10.3 地圖軍團算子：步兵交叉符號＋軍級 XXX（支隊 X） */
+function drawCounter(parent,x,y,w,h,fill,ech,dash,sel){
+ const el=(tag,at)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);parent.appendChild(e);return e};
+ el("rect",{x:x-w/2,y:y-h/2,width:w,height:h,rx:3,fill:fill,stroke:sel?"#ffd75e":"#f4ead0","stroke-width":sel?3:1.6,"stroke-dasharray":dash?"4 2":"none"});
+ const ix=w*.3,iy=h*.27,cy=y+(ech?h*.1:0);
+ el("rect",{x:x-ix,y:cy-iy,width:ix*2,height:iy*2,fill:"#f4ead0",stroke:"#14110d","stroke-width":1.2});
+ el("path",{d:"M"+(x-ix)+" "+(cy-iy)+"L"+(x+ix)+" "+(cy+iy)+"M"+(x+ix)+" "+(cy-iy)+"L"+(x-ix)+" "+(cy+iy),stroke:"#14110d","stroke-width":1.2,fill:"none"});
+ if(ech){const t=el("text",{x:x,y:y-h/2+7.5,"text-anchor":"middle",style:"fill:#fff;font-size:7.5px;font-weight:900;stroke:none;letter-spacing:.5px"});t.textContent=ech}
+}
 function renderCorpsMarkers(){
  const layer=document.getElementById("corps-layer");if(!layer)return;
  layer.innerHTML="";
@@ -831,44 +841,22 @@ function renderCorpsMarkers(){
    if(!mine&&!ally&&!intelKnown(prov[c.prov]))return;
    const base=LABEL_OFF[c.prov]||CENT[c.prov];if(!base)return;
    const idx=perProv[c.prov]=(perProv[c.prov]||0);perProv[c.prov]++;
-   let fx=0,fy=-1,best=1e9;
-   prov[c.prov].adj.forEach(id=>{const q=LABEL_OFF[id]||CENT[id];if(!q)return;
-    const hostile=mine?(prov[id].fac!=="nra"&&!isAlly(prov[id].fac)):(prov[id].fac==="nra");
-    if(!hostile)return;const d=(q[0]-base[0])**2+(q[1]-base[1])**2;
-    if(d<best){best=d;fx=q[0]-base[0];fy=q[1]-base[1]}});
-   const fl=Math.hypot(fx,fy)||1;fx/=fl;fy/=fl;const sx=-fy,sy=fx;
-   /* 避讓：同省軍團以 2 欄格狀錯開，座標夾在地圖內不溢出 */
-   let [cx,cy]=clampXY(base[0]+((idx%2)*52-26),base[1]+36+Math.floor(idx/2)*54);
-    const drawBadge=(badge,color,ox,oy,label)=>{
-     const [x,y]=clampXY(cx+fx*ox+sx*oy,cy+fy*ox+sy*oy);
-     const ln=document.createElementNS(NS,"line");
-     ln.setAttribute("x1",cx);ln.setAttribute("y1",cy);ln.setAttribute("x2",x);ln.setAttribute("y2",y);
-     ln.setAttribute("class","deployline");ln.setAttribute("stroke",mine?"#7db4ff":ally?"#6fe3b0":"#ff9a8a");layer.appendChild(ln);
-     const g=document.createElementNS(NS,"g");g.setAttribute("class","branchmark");
-     const shield=document.createElementNS(NS,"path");
-     shield.setAttribute("d","M"+x+","+(y-13)+" L"+(x+11)+","+(y-8)+" L"+(x+11)+","+(y+3)+" Q"+(x+11)+","+(y+11)+" "+x+","+(y+15)+" Q"+(x-11)+","+(y+11)+" "+(x-11)+","+(y+3)+" L"+(x-11)+","+(y-8)+" Z");
-     shield.setAttribute("fill",mine?"#1d4e9e":ally?"#245a4a":"#5a2430");
-     shield.setAttribute("stroke",color);shield.setAttribute("stroke-width","2.2");g.appendChild(shield);
-     const bt=document.createElementNS(NS,"text");
-     bt.setAttribute("x",x);bt.setAttribute("y",y+5);bt.setAttribute("text-anchor","middle");
-     bt.setAttribute("font-size","13");bt.setAttribute("font-weight","900");bt.textContent=badge;g.appendChild(bt);
-     const t=document.createElementNS(NS,"text");
-     t.setAttribute("x",x);t.setAttribute("y",y+27);t.setAttribute("class","blab");t.setAttribute("text-anchor","middle");t.textContent=label;g.appendChild(t);
-     layer.appendChild(g);};
-    if(mine||ally){
-     const tr=TRAITS[traitOf(c)];
-     let ox=30,oy=0;
-     if(c.deploy==="伏擊"){ox=18;oy=24}else if(c.deploy==="梯次"){ox=38}
-     drawBadge(tr.badge,tr.color,ox,oy,tr.name);
-     attachmentsOf(c).forEach((k,i)=>drawBadge(BRANCHES[k].short,BRANCHES[k].color,-42,-24+i*36,BRANCHES[k].name));
-    }else{
-     drawBadge("敵","#ff9a8a",0,0,"敵軍團");
-    }
-   const nt=document.createElementNS(NS,"text");
-   nt.setAttribute("x",cx);nt.setAttribute("y",cy+4);nt.setAttribute("class","blab");
-   nt.setAttribute("fill","#fff");nt.setAttribute("font-size","11");nt.setAttribute("font-weight","800");
-   nt.textContent=mine?c.name+"·"+TRAITS[traitOf(c)].name:(ally?"盟":"敵")+c.cmdr.slice(0,2);
-   layer.appendChild(nt);
+   const total=[...myCorps(),...enemyCorps().filter(e=>isAlly(e.fac)||intelKnown(prov[e.prov]))].filter(o=>o.prov===c.prov).length;
+   /* 靠近地圖下緣時排成一列，避免兩列被壓在一起 */
+   const cols=base[1]+106>728?Math.max(1,total):2,row=Math.floor(idx/cols),inRow=Math.min(cols,total-row*cols);
+   const cx=Math.max(40,Math.min(960,base[0]+(idx%cols-(inRow-1)/2)*62)),cy=Math.max(24,Math.min(728,base[1]+52+row*56));
+   const g=document.createElementNS(NS,"g");g.setAttribute("class","branchmark");layer.appendChild(g);
+   const add=(tag,at,txt)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;g.appendChild(e);return e};
+   drawCounter(g,cx,cy,40,30,mine?"#1d4e9e":ally?"#1f6b52":"#8c2f36",c.isDetach?"X":"XXX",c.isDetach,mine&&S.selCorps===c.id);
+   const chip=(x,y,text,color)=>{add("circle",{cx:x,cy:y,r:7.5,fill:color,stroke:"#14110d","stroke-width":1.2});
+    add("text",{x:x,y:y+3.4,"text-anchor":"middle",style:"fill:#14110d;font-size:9.5px;font-weight:900;stroke:none"},text)};
+   if(mine||ally){
+    const tr=TRAITS[traitOf(c)];
+    chip(cx+21,cy-13,tr.badge,tr.color);
+    attachmentsOf(c).forEach((k,i)=>chip(cx-21,cy-13+i*16,BRANCHES[k].short,BRANCHES[k].color));
+   }
+   const name=mine?c.name:(ally?"盟":"敵")+c.cmdr.slice(0,2);
+   add("text",{x:cx,y:cy+26,"text-anchor":"middle",class:"blab",style:"font-size:11px"},name+(mine&&c.deploy&&c.deploy!=="均衡"?"〔"+c.deploy.slice(0,2)+"〕":""));
   });
  }else{
  const byProv={};
@@ -881,16 +869,14 @@ function renderCorpsMarkers(){
    const ally=!mine&&isAlly(c.fac);
    g.setAttribute("class","corpsmark "+(mine?"mine":ally?"ally":"enemy")+(mine&&c.isDetach?" detach":"")+(S.selCorps===c.id?" selc":""));
    const label=mine?(c.isDetach?"◈"+c.name:c.name):(ally?"盟":"敵")+c.cmdr.slice(0,2);
-   const w=Math.max(34,label.length*13+12);
-   const x=base[0]-w/2+(i-(Math.min(list.length,4)-1)/2)*(w+5),y=base[1]+40;
-   const flag=document.createElementNS(NS,"path");
-   flag.setAttribute("d","M"+x+","+(y+18)+" L"+x+","+y+" L"+(x+11)+","+(y+5)+" L"+x+","+(y+10));
-   flag.setAttribute("fill",mine?"#7db4ff":ally?"#6fe3b0":"#ff9a8a");flag.setAttribute("stroke","#0a1424");
+   const w=Math.max(34,label.length*13+10);
+   const x=base[0]-w/2-11+(i-(Math.min(list.length,4)-1)/2)*(w+28),y=base[1]+40;
    const r=document.createElementNS(NS,"rect");
-   r.setAttribute("x",x+11);r.setAttribute("y",y);r.setAttribute("width",w);r.setAttribute("height",18);r.setAttribute("rx",5);
+   r.setAttribute("x",x+13);r.setAttribute("y",y);r.setAttribute("width",w);r.setAttribute("height",18);r.setAttribute("rx",5);
    const t=document.createElementNS(NS,"text");
-   t.setAttribute("x",x+11+w/2);t.setAttribute("y",y+13.5);t.textContent=label;
-   g.appendChild(flag);g.appendChild(r);g.appendChild(t);
+   t.setAttribute("x",x+13+w/2);t.setAttribute("y",y+13.5);t.textContent=label;
+   g.appendChild(r);g.appendChild(t);
+   drawCounter(g,x+1,y+9,22,18,mine?"#1d4e9e":ally?"#1f6b52":"#8c2f36","",mine&&c.isDetach,false);
    layer.appendChild(g);
   });
  });
@@ -3164,7 +3150,9 @@ function ltDock(st){
  $("d-map").onclick=()=>{const c=LABEL_OFF[st.prov]||CENT[st.prov];view.w=520;view.h=395;
   view.x=clamp(c[0]-260,0,480);view.y=clamp(c[1]-197,0,365);applyView();toast(st.name+" · "+prov[st.prov].name)};
 }
-function promoFx(nr){const el=$("promoFx");if(!el)return;const stars="★".repeat(Math.min(5,L.rank+1));
+function promoFx(nr){const el=$("promoFx");if(!el)return;/* 肩章：尉官直槓1-3、校官梅花1-3、將官金星1-3（上將=二級上將3星），不可一路累加星數 */
+ const _tier=Math.floor(L.rank/3),_n=L.rank%3+1;
+ const stars=_tier===0?"<span class='promoBar'></span>".repeat(_n):_tier===1?"✿".repeat(_n):"★".repeat(_n);
  let sparks="";for(let i=0;i<26;i++)sparks+="<span class='promoSpark' style='left:"+(4+Math.random()*92)+"%;top:"+(Math.random()*22)+"%;animation-delay:"+(Math.random()*0.9)+"s'>"+(i%3?"✦":"★")+"</span>";
  el.innerHTML=sparks+"<div class='promoCard'><div class='promoRays'>✦ ✦ ✦ ✦ ✦ ✦</div><div class='promoBoard'><div class='promoStars'>"+stars+"</div><div style='font-size:12px;letter-spacing:6px'>北 伐 軍</div></div><div class='promoRank'>"+nr.r+" "+nr.post+"</div><div class='promoSub'>授階晉升 · 編制 "+nr.troops.toLocaleString()+" 人</div><div class='promoHint'>點一下繼續</div></div>";
  el.classList.add("show");const close=()=>{el.classList.remove("show");el.innerHTML=""};el.onclick=close;setTimeout(close,3400)}
@@ -3343,33 +3331,18 @@ function tacNew(){
  const _fm=tacRollFriction(true);if(_fm.length)L.tac.msg+="<br>"+_fm.join("<br>");
 }
 function tacU(id){return L.tac.units.find(u=>u.id===id)}
-/* v9.6 單位圖標：滿洲1904式兵推棋（雙人步兵班／防盾機槍組／軍官軍旗本部，陣營色 currentColor） */
+/* v10.3 單位圖標：兵推算子（白底黑符號；步兵班＝交叉、機槍組＝箭頭、本部＝交叉＋金星；上方圓點＝班級） */
 function tacIcon(u){
- const skin="#eec39a",dark="#23201c",brass="#e8c96a",steel="#c9ced6";
- const ground="<ellipse cx='32' cy='41' rx='27' ry='3' fill='#000' opacity='.38'/>";
- if(u.mg)return "<svg viewBox='0 0 64 44'>"+ground
-  +"<circle cx='14' cy='13' r='4.6' fill='"+skin+"'/><path d='M6.5 13.5a7.5 6.5 0 0 1 15 0z' fill='currentColor'/><rect x='5.5' y='13' width='17' height='2.2' rx='1.1' fill='currentColor'/>"
-  +"<path d='M10 18h9l3 10-6 8-4-1 2-8-6-3z' fill='currentColor'/><path d='M17 21l12 3-1 4-12-2z' fill='"+skin+"'/>"
-  +"<path d='M30 12h7l2 20H28z' fill='"+dark+"' opacity='.92'/><path d='M31.5 14h4l1.4 16h-6.4z' fill='#4a4238'/>"
-  +"<rect x='24' y='17' width='18' height='7' rx='2.5' fill='"+dark+"'/><rect x='40' y='19' width='17' height='3.2' rx='1.4' fill='"+dark+"'/><rect x='55' y='18' width='4' height='5.4' rx='1' fill='"+steel+"'/>"
-  +"<circle cx='33' cy='20.5' r='2.2' fill='"+brass+"'/><path d='M28 24l-8 14M38 24l7 14M33 24v14' stroke='"+dark+"' stroke-width='3' stroke-linecap='round' fill='none'/>"
-  +"<path d='M25 23q-7 8-14 9' stroke='"+brass+"' stroke-width='2.6' fill='none' stroke-dasharray='3 2.2' stroke-linecap='round'/>"
-  +"<path d='M4 38q7-5 13 0M43 38q7-5 13 0' stroke='#8a7a5c' stroke-width='3.4' fill='none' stroke-linecap='round'/></svg>";
- if(u.id==="p0")return "<svg viewBox='0 0 64 44'>"+ground
-  +"<path d='M43 2v39' stroke='"+dark+"' stroke-width='3' stroke-linecap='round'/><circle cx='43' cy='2.5' r='2.2' fill='"+brass+"'/>"
-  +"<path d='M43 4q10-2.5 18 1.5-8 3-18 5z' fill='#b03a2e'/><path d='M50 5.2l1.2 2.5 2.7.3-2 1.9.5 2.7-2.4-1.3-2.4 1.3.5-2.7-2-1.9 2.7-.3z' fill='"+brass+"'/>"
-  +"<circle cx='22' cy='11' r='4.8' fill='"+skin+"'/><path d='M14.5 10.5a7.5 6 0 0 1 15 0z' fill='currentColor'/><rect x='13.5' y='10' width='18' height='2.4' rx='1.2' fill='"+dark+"'/>"
-  +"<path d='M17 16h11l2 11-3 13h-5l-1.5-10L18 40h-5l2-13z' fill='currentColor'/><path d='M17 17l12 9-2 3.4L16 21z' fill='#b03a2e'/>"
-  +"<rect x='24' y='9' width='9' height='4.6' rx='2' fill='"+dark+"'/><circle cx='32.5' cy='11.3' r='1.6' fill='"+steel+"'/>"
-  +"<path d='M27 19l8-6 2 3-8 6z' fill='"+skin+"'/><path d='M15 20l-6 12 3 1.4L18 23z' fill='"+skin+"'/><path d='M10 31l-3 9' stroke='"+steel+"' stroke-width='2.4' stroke-linecap='round'/>"
-  +"<rect x='18' y='25' width='11' height='2.6' fill='"+dark+"'/><circle cx='23.5' cy='26.3' r='1.5' fill='"+brass+"'/></svg>";
- return "<svg viewBox='0 0 64 44'>"+ground
-  +"<g opacity='.72'><circle cx='13' cy='10' r='4' fill='"+skin+"'/><path d='M6 11a7 6 0 0 1 14 0z' fill='currentColor'/><path d='M9 15h8l1.6 9-2.4 12h-4L11 26l-1.4 10h-4L8 24z' fill='currentColor'/><path d='M15 16L31 7l1.8 3L19 20z' fill='"+dark+"'/></g>"
-  +"<circle cx='29' cy='13' r='4.8' fill='"+skin+"'/><path d='M21 14a8 7 0 0 1 16 0z' fill='currentColor'/><rect x='20' y='13.5' width='18' height='2.4' rx='1.2' fill='currentColor'/>"
-  +"<path d='M24 18h11l3 10-8 4-9 7-4-3 7-8-3-6z' fill='currentColor'/><rect x='21' y='19' width='6' height='9' rx='2.4' fill='"+dark+"' opacity='.6'/>"
-  +"<path d='M33 20L57 12l1.6 3.4L37 25z' fill='"+dark+"'/><path d='M57 12l5-3.4 1.4 2.6-5 3.4z' fill='"+steel+"'/>"
-  +"<path d='M34 22l9-2 1 4-9 3z' fill='"+skin+"'/><path d='M28 31l12 2v4H26z' fill='currentColor'/><path d='M25 36h13v4H23z' fill='"+dark+"'/>"
-  +"<circle cx='30' cy='25' r='1.4' fill='"+brass+"'/><circle cx='34' cy='25' r='1.4' fill='"+brass+"'/></svg>";
+ const ink="#1b1a17";
+ const box="<rect x='2' y='8' width='44' height='27' rx='2.5' fill='#f4ead0' stroke='"+ink+"' stroke-width='2.6'/>";
+ const dot="<circle cx='24' cy='3.6' r='3.4' fill='#fff' stroke='"+ink+"' stroke-width='1.2'/>";
+ let sym;
+ if(u.mg)sym="<path d='M24 32V14M17 20l7-8 7 8M15 31h18' fill='none' stroke='"+ink+"' stroke-width='3.8' stroke-linejoin='round' stroke-linecap='round'/>";
+ else{
+  sym="<path d='M3 9L45 34M45 9L3 34' stroke='"+ink+"' stroke-width='2.8'/>";
+  if(u.id==="p0")sym+="<path d='M24 10.5l3.3 7 7.7.9-5.7 5.2 1.5 7.6-6.8-3.8-6.8 3.8 1.5-7.6-5.7-5.2 7.7-.9z' fill='#f0b72f' stroke='"+ink+"' stroke-width='1.8' stroke-linejoin='round'/>";
+ }
+ return "<svg viewBox='0 0 48 36'>"+box+sym+dot+"</svg>";
 }
 
 /* ===== v9.1 指令到位率摩擦：官越大規模越大、越指揮不動（無無線電、靠傳令兵） =====
@@ -3727,6 +3700,7 @@ function ltTacDetail(st,rk,next){
  html+="<div id='lt-act'></div>";
  doc+="<div class='muted' style='margin-top:10px'>你現為 <b style='color:var(--gold)'>"+rk.r+" "+rk.post+"</b>，戰功 "+L.merit+"，蔣中正關係 "+L.rel["蔣中正"]+
   (next?"，距升"+next.r+"還差 "+Math.max(0,next.need-L.merit)+" 戰功。":"，已至軍階頂點。")+"</div>";
+ doc+="<div class='muted' style='margin-top:8px'>棋子圖例：<b>交叉</b>＝步兵班　<b>箭頭</b>＝機槍組　<b>交叉＋金星</b>＝你的本部班。底色：綠＝我軍、藍＝友軍、紅＝敵軍。</div>";
  doc+=ltRelHTML();
  html+="<details id='lt-doc'"+(L.docOpen?" open":"")+"><summary>📖 任務說明・規則・長官關係</summary>"+doc+"</details>";
  box.innerHTML=html;
