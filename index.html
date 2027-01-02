@@ -263,7 +263,7 @@ body.lt main{padding-bottom:calc(116px + env(safe-area-inset-bottom))}
 <div class="muted" style="margin-top:8px">進度自動存在這個瀏覽器。地圖為真實省份邊界，依 1926 年省制標示（直隸、綏遠、察哈爾、熱河）。</div></section>
 </div>
 </main>
-<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v11.5 參謀制 · 少尉格子戰場（九場戰役全格子兵推＋東北易幟談判／抽象比例尺／指令到位率摩擦） · 30 回合</footer>
+<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v11.6 參謀制 · 少尉格子戰場（九場戰役全格子兵推＋東北易幟談判／抽象比例尺／指令到位率摩擦） · 30 回合</footer>
 <nav id="dock"></nav>
 <div id="toast"></div>
 <div class="promoFx" id="promoFx"></div><div class="overlay" id="modal"><div class="sheet"><h2 id="m-title"></h2><p id="m-body"></p><div class="btns" id="m-btns"></div></div></div>
@@ -3408,7 +3408,7 @@ function tacNew(){
  const _expRank=[0,1,2,3,4,5,5,6,6][Math.min(L.stage,8)],_gap=Math.max(0,_expRank-L.rank);
  if(_gap>0)foes.forEach(f=>{f.hp=f.max=Math.round(f.max*(1+0.10*_gap))}); /* 升不上去以原規模打後期關：敵軍規模相對變大，低階好指揮但兵力吃虧 */
  L.tac={v:4,stage:L.stage,turn:1,sel:"p0",mode:"move",grenades:cfg.grenades,done:false,hist:[],fx:null,supplyCut:false,subDone:false,
-  dmgMul:clamp(Math.round(hp/11),1,9999),supervise:tacSuperviseMax(),msg:pre+cfg.msg,units:mine.concat([ally],foes)};
+  troops0:L.troops, /* v11.6 開戰兵力快照，傷亡換算分母固定，不受戰後晉升/降職影響 */dmgMul:clamp(Math.round(hp/11),1,9999),supervise:tacSuperviseMax(),msg:pre+cfg.msg,units:mine.concat([ally],foes)};
  const _fm=tacRollFriction(true);if(_fm.length)L.tac.msg+="<br>"+_fm.join("<br>");
 }
 function tacU(id){return L.tac.units.find(u=>u.id===id)}
@@ -3567,11 +3567,12 @@ function tacShoot(att,def,opts){
   if(!opts.grenade&&terr==="#")dmg=Math.max(mul,dmg-2*mul); /* 工事減傷隨比例尺放大 */
   if(!opts.grenade&&terr==="T")dmg=Math.max(0,Math.round(dmg*0.6));
   if(def.id==="p0"&&L.tac&&L.tac.units.some(v=>v.side==="me"&&v.id!=="p0"&&v.hp>0&&tacDist(v,def)<=1))dmg=Math.max(mul,Math.round(dmg*0.7)); /* v10 本部警衛：鄰近友軍分擔火力-30% */
+  dmg=Math.min(dmg,Math.max(0,def.hp)); /* v11.6 損血封頂於剩餘血量，戰報損血加總＝實際血量損失，不過殺灌水 */
   def.hp-=dmg;
   let sup=(opts.grenade?55:att.mg?50:32)*(att.side==="foe"?0.8:1)*(opts.ow?0.7:1);
   if(terr==="T")sup*=0.7;if(terr===".")sup*=1.15;
   def.sup=clamp(def.sup+sup,0,100);if(def.sup>=80)def.ow=false; /* v8.5 釘死取消警戒 */
-  const txt="💥 "+att.name+" 命中 "+def.name+"，傷亡 "+dmg+" 人（血 "+Math.max(0,def.hp)+"/"+def.max+"）、壓制 "+Math.round(def.sup)+(def.sup>=80?"（重度壓制，釘死）":def.sup>=40?"（輕度壓制）":"")+(def.hp<=0?"，該部被殲滅！":"")+"。";
+  const txt="💥 "+att.name+" 命中 "+def.name+"，損血 "+dmg+"（血 "+Math.max(0,def.hp)+"/"+def.max+"）、壓制 "+Math.round(def.sup)+(def.sup>=80?"（重度壓制，釘死）":def.sup>=40?"（輕度壓制）":"")+(def.hp<=0?"，該部被殲滅！":"")+"。";
   if(L.tac)L.tac.fx={a:att.id,d:def.id,txt:txt};return txt;
  }
  let msup=(opts.grenade?20:att.mg?16:9)*(att.side==="foe"?0.8:1)*(opts.ow?0.7:1);if(terr==="T")msup*=0.7;if(terr===".")msup*=1.15;
@@ -3607,8 +3608,10 @@ function tacFinish(win,hqDead,reason){
  const rankBefore=L.rank,woundsBefore=L.wounds;
  const st=STAGES[L.stage],cfg=tacCfg(),bossName=ltBossKey(st);
  const mine=t.units.filter(u=>u.side==="me");
- const max=mine.reduce((a,u)=>a+u.max,0),alive=mine.reduce((a,u)=>a+Math.max(0,u.hp),0);
- const cas=Math.round(L.troops*(1-alive/max)),rate=L.troops?cas/L.troops:0;
+ const max=mine.reduce((a,u)=>a+u.max,0),alive=mine.reduce((a,u)=>a+Math.min(u.max,Math.max(0,u.hp)),0);
+ const troops0=(typeof t.troops0==="number"&&t.troops0>0)?t.troops0:L.troops; /* v11.6 舊存檔無快照才退回現兵力 */
+ const bloodLoss=max-alive;
+ const cas=Math.min(troops0,Math.round(troops0*bloodLoss/max)),rate=troops0?cas/troops0:0;
  const ally=tacU("a0"),subMax=cfg.sub3?3:2,casThr=0.3,sub=(ally.hp>0)+(rate<casThr)+(cfg.sub3&&t.subDone?1:0);
  /* v11.4 次命令分級獎勵（模擬2萬局：典型全勝158少將、優秀172才中將，不輕鬆）：友軍存活且血≥半+2／存活+1；傷亡<15%+3／<30%+2／<45%+1；次命令達成+2／接近（距目標≤2格或目標血≤半）+1。主命令仍14，滿分只多1。 */
  const allyPts=ally.hp<=0?0:(ally.hp>=ally.max*0.5?2:1);
@@ -3625,11 +3628,11 @@ function tacFinish(win,hqDead,reason){
   }
  }
  const subPts=allyPts+casPts+sub3Pts;
- L.troops=Math.max(0,L.troops-cas);L.totalCas+=cas;L.battleCas=(L.battleCas||0)+cas;
+ L.troops=Math.max(0,troops0-cas);L.totalCas+=cas;L.battleCas=(L.battleCas||0)+cas;
  let gain=win?Math.max(0,14+subPts-Math.round(rate*10)):Math.max(0,3-Math.round(rate*5));
  if(L.volunteer)gain=Math.round(gain*1.6);
  L.merit+=gain;if(win)L.wins++;else L.losses++;
- let msg=(win?"✅ 勝利":"❌ 敗北")+" — 原因："+(reason||(win?"完成主命令":"主命令未達成"))+"。\n主命令（"+cfg.main+"）："+(win?"達成":"未達成")+"；次命令："+ally.name+(ally.hp>0?"存活（血"+Math.max(0,ally.hp)+"/"+ally.max+"）+"+allyPts:"潰散 +0")+"、傷亡 "+Math.round(rate*100)+"%"+"（分級 +"+casPts+"：<15%給3、<30%給2、<45%給1）"+(cfg.sub3?"、"+cfg.sub3+" "+sub3Note:"")+"，次命令分級得分 "+subPts+" 分（完成 "+sub+"/"+subMax+" 項）。\n單位血量損失 "+Math.round(max-alive).toLocaleString()+"／編制血量 "+Math.round(max).toLocaleString()+"，換算傷亡 "+cas.toLocaleString()+" 人（累計戰鬥傷亡 "+(L.battleCas||0).toLocaleString()+"＋逃散 "+(L.totalFled||0).toLocaleString()+"＝"+L.totalCas.toLocaleString()+"），戰功 +"+gain+(win?"（主命令14＋次命令分級"+subPts+"－傷亡扣"+Math.round(rate*10)+(L.volunteer?"，請纓×1.6":"")+"）":"")+"。";
+ let msg=(win?"✅ 勝利":"❌ 敗北")+" — 原因："+(reason||(win?"完成主命令":"主命令未達成"))+"。\n主命令（"+cfg.main+"）："+(win?"達成":"未達成")+"；次命令："+ally.name+(ally.hp>0?"存活（血"+Math.max(0,ally.hp)+"/"+ally.max+"）+"+allyPts:"潰散 +0")+"、傷亡 "+Math.round(rate*100)+"%"+"（分級 +"+casPts+"：<15%給3、<30%給2、<45%給1）"+(cfg.sub3?"、"+cfg.sub3+" "+sub3Note:"")+"，次命令分級得分 "+subPts+" 分（完成 "+sub+"/"+subMax+" 項）。\n傷亡換算（只算我軍四單位，友軍不計）："+mine.map(u=>u.name+" 損"+Math.round(u.max-Math.max(0,u.hp))+"/"+u.max).join("、")+"，合計損血 "+Math.round(bloodLoss).toLocaleString()+"／編制血量 "+Math.round(max).toLocaleString()+"＝"+(max?Math.round(bloodLoss/max*100):0)+"%，開戰兵力 "+troops0.toLocaleString()+" 人×該比例＝傷亡 "+cas.toLocaleString()+" 人，戰後兵力 "+Math.max(0,troops0-cas).toLocaleString()+" 人（累計戰鬥傷亡 "+(L.battleCas||0).toLocaleString()+"＋逃散 "+(L.totalFled||0).toLocaleString()+"＝"+L.totalCas.toLocaleString()+"），戰功 +"+gain+(win?"（主命令14＋次命令分級"+subPts+"－傷亡扣"+Math.round(rate*10)+(L.volunteer?"，請纓×1.6":"")+"）":"")+"。";
  if(hqDead){
   if(Math.random()<0.35){L.dead=true;L.over=true;const ph=ltPosthumous(st);
    msg+=" ★本部被殲滅，你陣亡於"+st.name+"。\n🕯️ 國民革命軍總司令部令："+RANKS[ph.fromRank].r+" "+RANKS[ph.fromRank].post+"作戰殉國，追晉"+ltPosthumousRankName(ph)+"，追授「"+ph.medal+"」"+(ph.volunteer?"（請纓殉國，勳等升一級）":"")+"，入祀陣亡名錄。";
