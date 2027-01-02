@@ -136,6 +136,7 @@ body.cmd .stats:not(.all) .stat:nth-child(n+8){display:none}
 .ltcell.high{background:repeating-radial-gradient(circle at 50% 55%,#6b5636 0 7px,#54432a 7px 14px)}
 .ltcell.river{background:repeating-linear-gradient(115deg,#174a6b 0 9px,#1d5a80 9px 13px,#174a6b 13px 22px)}
 .ltcell.bunker{background:repeating-linear-gradient(0deg,#4a2e2e 0 8px,#3c2424 8px 10px),#4a2e2e}
+.ltcell.depot{background:repeating-linear-gradient(45deg,#5a4632 0 8px,#463622 8px 16px)}
 .ltunit{display:flex;flex-direction:column;align-items:center;gap:0;border-radius:7px;padding:2px 2px 3px;font-weight:700;font-size:11px;line-height:1.2;color:#f5ecd7;border:1.5px solid #d8c49a;box-shadow:0 2px 4px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.25);position:relative;margin-top:2px}
 .ltunit::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;border-radius:7px 7px 0 0;background:var(--stripe,#d8c49a)}
 .ltunit.me{background:linear-gradient(165deg,#2e6b45,#1d4a2e);--stripe:#e8c96a;color:#cfe3ae}
@@ -144,15 +145,16 @@ body.cmd .stats:not(.all) .stat:nth-child(n+8){display:none}
 .lticon{display:block;width:40px;height:27px;margin-top:3px}
 .lticon svg{width:100%;height:100%;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
 .ltuname{color:#f5ecd7;text-shadow:0 1px 2px rgba(0,0,0,.7);white-space:nowrap}
-.ltow{display:inline-block;background:#e8c96a;color:#3a2c10;border-radius:99px;padding:0 6px;font-size:9.5px;font-weight:800;margin-top:1px}
+.ltpop{position:absolute;top:2px;right:2px;z-index:3;font-size:10px;font-weight:900;padding:1px 5px;border-radius:99px;color:#111;animation:ltpop 1.2s ease-in-out 2}.ltpop.delay{background:#ffd76a}.ltpop.cons{background:#9fc6e8}.ltpop.rush{background:#ff9a7a}@keyframes ltpop{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}.ltcell.fric-delay{box-shadow:inset 0 0 0 3px #ffd76a}.ltcell.fric-cons{box-shadow:inset 0 0 0 3px #9fc6e8}.ltcell.fric-rush{box-shadow:inset 0 0 0 3px #ff9a7a}.ltwarnbadge{display:inline-block;background:#e5484d;color:#fff;border-radius:99px;padding:0 5px;font-size:9px;font-weight:800}.ltow{display:inline-block;background:#e8c96a;color:#3a2c10;border-radius:99px;padding:0 6px;font-size:9.5px;font-weight:800;margin-top:1px}
 .ltcell.sel .ltunit{box-shadow:0 0 0 2px #fff,0 4px 8px rgba(0,0,0,.6);transform:translateY(-1px)}
 .ltsup{height:4px;background:#111;border-radius:2px;margin-top:2px}.ltsup i{display:block;height:100%;background:#e8b13c;border-radius:2px}
 .ltactions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.ltactions button{min-height:52px;padding:6px 4px;font-size:13px;line-height:1.35}.ltactions button small{display:block;font-size:11px;color:var(--muted);font-weight:normal}.ltactions button:disabled{opacity:.45}.ltcell.win{outline:3px solid var(--gold);background:#6b5636;font-weight:bold}.ltactions button.on{outline:2px solid var(--gold)}
 /* v8.4 少尉：中國地圖縮小、戰場為主 */
 body.lt main{max-width:1420px}
 @media(min-width:900px){body.lt main{grid-template-columns:.36fr 1.64fr}body.lt #mapwrap{opacity:.94}body.lt .legend{display:none}body.lt .zoom{display:none}}
-@media(max-width:899px){body.lt #mapwrap{max-height:170px}body.lt .legend{display:none}}
+@media(max-width:899px){body.lt #mapwrap{display:none}body.lt .legend{display:none}.ltcell{min-height:60px}.lticon{width:26px;height:18px}.ltunit{font-size:9.5px;padding:1px}.ltbarlab{font-size:8.5px}.ltactions button{min-height:44px}}
 .ltcell{min-height:98px}
+@media(max-width:899px){.ltcell{min-height:60px}}
 .lthp,.ltsup{display:block;height:7px;background:#0a0f18;border:1px solid rgba(255,255,255,.25);border-radius:99px;margin-top:3px;overflow:hidden}
 .lthp i{display:block;height:100%;background:#43d17c}.lthp i.low{background:#e5484d}
 .ltsup i{display:block;height:100%;background:#e8b13c}
@@ -163,6 +165,18 @@ body.lt main{max-width:1420px}
 .ltcell.fxshot{animation:ltfxshot .55s ease-in-out 3}
 .guide.fx{border-color:#ff8a7a;background:rgba(229,72,77,.12);font-size:14px}
 .ltobj{border:1px dashed var(--gold);border-radius:10px;padding:7px 10px;margin-top:8px;font-size:13px;line-height:1.65;background:rgba(0,0,0,.22)}
+@media(max-width:699px){
+ .ltgrid{gap:3px;margin:8px 0}
+ .ltcell{min-height:68px;aspect-ratio:auto;padding:1px;font-size:10px}
+ .ltcell:has(.ltunit)>span:first-child,.ltunit .ltow,.ltwarnbadge,.ltunit .ltbarlab:last-of-type,.ltpop{display:none}
+ .ltunit{margin:0;padding:1px;width:100%;box-sizing:border-box}
+ .lticon{width:24px;height:16px;margin-top:2px}
+ .ltuname{font-size:9px;max-width:100%;overflow:hidden}
+ .ltunit .ltbarlab{font-size:9px;margin:0;white-space:nowrap}.ltbarlab .full{display:none}
+ .lthp,.ltsup{width:90%;height:5px;margin-top:2px}
+ .ltrangelab{font-size:8.5px;line-height:1.2}
+ .ltactions{grid-template-columns:repeat(4,1fr);gap:4px}.ltactions button{font-size:12px;padding:6px 2px}.ltactions button small{display:block;font-size:9px;line-height:1.3;margin-top:2px;opacity:.85}
+}
 </style></head><body>
 <header>
 <h1>北伐 <span class="yr">1926</span>｜統一兵推</h1>
@@ -183,7 +197,7 @@ body.lt main{max-width:1420px}
 <div class="muted" style="margin-top:8px">進度自動存在這個瀏覽器。地圖為真實省份邊界，依 1926 年省制標示（直隸、綏遠、察哈爾、熱河）。</div></section>
 </div>
 </main>
-<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v8.8 參謀制 · 少尉格子戰場（守軍封橋／射程高亮／兵推棋子） · 30 回合</footer>
+<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v9.3 參謀制 · 少尉格子戰場（九場戰役全格子兵推＋東北易幟談判／抽象比例尺／指令到位率摩擦） · 30 回合</footer>
 <nav id="dock"></nav>
 <div id="toast"></div>
 <div class="overlay" id="modal"><div class="sheet"><h2 id="m-title"></h2><p id="m-body"></p><div class="btns" id="m-btns"></div></div></div>
@@ -239,8 +253,8 @@ body.lt main{max-width:1420px}
 </ul>
 <h3>⭐ 少尉從軍模式</h3>
 <ul>
-<li>你是黃埔軍官，從少尉排長打 9 場歷史戰役＋1 場東北易幟談判。每場先看戰場線索，可派尖兵偵查確認敵軍弱點（成功率看部隊素質，失敗打草驚蛇），再選戰術克制：正面強攻／側翼包抄／夜襲／死守待援。打中弱點勝算大增，正撞強項傷亡慘重。</li>
-<li>傷亡真的扣兵、不自動補滿，升階也只補六成編制差額；營區日常可招募補員，但抓壯丁拉低素質與軍紀。軍紀&lt;25 開戰會陣前逃兵，素質&lt;30 打不了夜襲與側翼包抄。營區日常另有訓練／整肅軍紀／休整養傷／同袍競爭／主動請纓（戰功×1.6，但傷亡、負傷、殉國風險大增）。</li>
+<li>你是黃埔軍官，從少尉排長打 9 場歷史戰役＋1 場東北易幟談判。九場戰役全是 6×8 格子兵推（汀泗橋→京津）：你親手管 4 個單位移動、射擊疊壓制、擲彈／迫擊砲／砲火覆蓋、架槍警戒，聽長官主／次命令打；升階只放大比例尺（班→排→營→團），棋子數不變，沒升階就以原規模打下一關。按鍵上寫明 AP 消耗、射程與效果，走錯可回復上一步。官越大指令到位率越低（少尉100%→上將55%，★本部距離、軍紀、壓制都會影響），失敗分延遲／保守／冒進，每場有2次督戰強制到位。最後一關東北易幟是談判。</li>
+<li>傷亡真的扣兵、不自動補滿，升階也只補六成編制差額；營區日常可招募補員，但抓壯丁拉低素質與軍紀。軍紀&lt;25 開戰會陣前逃兵，素質&lt;30 無法擲彈／迫擊砲／砲火覆蓋。營區日常另有訓練／整肅軍紀／休整養傷／同袍競爭／主動請纓（戰功×1.6，但傷亡、負傷、殉國風險大增）。</li>
 <li>負傷下一戰戰力下降、升遷順延；單場傷亡率≥40% 或累計負傷≥3次又請纓／正面強攻戰敗，可能殉國。升階要戰功＋該關長官關係≥40，關係不夠只記功不升階；正常通關多落在上校～少將，上將是隱藏結局。最後東北易幟是兩段談判，吃軍階、戰功與蔣中正關係，資格不夠元老不理你。</li>
 </ul>
 <h3>🤖 AI 層（選用，玩家自備 Key）</h3>
@@ -2322,7 +2336,7 @@ function cmdAttack(p){
   ensureCmdState();S.lastCapture={id:p.id,name:p.name,fac:defFac,method:"attack",defender:defName};
   S.morale=clamp(S.morale+2,0,100);S.pol=clamp(S.pol+2,0,20);
   const lootScale=unified()>=18?0.5:1;S.funds=clamp(S.funds+2*lootScale,0,140);S.ammo=clamp(S.ammo+lootScale,0,110);S.food=clamp(S.food+lootScale,0,110); /* v7.3 攻克繳獲下修、後期減半防雪球 */
-  log("繳獲："+p.name+"倉庫軍費+3、彈藥+2、糧草+2，補給線稍緩。","good",S.y+"/"+S.m);
+  log("繳獲："+p.name+"倉庫軍費+"+(2*lootScale)+"、彈藥+"+lootScale+"、糧草+"+lootScale+"，補給線稍緩。","good",S.y+"/"+S.m);
   if(S.edictBuff&&S.edictBuff.target===p.id){S.edictBuff=null;S.directive=null;S.prestige=clamp(S.prestige+18,0,100);
    GEN_NAMES.forEach(n=>S.trust[n]=clamp(S.trust[n]+5,0,100));
    log("📜 親令達成：限期攻克"+p.name+"！總司令威望大漲（現 "+Math.round(S.prestige)+"），諸將拜服。","good",S.y+"/"+S.m)}
@@ -2979,55 +2993,49 @@ const RANKS=[
  {r:"中將",post:"師長",troops:14000,need:170},
  {r:"上將",post:"軍長",troops:30000,need:215}
 ];
-/* 戰役：名, 省, 日期, 長官, 敵將, 敵勢力, 敵軍力, 簡述, 我軍控制省份, 弱點戰術, 忌用戰術, 歷史線索
-   v8.2：每關有弱點克制，線索寫在戰報裡，懂歷史可推導；派尖兵偵查可確認。 */
+/* 戰役：名, 省, 日期, 長官, 敵將, 敵勢力, 敵軍力, 簡述, 我軍控制省份, 歷史線索
+   v9.0：九場戰役全格子兵推，弱點寫進每關地圖與命令（斷補給／側翼／突圍），無偵查抽獎。 */
 const STAGES=[
- {name:"汀泗橋之戰",prov:"hubei",date:"1926 年 8 月",boss:"葉挺（獨立團團長）",enemy:"陳嘉謨",efac:"wu",power:55,weak:"night",bad:"frontal",
+ {name:"汀泗橋之戰",prov:"hubei",date:"1926 年 8 月",boss:"葉挺（獨立團團長）",enemy:"陳嘉謨",efac:"wu",power:55,
   hint:"橋頭工事堅固，正面硬啃傷亡必重；守軍夜裡換防，橋頭警戒最鬆。",
   desc:"葉挺獨立團為北伐先鋒，汀泗橋是吳佩孚南下的門戶。橋頭工事堅固，陳嘉謨親自督戰。團長葉挺看著你：「排長，橋拿不下來，全軍都堵在這裡。」",
   held:["guangdong","guangxi","hunan"]},
- {name:"賀勝橋之戰",prov:"hubei",date:"1926 年 8 月",boss:"葉挺（獨立團團長）",enemy:"吳佩孚（親自督戰）",efac:"wu",power:62,weak:"flank",bad:"hold",
+ {name:"賀勝橋之戰",prov:"hubei",date:"1926 年 8 月",boss:"葉挺（獨立團團長）",enemy:"吳佩孚（親自督戰）",efac:"wu",power:62,
   hint:"吳佩孚斬退兵立威，正面士氣繃到極點；但他的補給線在側後，繞過去他就慌。等援只會等到他的援軍。",
   desc:"吳佩孚親臨賀勝橋督戰，斬殺退兵立威。獨立團連續衝鋒，傷亡慘重。你的部隊被派上第一線。",
   held:["guangdong","guangxi","hunan"]},
- {name:"武昌圍城",prov:"hubei",date:"1926 年 9–10 月",boss:"陳銘樞（第十一軍軍長）",enemy:"劉玉春（死守武昌）",efac:"wu",power:58,weak:"hold",bad:"frontal",
+ {name:"武昌圍城",prov:"hubei",date:"1926 年 9–10 月",boss:"陳銘樞（第十一軍軍長）",enemy:"劉玉春（死守武昌）",efac:"wu",power:58,
   hint:"城內糧盡，劉玉春只等你強攻送死。圍而不攻、勸降攻心，時間站在你這邊。",
   desc:"劉玉春死守武昌四十餘日，城內糧盡。陳銘樞軍長命你部負責一段城牆的攻堅與勸降。",
   held:["guangdong","guangxi","hunan","jiangxi","fujian"]},
- {name:"德安・馬回嶺之戰",prov:"jiangxi",date:"1926 年 11 月",boss:"李宗仁（第七軍軍長）",enemy:"謝鴻勳、盧香亭（孫傳芳部）",efac:"sun",power:66,weak:"flank",bad:"night",
+ {name:"德安・馬回嶺之戰",prov:"jiangxi",date:"1926 年 11 月",boss:"李宗仁（第七軍軍長）",enemy:"謝鴻勳、盧香亭（孫傳芳部）",efac:"sun",power:66,
   hint:"孫傳芳主力正面壓境，側翼卻是雜牌部隊；山地夜戰部隊容易迷路自亂。",
   desc:"孫傳芳五省聯軍主力在江西反撲，德安、馬回嶺一線血戰。李宗仁第七軍以少擊眾，你的部隊在側翼。",
   held:["guangdong","guangxi","hunan","jiangxi","fujian","hubei","guizhou"]},
- {name:"南京之戰",prov:"jiangsu",date:"1927 年 3 月",boss:"白崇禧（東路軍前敵總指揮）",enemy:"盧香亭、張宗昌直魯聯軍",efac:"sun",power:70,weak:"frontal",bad:"hold",
+ {name:"南京之戰",prov:"jiangsu",date:"1927 年 3 月",boss:"白崇禧（東路軍前敵總指揮）",enemy:"盧香亭、張宗昌直魯聯軍",efac:"sun",power:70,
   hint:"直魯聯軍渡江反撲，立足未穩；趁他半渡正面反擊，一鼓作氣。拖下去他的砲兵就上岸了。",
   desc:"白崇禧東路軍兵臨南京。張宗昌直魯聯軍渡江反撲，南京城下砲火連天。白崇禧的命令只有一句：拿下南京，定都！",
   held:["guangdong","guangxi","hunan","jiangxi","fujian","hubei","guizhou","zhejiang","anhui"]},
- {name:"龍潭大戰",prov:"jiangsu",date:"1927 年 8 月",boss:"何應欽（第一軍軍長）",enemy:"孫傳芳（親率主力渡江）",efac:"sun",power:78,weak:"frontal",bad:"flank",
+ {name:"龍潭大戰",prov:"jiangsu",date:"1927 年 8 月",boss:"何應欽（第一軍軍長）",enemy:"孫傳芳（親率主力渡江）",efac:"sun",power:78,
   hint:"孫傳芳渡江未穩，江岸開闊，迂迴部隊全暴露在艦砲下；正面反擊把他推回江裡才是正解。",
   desc:"孫傳芳傾五省之兵渡江反攻，龍潭一線危急。何應欽親自督戰，這是北伐最兇險的一仗——輸了，南京不保。",
   held:["guangdong","guangxi","hunan","jiangxi","fujian","hubei","guizhou","zhejiang","anhui","jiangsu","henan","shaanxi","shanxi","sichuan","yunnan"]},
- {name:"津浦線北上・徐州之戰",prov:"shandong",date:"1928 年 4 月",boss:"蔣中正（第一集團軍總司令）",enemy:"張宗昌、孫傳芳殘部",efac:"zhang",power:72,weak:"flank",bad:"hold",
+ {name:"津浦線北上・徐州之戰",prov:"shandong",date:"1928 年 4 月",boss:"蔣中正（第一集團軍總司令）",enemy:"張宗昌、孫傳芳殘部",efac:"zhang",power:72,
   hint:"殘部邊打邊退，退路一斷就全軍潰散；慢慢等只會讓他逃回山東重整。",
   desc:"二次北伐開始。蔣中正、馮玉祥、閻錫山、李宗仁四路北上，你部沿津浦線進攻徐州、濟南方向。",
   held:["guangdong","guangxi","hunan","jiangxi","fujian","hubei","guizhou","zhejiang","anhui","jiangsu","henan","shaanxi","shanxi","sichuan","yunnan","gansu","ningxia","suiyuan","qinghai"]},
- {name:"濟南事件",prov:"shandong",date:"1928 年 5 月",boss:"蔣中正（總司令）",enemy:"日軍福田彥助師團＋張宗昌殘部",efac:"zhang",power:85,weak:"hold",bad:"frontal",
+ {name:"濟南事件",prov:"shandong",date:"1928 年 5 月",boss:"蔣中正（總司令）",enemy:"日軍福田彥助師團＋張宗昌殘部",efac:"zhang",power:85,
   hint:"日軍師團火力遠勝我軍，正面強攻是送死。死守待援、伺機突圍，保住部隊就是勝利。",
   desc:"日軍進駐濟南阻我北伐，蔡公時特派員被殺。總司令下令繞道，但你的部隊已被日軍包圍在城內——突圍，還是死守待援？",
   held:["guangdong","guangxi","hunan","jiangxi","fujian","hubei","guizhou","zhejiang","anhui","jiangsu","henan","shaanxi","shanxi","sichuan","yunnan","gansu","ningxia","suiyuan","qinghai","shandong"]},
- {name:"京津之戰",prov:"hebei",date:"1928 年 6 月",boss:"白崇禧（第四集團軍前敵總指揮）",enemy:"褚玉璞、張作霖奉軍",efac:"zhang",power:76,weak:"flank",bad:"night",
+ {name:"京津之戰",prov:"hebei",date:"1928 年 6 月",boss:"白崇禧（第四集團軍前敵總指揮）",enemy:"褚玉璞、張作霖奉軍",efac:"zhang",power:76,
   hint:"奉軍退守京津，城防有探照燈與鐵絲網，夜襲討不了好；迂迴包抄切斷京津聯絡，北京不攻自下。",
   desc:"奉軍退守京津，白崇禧、商震、傅作義分路進攻北京。張作霖已乘車出關——拿下北京，北伐就差最後一步。",
   held:["guangdong","guangxi","hunan","jiangxi","fujian","hubei","guizhou","zhejiang","anhui","jiangsu","henan","shaanxi","shanxi","sichuan","yunnan","gansu","ningxia","suiyuan","qinghai","shandong","chahaer"]},
- {name:"東北易幟談判",prov:"liaoning",date:"1928 年 12 月",boss:"蔣中正（總司令）",enemy:"張學良（東北保安總司令）",efac:"zhang",power:60,weak:"",bad:"",
+ {name:"東北易幟談判",prov:"liaoning",date:"1928 年 12 月",boss:"蔣中正（總司令）",enemy:"張學良（東北保安總司令）",efac:"zhang",power:60,
   hint:"這一仗不用槍。你的軍階、戰功與總司令的信任，決定東北元老把你當回事的程度。",
   desc:"張作霖在皇姑屯被日軍炸死，張學良繼任。你奉命隨使團赴瀋陽，協助談判東北易幟。張作相、吳俊陞、湯玉麟等元老態度各異，日方也在施壓。這一仗不用槍，用膽識。",
   held:UNIFY_IDS.filter(id=>!["liaoning","jilin","heilongjiang","rehe"].includes(id))}
-];
-const TACTICS=[
- {id:"frontal",name:"⚔️ 正面強攻",mod:2,merit:24,cas:0.20,desc:"火力全開硬啃，戰功最高，傷亡也最重"},
- {id:"flank",name:"↗️ 側翼包抄",mod:4,merit:16,cas:0.12,desc:"迂迴敵後切斷補給，勝算較高（素質<30 無法執行）"},
- {id:"night",name:"🌙 夜襲奇襲",mod:4,merit:22,cas:0.15,desc:"乘夜摸營，成則奇功，敗則潰散（素質<30 無法執行）"},
- {id:"hold",name:"🛡️ 死守待援",mod:5,merit:10,cas:0.05,desc:"穩紮穩打等友軍，傷亡最低但戰功少"}
 ];
 let L=null;
 function ltBossKey(st){return Object.keys(L.rel).find(k=>st.boss.includes(k))||null}
@@ -3036,7 +3044,7 @@ function ltNew(){
  L={stage:0,merit:0,rank:0,wounds:0,wins:0,losses:0,over:false,purgeDone:false,phase:"fight",
     quality:50,discipline:50,rival:Math.round(rnd(35,65)),purgeChoice:"",
     troops:RANKS[0].troops,totalCas:0,wounded:false,promoDelay:false,dead:false,
-    scout:null,negStep:0,negScore:0,negChoice:"",negResult:"",
+    negStep:0,negScore:0,negChoice:"",negResult:"",
     stageMods:STAGES.map(()=>Math.round(rnd(-7,8))),
     rel:{"何應欽":50,"白崇禧":50,"李宗仁":50,"葉挺":60,"蔣中正":50,"陳銘樞":50}};
  $("log").innerHTML="";
@@ -3052,7 +3060,6 @@ function ltLoad(){try{const d=JSON.parse(localStorage.getItem(LT_KEY));
  if(d.wounded==null)d.wounded=false;
  if(d.promoDelay==null)d.promoDelay=false;
  if(d.dead==null)d.dead=false;
- if(d.scout===undefined)d.scout=null;
  if(typeof d.negStep!=="number")d.negStep=0;
  if(typeof d.negScore!=="number")d.negScore=0;
  if(d.negChoice==null)d.negChoice="";
@@ -3083,7 +3090,7 @@ function ltRelHTML(){return "<div class='rel'>"+Object.entries(L.rel).map(([k,v]
 function ltWarnHTML(){
  let w="";
  if(L.discipline<25)w+="<div class='muted' style='color:#ffb0a6;margin-top:8px'>⚠️ 軍紀 "+Math.round(L.discipline)+" 已低於 25：再開戰恐陣前逃兵、譁變，先整肅軍紀。</div>";
- if(L.quality<30)w+="<div class='muted' style='color:#ffb0a6;margin-top:8px'>⚠️ 部隊素質 "+Math.round(L.quality)+" 低於 30：新兵太多，夜襲與側翼包抄無法執行。</div>";
+ if(L.quality<30)w+="<div class='muted' style='color:#ffb0a6;margin-top:8px'>⚠️ 部隊素質 "+Math.round(L.quality)+" 低於 30：新兵太多，擲彈／迫擊砲／砲火覆蓋無法執行，命中也下降。</div>";
  if(L.wounded)w+="<div class='muted' style='color:#ffb0a6;margin-top:8px'>🩹 你負傷未癒：下一戰戰力下降，升遷順延。營區日常可休整養傷。</div>";
  if(L.troops<ltMaxTroops()*0.5)w+="<div class='muted' style='color:#ffb0a6;margin-top:8px'>⚠️ 兵力只剩編制一半不到（"+L.troops.toLocaleString()+" / "+ltMaxTroops().toLocaleString()+"），考慮招募補員（代價是素質與軍紀）。</div>";
  return w;
@@ -3099,79 +3106,33 @@ function ltDetail(st,rk,next){
    {t:"🎯 嚴格訓練",d:"部隊素質 +9、軍紀 -2",fn:()=>{L.quality=clamp(L.quality+9,0,100);L.discipline=clamp(L.discipline-2,0,100);return "你帶部隊操練刺槍、射擊與夜間行軍，素質升至 "+Math.round(L.quality)+"。"}},
    {t:"🧭 整肅軍紀",d:"軍紀 +10，長官印象佳",fn:()=>{L.discipline=clamp(L.discipline+10,0,100);Object.keys(L.rel).forEach(k=>L.rel[k]=clamp(L.rel[k]+2,0,100));return "整肅軍紀、清查空額，"+st.boss.split("（")[0]+"巡營時點頭稱許。軍紀 "+Math.round(L.discipline)+"。"}}
   ];
-  if(L.troops<ltMaxTroops()*0.98)daily.push(
-   {t:"🪖 招募補員",d:"補滿編制 "+ltMaxTroops().toLocaleString()+" 人，但抓壯丁拉低素質 -8、軍紀 -6",fn:()=>{
+  daily.push(
+   {t:"🪖 招募補員",dis:L.troops>=ltMaxTroops()*0.98,why:"已滿編，不必招募",d:"補滿編制 "+ltMaxTroops().toLocaleString()+" 人，但抓壯丁拉低素質 -8、軍紀 -6",fn:()=>{
      const add=ltMaxTroops()-L.troops;L.troops=ltMaxTroops();
      L.quality=clamp(L.quality-8,0,100);L.discipline=clamp(L.discipline-6,0,100);
      return "招募補員 "+add.toLocaleString()+" 人，編制補滿。只是新兵多是抓來的壯丁，素質降至 "+Math.round(L.quality)+"、軍紀 "+Math.round(L.discipline)+"。"}});
-  else daily.push(
-   {t:"🛌 休整養傷",d:"傷勢痊癒，軍紀 +4、素質 +2",fn:()=>{L.wounded=false;L.discipline=clamp(L.discipline+4,0,100);L.quality=clamp(L.quality+2,0,100);return "部隊休整，你的傷也養好了。軍紀 "+Math.round(L.discipline)+"、素質 "+Math.round(L.quality)+"。"}});
+  daily.push(
+   {t:"🛌 休整養傷",dis:!L.wounded,why:"未負傷，不必休整養傷",d:"傷勢痊癒，軍紀 +4、素質 +2",fn:()=>{L.wounded=false;L.discipline=clamp(L.discipline+4,0,100);L.quality=clamp(L.quality+2,0,100);return "部隊休整，你的傷也養好了。軍紀 "+Math.round(L.discipline)+"、素質 "+Math.round(L.quality)+"。"}});
   daily.push(
    {t:"🏃 與同袍競爭",d:"戰功 +2、軍紀 -3，同袍關係緊張",fn:()=>{L.merit+=2;L.rival=clamp(L.rival+8,0,100);L.discipline=clamp(L.discipline-3,0,100);return "你在軍官會議上搶先報告訓練成果，戰功 +2。同袍看你的眼神多了幾分較勁。"}},
    {t:"✋ 主動請纓",d:"請戰先鋒：打贏戰功 ×1.6，但傷亡更重、負傷與殉國風險大增",fn:()=>{L.volunteer=true;const b=ltBossKey(st);if(b)L.rel[b]=clamp(L.rel[b]+6,0,100);return "你向"+st.boss.split("（")[0]+"請纓打先鋒。長官：「好，"+st.name+"的先鋒就是你。」戰功大增，命也押上了。"}});
   daily.forEach(x=>{const btn=document.createElement("button");
-   btn.innerHTML=x.t+"<br><span style='font-size:12px;color:var(--muted)'>"+x.d+"</span>";
+   btn.disabled=!!x.dis;if(x.dis)btn.style.opacity=".45";
+   btn.innerHTML=x.t+"<br><span style='font-size:12px;color:var(--muted)'>"+(x.dis?x.why:x.d)+"</span>";
    btn.onclick=()=>{const msg=x.fn();log(msg,"",st.date);L.phase="fight";ltSave();ltRender()};
    bb2.appendChild(btn)});
   return;
  }
- if(L.stage===0){ltTacDetail(st,rk,next);return}
- if(L.stage===STAGES.length-1){ltNegDetail(st,rk,next);return}
- let html="<h2>"+st.name+"</h2><div class='muted'>"+st.date+" · "+prov[st.prov].name+"<br>長官：<b style='color:var(--gold)'>"+st.boss+"</b><br>敵將：<b style='color:#ffb0a6'>"+st.enemy+"</b><br><br>"+st.desc+"</div>";
- html+="<div class='guide'>🔎 戰場線索："+st.hint+"</div>";
- html+="<div class='muted' style='margin-top:10px'>你現為 <b style='color:var(--gold)'>"+rk.r+" "+rk.post+"</b>，兵力 "+L.troops.toLocaleString()+" / "+rk.troops.toLocaleString()+" 人，戰功 "+L.merit+
-  (next?"，距升"+next.r+"還差 "+Math.max(0,next.need-L.merit)+" 戰功（長官關係須 ≥40 才升得上去）。":"，已至軍階頂點。")+"</div>";
- html+=ltWarnHTML()+ltRelHTML();
- box.innerHTML=html;
- const bb=document.createElement("div");bb.className="btns";bb.id="lt-btns";box.appendChild(bb);
- if(!L.scout){
-  const head=document.createElement("div");head.className="muted";head.style.marginTop="10px";
-  head.textContent="開戰前，先派尖兵摸清敵情？（成功率看部隊素質，失敗會打草驚蛇）";
-  box.insertBefore(head,bb);
-  const p=Math.round(clamp(45+L.quality*0.5,50,90));
-  const b1=document.createElement("button");
-  b1.innerHTML="🔭 派尖兵偵查<br><span style='font-size:12px;color:var(--muted)'>成功率約 "+p+"%：確認敵軍弱點戰術；失敗損兵約2%、敵軍警戒上升</span>";
-  b1.onclick=()=>ltScout(st);
-  const b2=document.createElement("button");
-  b2.innerHTML="⚔️ 不偵查，直接開戰<br><span style='font-size:12px;color:var(--muted)'>靠戰場線索自己判斷弱點</span>";
-  b2.onclick=()=>{L.scout={skip:true};log("你決定不偵查，依線索判斷敵情，直接部署。","",st.date);ltSave();ltRender()};
-  bb.appendChild(b1);bb.appendChild(b2);
-  return;
- }
- const head=document.createElement("div");head.className="muted";head.style.marginTop="10px";
- head.textContent=L.scout.ok?"尖兵回報：敵軍弱點已確認（下方標示）。選擇戰術：":
-  L.scout.skip?"選擇戰術（未偵查，弱點靠自己判斷）：":"尖兵被發現，敵軍已警戒。選擇戰術：";
- box.insertBefore(head,bb);
- TACTICS.forEach(t=>{
-  const btn=document.createElement("button");
-  const locked=L.quality<30&&(t.id==="night"||t.id==="flank");
-  btn.innerHTML=t.name+(L.scout.ok&&t.id===st.weak?" ⭐敵軍弱點":"")+
-   "<br><span style='font-size:12px;color:var(--muted)'>"+t.desc+(locked?"（素質不足，無法執行）":"")+"</span>";
-  btn.disabled=locked;
-  btn.onclick=()=>ltFight(t);
-  bb.appendChild(btn);
- });
-}
-function ltScout(st){
- const p=clamp(45+L.quality*0.5,50,90)/100;
- if(Math.random()<p){
-  L.scout={ok:true};
-  const weakName=TACTICS.find(t=>t.id===st.weak).name;
-  log("尖兵摸清敵情："+st.name+"的弱點是「"+weakName+"」。","good",st.date);
-  modal("🔭 偵查成功","尖兵回報："+st.hint+"\n\n結論：這一仗用「"+weakName+"」最克敵。",[{t:"部署作戰",primary:true}]);
- }else{
-  const loss=Math.max(1,Math.round(L.troops*0.02));
-  L.troops=Math.max(1,L.troops-loss);L.totalCas+=loss;
-  L.scout={ok:false,alert:true};
-  log("尖兵被敵軍發現，折損 "+loss+" 人，敵軍警戒上升。","bad",st.date);
-  modal("🔭 偵查失敗","尖兵被發現，折損 "+loss+" 人。敵軍加強警戒，這一仗更難打了——只能靠線索判斷。",[{t:"照打",primary:true}]);
- }
- ltSave();ltRender();
+ if(L.stage<STAGES.length-1){ltTacDetail(st,rk,next);return} /* v9.0 九場戰役全格子戰，最後一關談判 */
+ ltNegDetail(st,rk,next);
 }
 function ltDock(st){
  $("dock").innerHTML='<div class="orders">進度<b>'+(L.over?"完成":"第 "+(L.stage+1)+" / "+STAGES.length+" 戰")+"</b></div>"+
-  '<button id="d-home">🏠 回模式選擇</button><button id="d-map" class="primary">📍 定位戰場</button>';
+  '<button id="d-home">🏠 回模式選擇</button><button id="d-mapshow">🗺️ 中國地圖</button><button id="d-map" class="primary">📍 定位戰場</button>';
+ const _ms=$("d-mapshow");if(_ms)_ms.onclick=()=>{const w=$("mapwrap");const show=w.style.display==="none"||getComputedStyle(w).display==="none";w.style.display=show?"block":"none";w.style.maxHeight=show?"220px":"";_ms.textContent=show?"🗺️ 收合地圖":"🗺️ 中國地圖"};
  $("d-home").onclick=()=>$("home").classList.add("show");
+ if(!L.over&&L.phase!=="daily"&&L.stage<STAGES.length-1&&L.tac&&!L.tac.done){const m=$("d-map");m.textContent="⏭️ 結束回合";$("d-home").textContent="🏠 首頁";
+  setTimeout(()=>{m.onclick=()=>tacAction("end")},0)}
  $("d-map").onclick=()=>{const c=LABEL_OFF[st.prov]||CENT[st.prov];view.w=520;view.h=395;
   view.x=clamp(c[0]-260,0,480);view.y=clamp(c[1]-197,0,365);applyView();toast(st.name+" · "+prov[st.prov].name)};
 }
@@ -3195,7 +3156,7 @@ function ltPromote(st,bossName,newWound){
  return "";
 }
 function ltAdvance(st){
- L.volunteer=false;L.scout=null;L.tac=null;L.rival=clamp(L.rival+rnd(-6,10),0,100);
+ L.volunteer=false;L.tac=null;L.rival=clamp(L.rival+rnd(-6,10),0,100);
  L.stage++;L.phase=L.stage<STAGES.length?"daily":"fight";
  ltSave();
  if(L.stage===4&&!L.purgeDone){L.purgeDone=true;ltPurge();ltSave()}
@@ -3206,23 +3167,147 @@ function ltAdvance(st){
  toast("先處理營區日常，再打："+ns.name);
 }
 
-/* ===== v8.3 少尉格子兵推原型：汀泗橋 6x8（抽象比例尺，引擎可放大） =====
-   少尉：1格≈10m、1棋=1班；升階只改標籤/數值，棋子上限4顆不變。 */
-const TAC_TERRAIN=["..T..^",".T#..T",".T=T..","~~=~~f","..=T..",".T.=..","T..=T.","..==.."]; /* v8.7 橋頭機槍後退一格進北岸碉堡(2,1)，橋頭兩側掩體(1,2)/(3,2)給守軍班，守軍可上橋面(2,3)封橋 */
-const TAC_TNAME={".":"平地","=":"道路","T":"掩體","^":"高地","~":"河","f":"淺灘","#":"橋頭碉堡"};
+/* ===== v9.0 少尉格子兵推：6x8 抽象比例尺，九場戰役共用引擎 =====
+   少尉1格≈10m、1棋=1班；中/上尉1格≈30m、1棋=1排；校官1格≈100m、1棋=1營；將官1格≈300m、1棋=1團。
+   棋子上限固定4顆，升階只改標籤/人數/武器名稱；沒升階就以原規模打下一關，不另做版本。 */
+const TAC_CFG=[
+ {terrain:["..T..^",".T#..T",".T=T..","~~=~~f","..=T..",".T.=..","T..=T.","..==.."],
+  turnLimit:7,grenades:2,allyGoal:[0,2],blockCell:{x:2,y:3},objCell:{x:2,y:1},approachCell:{x:2,y:3},blockName:"橋面",blockers:["e1","e2"],
+  labels:{"2,3":"🌉橋面 ★勝利格","2,1":"北岸碉堡 ★勝利格"},objCells:["2,1","2,3"],
+  title:"汀泗橋 · 格子兵推",main:"7 回合內奪橋",winTitle:"🏆 奪下橋頭",loseTitle:"💥 汀泗橋失利",
+  guide:"<b>正面打法</b>：橋頭機槍退在北岸碉堡，第一回合射程搆不到，先推進到射程內（移動會吃守軍警戒攔截）；壓制守軍與橋頭機槍（≥80釘死、警戒取消），我軍逼近橋面時西守軍班會上橋封橋，要先集火／擲彈打退它，再走上金框「🌉橋面 ★勝利格」。繞東側淺灘可從側後夾擊東守軍、分散橋頭火力。",
+  winDesc:"任一我軍單位站上金框「🌉橋面 ★勝利格」（河中央）——但橋頭機槍未被壓制≥80／殲滅前站上去不算奪橋，且封橋守軍占著橋面時要先打退它；或站上金框「北岸碉堡 ★勝利格」；或敵軍全滅。",
+  msg:"連長命令：7回合內奪橋。橋頭機槍退在北岸碉堡裡（第一回合射程搆不到，要先推進），橋頭兩側掩體各有一個守軍班警戒；我軍逼近橋面時，西守軍班會上橋封橋阻攔。正面打法：先推進壓制守軍與橋頭機槍（壓制≥80釘死、警戒取消），打退封橋守軍，再走上「🌉橋面 ★勝利格」。繞東側淺灘可從側後夾擊守軍。次命令：左翼友軍不潰散、我部傷亡<30%。"},
+ {terrain:[".T..^T","..#T.D",".T==TT","T.==.T","..==T.",".T==..","T.==T.","..==.."],
+  turnLimit:7,grenades:3,allyGoal:[1,2],blockCell:{x:2,y:2},objCell:{x:2,y:1},approachCell:{x:2,y:2},supplyCell:{x:5,y:1},sub3:"斷補給",
+  blockName:"車站前路口",blockers:["e1"],
+  labels:{"2,1":"🚉車站 ★勝利格","5,1":"📦補給站 ☆斷補給"},objCells:["2,1","5,1"],
+  title:"賀勝橋 · 車站格子戰",main:"7 回合內奪車站",winTitle:"🏆 奪下賀勝橋車站",loseTitle:"💥 賀勝橋失利",
+  guide:"<b>兩種打法</b>：正面沿鐵路推進，壓制車站機槍與督戰隊（≥80釘死、警戒取消），督戰隊逼近時會上車站前路口封堵，要先集火／擲彈打退它，再攻入金框「🚉車站 ★勝利格」（或機槍釘死後站上車站前路口）；<b>側翼打法</b>：繞東側高地（命中+10）佔領金框「📦補給站」斷補給，敵全體壓制+40士氣崩，再回頭奪車站——但補給站守軍與車站守軍會警戒攔截。吳佩孚督戰，正面士氣繃到極點，斷他後路他就慌。",
+  winDesc:"任一我軍單位攻入金框「🚉車站 ★勝利格」；或車站機槍被壓制≥80／殲滅後，站上車站正前方路口（督戰隊封堵的那格，要先打退它）；或守軍全滅。佔領金框「📦補給站」不斷勝負，但敵全體壓制+40（斷補給次命令）。",
+  msg:"葉挺命令：7回合內奪下賀勝橋車站。吳佩孚親自督戰、斬退兵立威——車站機槍守在金框「🚉車站 ★勝利格」，督戰隊在車站左側掩體警戒，我軍逼近時會上車站前路口封堵。正面硬啃傷亡必重；繞東側高地佔領金框「📦補給站」可斷敵補給（敵全體壓制+40、士氣崩），再回頭奪車站。次命令：友軍不潰散、傷亡<30%、斷補給。"},
+ {terrain:[".T.^T.",".T#T.D","TT==TT",".T==T.","T.==.T",".T==T.","T..=T.","..==.."],
+  turnLimit:10,grenades:3,allyGoal:[1,2],blockCell:{x:2,y:2},objCell:{x:2,y:1},approachCell:{x:2,y:2},supplyCell:{x:5,y:1},sub3:"斷糧倉",
+  blockName:"城門前",blockers:["e1"],
+  labels:{"2,1":"🏯城門 ★勝利格","5,1":"🍚糧倉 ☆斷糧"},objCells:["2,1","5,1"],
+  title:"武昌圍城 · 格子兵推",main:"10 回合內迫降武昌",winTitle:"🏆 武昌迫降",loseTitle:"💥 武昌圍城失利",
+  foes:[{id:"e0",name:"城門機槍",x:2,y:1,ratio:0.55,mg:true,post:[2,1]},
+        {id:"e1",name:"西城牆守軍",x:1,y:2,ratio:0.7,post:[1,2]},
+        {id:"e2",name:"東城牆守軍",x:3,y:2,ratio:0.7,post:[3,2]},
+        {id:"e3",name:"糧倉守軍",x:5,y:2,ratio:0.6,post:[5,2]}],
+  guide:"<b>圍城打法</b>（本關弱點）：城內糧盡，劉玉春只等你強攻送死。佔領東側金框「🍚糧倉」斷糧，敵全體壓制+40；再壓制城門機槍（≥80釘死）站上城門前勸降，或直接攻入金框「🏯城門 ★勝利格」。正面硬啃城牆傷亡最重。",
+  winDesc:"任一我軍單位攻入金框「🏯城門 ★勝利格」；或城門機槍被壓制≥80／殲滅後站上城門前（西城牆守軍會上前封堵，要先打退）；或守軍全滅。佔領「🍚糧倉」敵全體壓制+40（斷糧次命令）。",
+  msg:"陳銘樞命令：10回合內迫降武昌。劉玉春死守四十餘日、城內糧盡——別拿人命填城牆。城門機槍守在金框「🏯城門 ★勝利格」，兩側城牆守軍警戒，我軍逼近時西城牆守軍會上城門前封堵。繞東側佔領金框「🍚糧倉」斷糧，敵全體壓制+40，再壓制城門機槍、站上城門前勸降。次命令：友軍不潰散、傷亡<30%、斷糧倉。"},
+ {terrain:["T.^..T",".T.T#^","^.T=TT","T.==.^",".T==T.","^.==.T","T..=T.","..==.."],
+  turnLimit:10,grenades:3,allyGoal:[0,2],blockCell:{x:4,y:2},objCell:{x:4,y:1},approachCell:{x:4,y:2},subCell:{x:0,y:2},sub3:"佔西側高地",
+  blockName:"嶺口",blockers:["e2"],advancers:["e2"],
+  labels:{"4,1":"⛰️馬回嶺指揮所 ★勝利格","0,2":"西側高地 ☆次命令"},objCells:["4,1","0,2"],
+  title:"德安・馬回嶺 · 格子兵推",main:"9 回合內奪馬回嶺",winTitle:"🏆 奪下馬回嶺",loseTitle:"💥 馬回嶺失利",
+  foes:[{id:"e0",name:"嶺上機槍",x:4,y:1,ratio:0.5,mg:true,post:[4,1]},
+        {id:"e1",name:"西側雜牌軍",x:1,y:2,ratio:0.6,post:[1,2]},
+        {id:"e2",name:"正面主力",x:3,y:2,ratio:0.7,post:[3,2]},
+        {id:"e3",name:"東側守軍",x:5,y:2,ratio:0.7,post:[5,2]}],
+  guide:"<b>側翼打法</b>（本關弱點）：孫傳芳主力在正面（會主動反擊推進），西側是雜牌部隊。先佔西側高地（命中+10、次命令），從側翼夾擊嶺上機槍，壓制≥80後站上嶺口，或攻入金框「⛰️馬回嶺指揮所 ★勝利格」。山地掩體多，善用掩體減傷。",
+  winDesc:"任一我軍單位攻入金框「⛰️馬回嶺指揮所 ★勝利格」；或嶺上機槍被壓制≥80／殲滅後站上嶺口（正面主力會上嶺口封堵，要先打退）；或敵軍全滅。佔領西側高地完成次命令。",
+  msg:"李宗仁命令：9回合內奪下馬回嶺。孫傳芳主力正面壓境、會主動反擊，西側卻是雜牌部隊。嶺上機槍守在金框「⛰️馬回嶺指揮所 ★勝利格」。從西側高地繞側翼夾擊（高地命中+10），壓制嶺上機槍再奪嶺。次命令：友軍不潰散、傷亡<30%、佔西側高地。"},
+ {terrain:[".T.^T.","..#T.D","~~=~~f",".T==T.","T.==.T",".T.=T.","T..=..","..==.."],
+  turnLimit:8,grenades:4,allyGoal:[1,3],blockCell:{x:2,y:2},objCell:{x:2,y:1},approachCell:{x:2,y:2},supplyCell:{x:5,y:1},sub3:"斷彈藥庫",
+  blockName:"橋面",blockers:["e1"],advancers:["e2"],
+  labels:{"2,1":"🎯江岸砲台 ★勝利格","2,2":"🌉橋面","5,1":"💣彈藥庫 ☆斷彈藥"},objCells:["2,1","5,1"],
+  title:"南京之戰 · 格子兵推",main:"8 回合內奪江岸砲台",winTitle:"🏆 南京到手",loseTitle:"💥 南京失利",
+  foes:[{id:"e0",name:"江岸機槍",x:2,y:1,ratio:0.65,mg:true,post:[2,1]},
+        {id:"e1",name:"西岸守軍",x:1,y:1,ratio:0.75,post:[1,1]},
+        {id:"e2",name:"渡江先鋒",x:3,y:3,ratio:0.75,post:[3,3]},
+        {id:"e3",name:"彈藥庫守軍",x:5,y:2,ratio:0.65,post:[5,2]}],
+  guide:"<b>半渡反擊</b>（本關弱點）：直魯聯軍渡江未穩，渡江先鋒已上南岸會主動推進。先集火打退先鋒、壓制江岸機槍（≥80釘死），站上橋面或攻入金框「🎯江岸砲台 ★勝利格」；繞東側淺灘佔「💣彈藥庫」斷彈藥，敵全體壓制+40。拖下去他的砲兵就上岸了。",
+  winDesc:"任一我軍單位攻入金框「🎯江岸砲台 ★勝利格」；或江岸機槍被壓制≥80／殲滅後站上橋面（西岸守軍會上橋封堵，要先打退）；或敵軍全滅。佔領「💣彈藥庫」敵全體壓制+40（斷彈藥次命令）。",
+  msg:"白崇禧命令：8回合內奪下江岸砲台，拿下南京。張宗昌直魯聯軍渡江反撲、立足未穩，渡江先鋒已在南岸。趁半渡正面反擊：打退先鋒、壓制江岸機槍、站上橋面奪砲台；東側淺灘可繞去佔彈藥庫斷彈藥。次命令：友軍不潰散、傷亡<30%、斷彈藥庫。"},
+ {terrain:["^T..T.",".T#^TD","TT==TT","~~=~~f",".T==T.","T.==.^",".T.=T.","..==.."],
+  turnLimit:12,grenades:4,allyGoal:[1,4],blockCell:{x:2,y:3},objCell:{x:2,y:1},approachCell:{x:2,y:3},subKill:"e3",sub3:"殲滅渡江先鋒",
+  blockName:"橋面",blockers:["e1"],advancers:["e3"],
+  labels:{"2,1":"🎯江岸指揮所 ★勝利格","2,3":"🌉橋面"},objCells:["2,1"],
+  title:"龍潭大戰 · 格子兵推",main:"12 回合內奪江岸指揮所",winTitle:"🏆 龍潭大捷",loseTitle:"💥 龍潭失利",
+  foes:[{id:"e0",name:"江岸重機槍",x:2,y:1,ratio:0.75,mg:true,post:[2,1]},
+        {id:"e1",name:"西岸守軍",x:1,y:2,ratio:0.85,post:[1,2]},
+        {id:"e2",name:"東岸守軍",x:3,y:2,ratio:0.85,post:[3,2]},
+        {id:"e3",name:"渡江先鋒",x:4,y:4,ratio:0.8,post:[4,4]},
+        {id:"e4",name:"東側守軍",x:5,y:2,ratio:0.7,post:[5,2]}],
+  guide:"<b>正面反擊</b>（本關弱點）：孫傳芳渡江未穩，江岸開闊，迂迴部隊暴露在火力下。先殲滅南岸渡江先鋒（次命令），集中火力壓制江岸重機槍與兩岸守軍（≥80釘死），站上橋面或攻入金框「🎯江岸指揮所 ★勝利格」，把他推回江裡。這是北伐最兇險的一仗。",
+  winDesc:"任一我軍單位攻入金框「🎯江岸指揮所 ★勝利格」；或江岸重機槍被壓制≥80／殲滅後站上橋面（西岸守軍會上橋封堵，要先打退）；或敵軍全滅。殲滅渡江先鋒完成次命令。",
+  msg:"何應欽命令：12回合內奪下江岸指揮所。孫傳芳傾五省之兵渡江，渡江先鋒已上南岸並主動推進，江岸重機槍與兩岸守軍火力全開。正面反擊：先殲先鋒、壓制重機槍、站上橋面奪指揮所。輸了，南京不保。次命令：友軍不潰散、傷亡<30%、殲滅渡江先鋒。"},
+ {terrain:[".T..^T","..#T.D",".T==TT","T.==.T",".T==T.","..==T.","T..=..","..==.."],
+  turnLimit:8,grenades:3,allyGoal:[1,2],blockCell:{x:2,y:2},objCell:{x:2,y:1},approachCell:{x:2,y:2},supplyCell:{x:5,y:1},sub3:"斷退路",
+  blockName:"車站前路口",blockers:["e1"],
+  labels:{"2,1":"🚉徐州車站 ★勝利格","5,1":"🛤️退路樞紐 ☆斷退路"},objCells:["2,1","5,1"],
+  title:"徐州之戰 · 格子兵推",main:"8 回合內奪徐州車站",winTitle:"🏆 奪下徐州",loseTitle:"💥 徐州失利",
+  foes:[{id:"e0",name:"車站機槍",x:2,y:1,ratio:0.6,mg:true,post:[2,1]},
+        {id:"e1",name:"西側守軍",x:1,y:2,ratio:0.75,post:[1,2]},
+        {id:"e2",name:"東側守軍",x:4,y:2,ratio:0.75,post:[4,2]},
+        {id:"e3",name:"退路守軍",x:5,y:2,ratio:0.65,post:[5,2]}],
+  guide:"<b>迂迴斷退路</b>（本關弱點）：張宗昌、孫傳芳殘部邊打邊退，退路一斷就全軍潰散。繞東側高地佔領金框「🛤️退路樞紐」，敵全體壓制+40；再壓制車站機槍攻入金框「🚉徐州車站 ★勝利格」。慢慢等只會讓他逃回山東重整。",
+  winDesc:"任一我軍單位攻入金框「🚉徐州車站 ★勝利格」；或車站機槍被壓制≥80／殲滅後站上車站前路口（西側守軍會封堵，要先打退）；或敵軍全滅。佔領「🛤️退路樞紐」敵全體壓制+40（斷退路次命令）。",
+  msg:"蔣中正命令：8回合內奪下徐州車站。二次北伐，殘部邊打邊退。車站機槍守在金框「🚉徐州車站 ★勝利格」，東側金框「🛤️退路樞紐」是他們的退路——繞過去佔領斷退路，敵全體壓制+40，再回頭奪車站。次命令：友軍不潰散、傷亡<30%、斷退路。"},
+ {terrain:["..=...",".T=T#T","TT==TT",".T==T.","T.==.T",".T==T.","T..=T.","..==.."],
+  turnLimit:10,grenades:3,allyGoal:[0,2],blockCell:{x:2,y:0},objCell:{x:2,y:0},exitHQ:true,surviveWin:true,subKill:"e3",sub3:"擊退南追擊軍",
+  blockName:"北門出口",blockers:["e1","e2"],advancers:["e3"],
+  labels:{"2,0":"🚪北門出口 ★突圍格"},objCells:["2,0"],
+  title:"濟南事件 · 突圍格子戰",main:"10 回合內突圍或死守待援",winTitle:"🏆 突圍成功",loseTitle:"💥 濟南陷落",
+  foes:[{id:"e0",name:"日軍機槍",x:4,y:1,ratio:0.7,mg:true,post:[4,1]},
+        {id:"e1",name:"西包圍軍",x:1,y:2,ratio:0.68,post:[1,2]},
+        {id:"e2",name:"東包圍軍",x:3,y:2,ratio:0.68,post:[3,2]},
+        {id:"e3",name:"南追擊軍",x:5,y:5,ratio:0.6,post:[5,5]}],
+  guide:"<b>死守／突圍</b>（本關弱點）：日軍火力遠勝我軍，正面強攻機槍是送死。兩條路：壓制包圍軍（≥80釘死、警戒取消），掩護★本部衝上金框「🚪北門出口 ★突圍格」；或依托掩體死守滿10回合待援。南追擊軍會從背後推進，別被夾死。保住部隊就是勝利。",
+  winDesc:"★本部站上金框「🚪北門出口 ★突圍格」突圍成功（包圍軍逼近時會上出口封堵，要先壓制／打退）；或死守滿10回合待援成功；或敵軍全滅。★本部被殲滅即敗北。擊退南追擊軍完成次命令。",
+  msg:"總司令命令：繞道北上，但你部已被日軍包圍在濟南城內。日軍機槍火力兇猛，東西包圍軍警戒封堵，南追擊軍從背後逼近。壓制包圍軍、掩護★本部衝北門出口突圍；或依托掩體死守10回合待援。次命令：友軍不潰散、傷亡<30%、擊退南追擊軍。"},
+ {terrain:[".T.^T.","..#T.D","TT==TT",".T==T.","^T==T.",".T.=..","T..=T.","..==.."],
+  turnLimit:10,grenades:4,allyGoal:[1,2],blockCell:{x:2,y:2},objCell:{x:2,y:1},approachCell:{x:2,y:2},supplyCell:{x:5,y:1},sub3:"切斷京津聯絡",
+  blockName:"城門前",blockers:["e1"],
+  labels:{"2,1":"🏯北京城門 ★勝利格","5,1":"🛤️京津鐵路站 ☆切聯絡"},objCells:["2,1","5,1"],
+  title:"京津之戰 · 格子兵推",main:"10 回合內奪北京城門",winTitle:"🏆 北京到手",loseTitle:"💥 京津失利",
+  foes:[{id:"e0",name:"城門機槍",x:2,y:1,ratio:0.7,mg:true,post:[2,1]},
+        {id:"e1",name:"西城牆守軍",x:1,y:2,ratio:0.85,post:[1,2]},
+        {id:"e2",name:"東城牆守軍",x:3,y:2,ratio:0.85,post:[3,2]},
+        {id:"e3",name:"鐵路站守軍",x:5,y:2,ratio:0.7,post:[5,2]}],
+  guide:"<b>迂迴包抄</b>（本關弱點）：奉軍退守京津，城防堅固。繞東側佔領金框「🛤️京津鐵路站」切斷京津聯絡，敵全體壓制+40，北京不攻自下；再壓制城門機槍攻入金框「🏯北京城門 ★勝利格」。張作霖已出關，拿下北京，北伐就差最後一步。",
+  winDesc:"任一我軍單位攻入金框「🏯北京城門 ★勝利格」；或城門機槍被壓制≥80／殲滅後站上城門前（西城牆守軍會封堵，要先打退）；或敵軍全滅。佔領「🛤️京津鐵路站」敵全體壓制+40（切斷京津聯絡次命令）。",
+  msg:"白崇禧命令：10回合內奪下北京城門。奉軍退守京津，城門機槍與兩側城牆守軍火力堅固。迂迴東側佔領金框「🛤️京津鐵路站」切斷京津聯絡，敵全體壓制+40，再攻城門。次命令：友軍不潰散、傷亡<30%、切斷京津聯絡。"}
+];
+const TAC_TNAME={".":"平地","=":"道路","T":"掩體","^":"高地","~":"河","f":"淺灘","#":"碉堡工事","D":"補給站"};
+function tacCfg(){return TAC_CFG[Math.min(L.stage,TAC_CFG.length-1)]}
+function tacWord(){return L.rank===0?"班":L.rank<=2?"排":L.rank<=5?"營":"團"}
+function tacMgName(){return L.rank===0?"輕機槍組":L.rank<=2?"機槍排":L.rank<=5?"機槍營":"砲兵營"}
+function tacGrenName(){return L.rank<=2?"擲彈":L.rank<=5?"迫擊砲":"砲火覆蓋"}
 function tacScale(){return L.rank===0?"1格≈10公尺 · 1棋=1班（約10人）":L.rank<=2?"1格≈30公尺 · 1棋=1排":L.rank<=5?"1格≈100公尺 · 1棋=1營":"1格≈300公尺 · 1棋=1團"}
 function tacNew(){
- const hp=Math.max(10,Math.round(L.troops/3));
- L.tac={v:2,turn:1,sel:"p0",mode:"move",grenades:2,done:false,hist:[],fx:null,msg:"連長命令：7回合內奪橋。橋頭機槍退在北岸碉堡裡（第一回合射程搆不到，要先推進），橋頭兩側掩體各有一個守軍班警戒；我軍逼近橋面時，西守軍班會上橋封橋阻攔。正面打法：先推進壓制守軍與橋頭機槍（壓制≥80釘死、警戒取消），打退封橋守軍，再走上「🌉橋面 ★勝利格」。繞東側淺灘可從側後夾擊守軍。次命令：左翼友軍班不潰散、我部傷亡<30%。",
-  units:[
-   {id:"p0",side:"me",name:"★本部班",x:1,y:6,hp:hp,max:hp,sup:0,ap:2,mg:false,ow:false},
-   {id:"p1",side:"me",name:"二班",x:2,y:7,hp:hp,max:hp,sup:0,ap:2,mg:false,ow:false},
-   {id:"p2",side:"me",name:"三班",x:4,y:6,hp:hp,max:hp,sup:0,ap:2,mg:false,ow:false},
-   {id:"p3",side:"me",name:"輕機槍組",x:3,y:7,hp:Math.max(5,hp-3),max:Math.max(5,hp-3),sup:0,ap:2,mg:true,ow:false},
-   {id:"a0",side:"ally",name:"友軍班",x:0,y:5,hp:12,max:12,sup:0,ap:2,mg:false,ow:false},
-   {id:"e0",side:"foe",name:"橋頭機槍",x:2,y:1,hp:7,max:7,sup:0,ap:2,mg:true,ow:true},
-   {id:"e1",side:"foe",name:"西守軍班",x:1,y:2,hp:8,max:8,sup:0,ap:2,mg:false,ow:true},
-   {id:"e2",side:"foe",name:"東守軍班",x:3,y:2,hp:8,max:8,sup:0,ap:2,mg:false,ow:true}]};
+ const hp=Math.max(10,Math.round(L.troops/3)),cfg=tacCfg(),w=tacWord(),st=STAGES[L.stage];
+ let pre="";
+ if(L.discipline<25){const fled=Math.round(L.troops*0.15);L.troops=Math.max(1,L.troops-fled);L.totalCas+=fled;
+  const b=ltBossKey(st);if(b)L.rel[b]=clamp(L.rel[b]-12,0,100);L.discipline=28;
+  pre="⚠️ 開戰前軍紀崩壞，"+fled.toLocaleString()+" 人陣前逃散，你槍斃逃兵才穩住部隊（長官關係-12）。";}
+ if(L.wounded)pre+="🩹 你負傷帶隊，部隊命中下降、★本部開局帶壓制。";
+ const mine=[
+   {id:"p0",side:"me",name:"★本部"+w,x:1,y:6,hp:hp,max:hp,sup:L.wounded?30:0,ap:2,mg:false,ow:false},
+   {id:"p1",side:"me",name:"二"+w,x:2,y:7,hp:hp,max:hp,sup:0,ap:2,mg:false,ow:false},
+   {id:"p2",side:"me",name:"三"+w,x:4,y:6,hp:hp,max:hp,sup:0,ap:2,mg:false,ow:false},
+   {id:"p3",side:"me",name:tacMgName(),x:3,y:7,hp:Math.max(5,hp-Math.round(hp*0.25)),max:Math.max(5,hp-Math.round(hp*0.25)),sup:0,ap:2,mg:true,ow:false}];
+ const ally={id:"a0",side:"ally",name:"友軍"+w,x:0,y:5,hp:L.stage===0&&L.rank===0?12:hp,max:L.stage===0&&L.rank===0?12:hp,sup:0,ap:2,mg:false,ow:false};
+ let foes;
+ if(L.stage===0)foes=[
+   {id:"e0",side:"foe",name:"橋頭機槍",x:2,y:1,hp:7,max:7,sup:0,ap:2,mg:true,ow:true,post:[2,1]},
+   {id:"e1",side:"foe",name:"西守軍班",x:1,y:2,hp:8,max:8,sup:0,ap:2,mg:false,ow:true,post:[1,2]},
+   {id:"e2",side:"foe",name:"東守軍班",x:3,y:2,hp:8,max:8,sup:0,ap:2,mg:false,ow:true,post:[3,2]}];
+ else if(L.stage===1)foes=[
+   {id:"e0",side:"foe",name:"車站機槍排",x:2,y:1,hp:Math.round(hp*0.45),max:Math.round(hp*0.45),sup:0,ap:2,mg:true,ow:true,post:[2,1]},
+   {id:"e1",side:"foe",name:"督戰隊",x:1,y:2,hp:Math.round(hp*0.6),max:Math.round(hp*0.6),sup:0,ap:2,mg:false,ow:true,post:[1,2]},
+   {id:"e2",side:"foe",name:"車站守軍排",x:4,y:2,hp:Math.round(hp*0.55),max:Math.round(hp*0.55),sup:0,ap:2,mg:false,ow:true,post:[4,2]},
+   {id:"e3",side:"foe",name:"補給站守軍班",x:5,y:2,hp:Math.round(hp*0.55),max:Math.round(hp*0.55),sup:0,ap:2,mg:false,ow:true,post:[5,2]}];
+ else foes=cfg.foes.map(f=>{const fh=Math.max(5,Math.round(hp*f.ratio));
+   return {id:f.id,side:"foe",name:f.name,x:f.x,y:f.y,hp:fh,max:fh,sup:0,ap:2,mg:!!f.mg,ow:true,post:f.post}});
+ const _expRank=[0,1,2,3,4,5,5,6,6][Math.min(L.stage,8)],_gap=Math.max(0,_expRank-L.rank);
+ if(_gap>0)foes.forEach(f=>{f.hp=f.max=Math.round(f.max*(1+0.10*_gap))}); /* 升不上去以原規模打後期關：敵軍規模相對變大，低階好指揮但兵力吃虧 */
+ L.tac={v:4,stage:L.stage,turn:1,sel:"p0",mode:"move",grenades:cfg.grenades,done:false,hist:[],fx:null,supplyCut:false,subDone:false,
+  dmgMul:clamp(Math.round(hp/11),1,9999),supervise:2,msg:pre+cfg.msg,units:mine.concat([ally],foes)};
+ tacRollFriction(false);
 }
 function tacU(id){return L.tac.units.find(u=>u.id===id)}
 /* v8.8 單位圖標：步兵／機槍組／本部旗（SVG，陣營色由 CSS currentColor 帶） */
@@ -3232,13 +3317,86 @@ function tacIcon(u){
  if(u.id==="p0")return "<svg viewBox='0 0 48 34'><path d='M30 2v30' stroke='"+dark+"' stroke-width='2.6'/><path d='M30 3l15 4-15 5z' fill='#c0392b'/><path d='M34.5 5.2l1.1 2.2 2.4.3-1.7 1.7.4 2.4-2.2-1.2-2.1 1.2.4-2.4-1.8-1.7 2.4-.3z' fill='#f5d76e'/><circle cx='16' cy='9' r='4' fill='"+skin+"'/><path d='M9 10a7 6 0 0 1 14 0z' fill='currentColor'/><path d='M12 14h9l2 9h-5l-1 9h-4l-1-9h-3z' fill='currentColor'/><path d='M19 15l10-6 1.5 2.5L22 18z' fill='"+skin+"'/></svg>";
  return "<svg viewBox='0 0 48 34'><circle cx='17' cy='7' r='4' fill='"+skin+"'/><path d='M10 8a7 6 0 0 1 14 0z' fill='currentColor'/><rect x='8' y='8' width='18' height='2' rx='1' fill='currentColor'/><path d='M13 12h9l2 10h-5l-1 10h-4l-1-10h-3z' fill='currentColor'/><rect x='9' y='13' width='5' height='8' rx='2' fill='"+dark+"' opacity='.55'/><path d='M20 13L39 4l2 3L24 17z' fill='"+dark+"'/><path d='M41 4l3-2 1 2-3 2z' fill='#c8ccd2'/><path d='M23 16l8 7-2 3-9-6z' fill='"+skin+"'/></svg>";
 }
-function tacSnap(){const t=L.tac;return JSON.stringify({turn:t.turn,sel:t.sel,mode:t.mode,grenades:t.grenades,msg:t.msg,fx:t.fx,units:t.units})}
+
+/* ===== v9.1 指令到位率摩擦：官越大規模越大、越指揮不動（無無線電、靠傳令兵） =====
+   同一引擎＋軍階參數：基礎到位率隨軍階下降；★本部距離光環、軍紀/素質、壓制、地形修正。
+   每回合開始先判定並顯示，玩家看得到再規劃，不吃掉已下的指令。失敗分層：延遲/保守/冒進。 */
+const TAC_ORDER_BASE=[100,92,86,80,75,70,64,60,55]; /* 少尉..上將 */
+const TAC_SCOPE=["一個橋頭／渡口地段","一個連的攻擊地段","全連攻擊地段","一個營的突破地段","協調兩營的攻擊地段","全團突破地段","一個旅的攻擊正面","整個師的攻擊正面（整條渡河線）","全軍攻擊正面"];
+function tacOrderRate(u){
+ if(!u||u.id==="p0")return 100;
+ const hq=tacU("p0"),d=hq?tacDist(u,hq):9;
+ let r=TAC_ORDER_BASE[clamp(L.rank,0,8)];
+ r+=d<=1?18:d===2?10:d===3?3:d>=5?-12:0;               /* 本部光環：貼身傳令快，離遠延遲 */
+ r+=(L.discipline-50)*0.25+(L.quality-50)*0.1;          /* 軍紀/素質連動 */
+ r-=u.sup*0.2;                                          /* 被壓制傳令進不去 */
+ if(tacTerr(u.x,u.y)==="=")r+=5;                        /* 在道路上傳令兵好走 */
+ return Math.round(clamp(r,35,100));
+}
+function tacFricLabel(u){
+ if(!u||u.id==="p0")return "親自帶隊";
+ return {ok:"✅到位",delay:"🐌延遲",cons:"🛡️保守",rush:"🔥冒進"}[u.fric||"ok"]||"✅到位";
+}
+function tacRollFriction(autoAdvance){
+ const t=L.tac,msgs=[],cfg=tacCfg();t.hist=[];
+ t.units.filter(u=>u.side==="me"&&u.hp>0).forEach(u=>{
+  u.fric="ok";u.fricRate=tacOrderRate(u);
+  if(u.id!=="p0"&&Math.random()*100>=u.fricRate){
+   const roll=Math.random();
+   u.fric=roll<0.55?"delay":roll<0.85?"cons":"rush";
+  }
+  if(u.fric==="delay"){u.ap=Math.min(u.ap,1);msgs.push("🐌 傳令延遲："+u.name+" 本回合只剩 1 AP（到位率 "+u.fricRate+"%）。")}
+  else if(u.fric==="cons"){msgs.push("🛡️ 保守打折："+u.name+" 不敢衝，本回合不能"+tacGrenName()+"、不能踏上勝利／封堵格（到位率 "+u.fricRate+"%）。")}
+  else if(u.fric==="rush"){
+   msgs.push("🔥 冒進搶功："+u.name+" 自行向前推進一格（到位率 "+u.fricRate+"%）！");
+   if(autoAdvance&&!t.done){
+    const goal=cfg.objCell;
+    const opts=[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>[u.x+dx,u.y+dy])
+     .filter(([x,y])=>x>=0&&x<6&&y>=0&&y<8&&tacPass(x,y)&&tacTerr(x,y)!=="~")
+     .sort((a,b)=>(Math.abs(a[0]-goal.x)+Math.abs(a[1]-goal.y))-(Math.abs(b[0]-goal.x)+Math.abs(b[1]-goal.y)));
+    if(opts.length&&(Math.abs(opts[0][0]-goal.x)+Math.abs(opts[0][1]-goal.y))<(Math.abs(u.x-goal.x)+Math.abs(u.y-goal.y))){
+     u.x=opts[0][0];u.y=opts[0][1];u.ow=false;
+     t.units.filter(v=>v.hp>0&&v.side==="foe"&&v.ow&&v.sup<80&&tacDist(v,u)<=3).forEach(v=>{v.ow=false;msgs.push("警戒攔截！"+tacShoot(v,u))});
+    }
+   }
+  }
+ });
+ return msgs;
+}
+function tacSupervise(){
+ const t=L.tac,u=tacU(t.sel);
+ if(t.done||!u||u.side!=="me")return;
+ if(u.id==="p0"){t.msg="★本部由你親自帶隊，本來就 100% 到位，不必督戰。";ltRender();return}
+ if((t.supervise||0)<=0){t.msg="本場督戰／急令額度已用完（每場 2 次）。";ltRender();return}
+ if(u.fric==="ok"||!u.fric){t.msg=u.name+" 本回合已到位，不必浪費督戰額度。";ltRender();return}
+ tacPushHist();t.supervise--;u.fric="ok";u.fricRate=100;
+ u.ap=u.sup>=80?1:2;
+ t.msg="📣 你親臨督戰／加急傳令："+u.name+" 本回合強制到位，AP 恢復為 "+u.ap+"（督戰額度剩 "+t.supervise+" 次）。";
+ ltSave();ltRender();
+}
+function tacAction(kind){
+ const t=L.tac,u=tacU(t.sel);
+ if(t.done||!u||u.side!=="me"||u.hp<=0)return;
+ if(kind==="supervise"){tacSupervise();return}
+ if(kind==="undo"){tacUndo();return}
+ if(kind==="end"){tacPushHist();t.fx=null;tacEnemyTurn();return}
+ if(u.ap<=0){t.msg=u.name+" AP 已用完，選其他單位或結束回合。";ltRender();return}
+ if(kind==="ow"){
+  if(u.sup>=80){t.msg=u.name+" 被釘死，無法架槍警戒。";ltRender();return}
+  tacPushHist();u.ow=true;u.ap=0;t.msg="🎯 "+u.name+" 架槍警戒（耗全部 AP，射界 3 格，只打敵軍，移動或被釘死即取消）。";
+ }else if(kind==="regroup"){
+  if(u.sup<=0){t.msg=u.name+" 無壓制，整補沒有效果，不浪費 AP。";ltRender();return}
+  tacPushHist();u.sup=clamp(u.sup-50,0,100);u.ap--;t.msg="🧰 "+u.name+" 整補（耗 1 AP），壓制降至 "+Math.round(u.sup)+"（不回血）。";
+ }else{t.mode=kind;t.msg="已選「"+({move:"移動",shoot:"射擊",grenade:tacGrenName()}[kind]||kind)+"」，點目標格執行。"}
+ ltSave();ltRender();
+}
+function tacSnap(){const t=L.tac;return JSON.stringify({turn:t.turn,sel:t.sel,mode:t.mode,grenades:t.grenades,msg:t.msg,fx:t.fx,supplyCut:!!t.supplyCut,subDone:!!t.subDone,supervise:t.supervise,units:t.units})}
 function tacPushHist(){const t=L.tac;if(!t.hist)t.hist=[];t.hist.push(tacSnap());if(t.hist.length>40)t.hist.shift()}
 function tacUndo(){const t=L.tac;if(!t.hist||!t.hist.length||t.done)return;const h=JSON.parse(t.hist.pop());
- t.turn=h.turn;t.sel=h.sel;t.mode=h.mode;t.grenades=h.grenades;t.units=h.units;t.fx=null;
+ t.turn=h.turn;t.sel=h.sel;t.mode=h.mode;t.grenades=h.grenades;t.units=h.units;t.fx=null;t.supplyCut=!!h.supplyCut;t.subDone=!!h.subDone;if(h.supervise!=null)t.supervise=h.supervise;
  t.msg="↩ 已回復上一步。"+(h.msg?"（原狀態："+h.msg+"）":"");ltSave();ltRender()}
 function tacAt(x,y){return L.tac.units.find(u=>u.hp>0&&u.x===x&&u.y===y)}
-function tacTerr(x,y){return TAC_TERRAIN[y][x]}
+function tacTerr(x,y){return tacCfg().terrain[y][x]}
 function tacDist(a,b){return Math.abs(a.x-b.x)+Math.abs(a.y-b.y)}
 function tacPass(x,y){const t=tacTerr(x,y);return t!=="~"&&!tacAt(x,y)}
 function tacReach(u){
@@ -3251,14 +3409,16 @@ function tacReach(u){
 }
 function tacShoot(att,def,opts){
  opts=opts||{};
+ if(L.tac)L.tac.hist=[]; /* 擲過骰就不能回復，防止重打到中 */
  const terr=tacTerr(def.x,def.y);
- let hit=opts.grenade?92:75-(terr==="T"?18:terr==="#"?15:0)-(att.sup>=40?25:0)+(tacTerr(att.x,att.y)==="^"?10:0);
+ let hit=opts.grenade?92:(att.side==="foe"?63:75)-(terr==="T"?18:terr==="#"?15:0)-(att.sup>=40?25:0)+(tacTerr(att.x,att.y)==="^"?10:0)+((att.side==="me"||att.side==="ally")?(L.quality-50)*0.2-(L.wounded?8:0):0);
  if(Math.random()*100<hit){
-  let dmg=opts.grenade?Math.round(rnd(3,5)):Math.round(rnd(1,att.mg?3:2.4));
-  if(!opts.grenade&&terr==="#")dmg=Math.max(0,dmg-2);
+  const mul=(L.tac&&L.tac.dmgMul)||1; /* 抽象比例尺：規模越大，單棋傷亡人數同倍放大 */
+  let dmg=(opts.grenade?Math.round(rnd(3,5)):Math.round(rnd(1,att.mg?3:2.4)))*mul;
+  if(!opts.grenade&&terr==="#")dmg=Math.max(mul,dmg-2*mul); /* 工事減傷隨比例尺放大 */
   if(!opts.grenade&&terr==="T")dmg=Math.max(0,Math.round(dmg*0.6));
   def.hp-=dmg;
-  let sup=opts.grenade?70:att.mg?70:45;
+  let sup=(opts.grenade?70:att.mg?70:45)*(att.side==="foe"?0.8:1);
   if(terr==="T")sup*=0.7;if(terr===".")sup*=1.3;
   def.sup=clamp(def.sup+sup,0,100);if(def.sup>=80)def.ow=false; /* v8.5 釘死取消警戒 */
   const txt="💥 "+att.name+" 命中 "+def.name+"，傷亡 "+dmg+" 人（血 "+Math.max(0,def.hp)+"/"+def.max+"）、壓制 "+Math.round(def.sup)+(def.sup>=80?"（重度壓制，釘死）":def.sup>=40?"（輕度壓制）":"")+(def.hp<=0?"，該部被殲滅！":"")+"。";
@@ -3270,39 +3430,57 @@ function tacShoot(att,def,opts){
 }
 function tacCheckEnd(){
  const t=L.tac;if(t.done)return true;
- const hq=tacU("p0"),foes=t.units.filter(u=>u.side==="foe"&&u.hp>0);
- const occupy=t.units.some(u=>u.side==="me"&&u.hp>0&&u.x===2&&u.y===1);
- const suppressed=tacU("e0").hp<=0||tacU("e0").sup>=80;
- const onBridge=suppressed&&t.units.some(u=>u.side==="me"&&u.hp>0&&u.x===2&&u.y===3);
- if(hq.hp<=0){tacFinish(false,true,"★本部班被殲滅");return true}
- if(occupy){tacFinish(true,false,"我軍站上北岸碉堡格（金框），奪下橋頭");return true}
- if(onBridge){tacFinish(true,false,"橋頭機槍已被壓制／殲滅，我軍站上橋面，奪下橋頭");return true}
- if(!foes.length){tacFinish(true,false,"敵軍全數被殲滅，橋頭無人防守");return true}
+ const cfg=tacCfg(),hq=tacU("p0"),foes=t.units.filter(u=>u.side==="foe"&&u.hp>0);
+ const meAt=(c)=>c&&t.units.some(u=>u.side==="me"&&u.hp>0&&u.x===c.x&&u.y===c.y);
+ if(cfg.supplyCell&&!t.supplyCut&&meAt(cfg.supplyCell)){
+  t.supplyCut=true;t.subDone=true;
+  foes.forEach(u=>{u.sup=clamp(u.sup+40,0,100);if(u.sup>=80)u.ow=false});
+  t.msg="📦 佔領"+(cfg.labels[cfg.supplyCell.x+","+cfg.supplyCell.y]||"補給站")+"，斷敵後路！敵全體壓制+40"+(foes.some(u=>u.sup>=80)?"（有部隊被釘死、警戒取消）":"")+"，趁勢完成主命令。 "+(t.msg||"");
+ }
+ if(cfg.subCell&&!t.subDone&&meAt(cfg.subCell)){t.subDone=true;t.msg="⭐ 次命令達成："+cfg.sub3+"。 "+(t.msg||"")}
+ if(cfg.subKill&&!t.subDone){const k=tacU(cfg.subKill);if(k&&k.hp<=0){t.subDone=true;t.msg="⭐ 次命令達成："+cfg.sub3+"。 "+(t.msg||"")}}
+ if(hq.hp<=0){tacFinish(false,true,"★本部"+tacWord()+"被殲滅");return true}
+ if(cfg.exitHQ&&hq.x===cfg.objCell.x&&hq.y===cfg.objCell.y){tacFinish(true,false,"★本部衝出北門出口，突圍成功");return true}
+ if(!cfg.exitHQ&&meAt(cfg.objCell)){tacFinish(true,false,"我軍攻入"+(cfg.labels[cfg.objCell.x+","+cfg.objCell.y]||"勝利格"));return true}
+ const e0=tacU("e0"),suppressed=!e0||e0.hp<=0||e0.sup>=80;
+ if(cfg.approachCell&&suppressed&&meAt(cfg.approachCell)){tacFinish(true,false,(e0?e0.name:"敵機槍")+"已被壓制／殲滅，我軍站上"+cfg.blockName+"，主命令達成");return true}
+ if(!foes.length){tacFinish(true,false,"敵軍全數被殲滅，戰場無人防守");return true}
  if(!t.units.some(u=>u.side==="me"&&u.hp>0)){tacFinish(false,false,"我部四個單位全數被殲滅");return true}
- if(t.turn>7){tacFinish(false,false,"7 回合期限已到，仍未奪下橋面／北岸碉堡");return true}
+ if(t.turn>cfg.turnLimit){
+  if(cfg.surviveWin){tacFinish(true,false,"死守滿"+cfg.turnLimit+"回合，援軍抵達，保住部隊");return true}
+  tacFinish(false,false,cfg.turnLimit+" 回合期限已到，仍未完成主命令（"+cfg.main+"）");return true}
  return false;
 }
 function tacFinish(win,hqDead,reason){
  const t=L.tac;if(t.done)return;t.done=true;
- const st=STAGES[0],bossName=ltBossKey(st);
+ const st=STAGES[L.stage],cfg=tacCfg(),bossName=ltBossKey(st);
  const mine=t.units.filter(u=>u.side==="me");
  const max=mine.reduce((a,u)=>a+u.max,0),alive=mine.reduce((a,u)=>a+Math.max(0,u.hp),0);
  const cas=Math.round(L.troops*(1-alive/max)),rate=L.troops?cas/L.troops:0;
- const ally=tacU("a0"),sub=(ally.hp>0)+(rate<0.3);
+ const ally=tacU("a0"),subMax=cfg.sub3?3:2,sub=(ally.hp>0)+(rate<0.3)+(cfg.sub3&&t.subDone?1:0);
  L.troops=Math.max(0,L.troops-cas);L.totalCas+=cas;
- let gain=win?Math.max(0,14+sub*3-Math.round(rate*10)):Math.max(0,3-Math.round(rate*5));
+ let gain=win?Math.max(0,14+sub*(cfg.sub3?2:3)-Math.round(rate*10)):Math.max(0,3-Math.round(rate*5));
  if(L.volunteer)gain=Math.round(gain*1.6);
  L.merit+=gain;if(win)L.wins++;else L.losses++;
- let msg=(win?"✅ 勝利":"❌ 敗北")+" — 原因："+(reason||(win?"奪下橋頭":"未能奪橋"))+"。\n主命令（7回合奪橋頭）："+(win?"達成":"未達成")+"；次命令：友軍班"+(ally.hp>0?"存活 ✓":"潰散 ✗")+"、傷亡 "+Math.round(rate*100)+"%"+(rate<0.3?"（<30% ✓）":"（≥30% ✗）")+"，完成 "+sub+"/2。\n傷亡 "+cas+" 人，戰功 +"+gain+(win?"（主命令14＋次命令"+(sub*3)+"－傷亡扣"+Math.round(rate*10)+"）":"")+"。";
+ let msg=(win?"✅ 勝利":"❌ 敗北")+" — 原因："+(reason||(win?"完成主命令":"主命令未達成"))+"。\n主命令（"+cfg.main+"）："+(win?"達成":"未達成")+"；次命令："+ally.name+(ally.hp>0?"存活 ✓":"潰散 ✗")+"、傷亡 "+Math.round(rate*100)+"%"+(rate<0.3?"（<30% ✓）":"（≥30% ✗）")+(cfg.sub3?"、"+cfg.sub3+(t.subDone?" ✓":" ✗"):"")+"，完成 "+sub+"/"+subMax+"。\n傷亡 "+cas.toLocaleString()+" 人，戰功 +"+gain+(win?"（主命令14＋次命令"+(sub*(cfg.sub3?2:3))+"－傷亡扣"+Math.round(rate*10)+(L.volunteer?"，請纓×1.6":"")+"）":"")+"。";
  if(hqDead){
-  if(Math.random()<0.35){L.dead=true;L.over=true;msg+=" ★本部被殲滅，你陣亡於橋頭。";
-   log(msg,"bad",st.date);modal("🕯️ 殉國 · 汀泗橋",msg,[{t:"看結算",primary:true,fn:()=>ltFinal()}]);ltSave();ltRender();return}
+  if(Math.random()<0.35){L.dead=true;L.over=true;msg+=" ★本部被殲滅，你陣亡於"+st.name+"。";
+   log(msg,"bad",st.date);modal("🕯️ 殉國 · "+st.name,msg,[{t:"看結算",primary:true,fn:()=>ltFinal()}]);ltSave();ltRender();return}
   L.wounds++;L.wounded=true;msg+=" ★本部被殲滅，你重傷送野戰醫院，升遷受阻。";
- }
+ }else if((!win&&Math.random()<0.25)||(win&&rate>0.25&&Math.random()<0.2)){
+  L.wounds++;L.wounded=true;msg+=" 你負傷送醫，下一戰帶傷指揮、升遷順延。";
+ }else if(L.wounded&&Math.random()<0.6){L.wounded=false;msg+=" 你的舊傷在這一仗後痊癒了。"}
  if(bossName)L.rel[bossName]=clamp(L.rel[bossName]+(win?10:-4),0,100);
- const promo=ltPromote(st,bossName,!!L.wounded&&hqDead);if(promo)msg+=promo;
+ if(!win&&L.losses>=3&&L.rank>0&&Math.random()<0.5){
+  L.rank--;L.merit=Math.min(L.merit,RANKS[L.rank+1].need-8);
+  L.troops=Math.min(L.troops,RANKS[L.rank].troops);
+  msg+=" 屢戰不利，降為"+RANKS[L.rank].r+" "+RANKS[L.rank].post+"。";
+ }
+ const promo=ltPromote(st,bossName,L.wounded);if(promo)msg+=promo;
+ L.quality=clamp(L.quality-rnd(2,4)-(rate>0.15?3:0),0,100);
+ if(rate>0.20)L.discipline=clamp(L.discipline-5,0,100);
  log(msg,win?"good":"bad",st.date);
- modal(win?"🏆 奪下橋頭":"💥 汀泗橋失利",msg,[{t:"繼續",primary:true}]);
+ modal(win?cfg.winTitle:cfg.loseTitle,msg,[{t:"繼續",primary:true}]);
  aiBossTalk(st,win,gain,RANKS[L.rank].r+" "+RANKS[L.rank].post);
  ltAdvance(st);
 }
@@ -3329,53 +3507,56 @@ function tacEnemyTurn(){
   }
   u.sup=clamp(u.sup-15,0,100);
  };
- act(tacU("a0"),t.units.filter(u=>u.side==="foe"),[0,2]);
- /* v8.7 守軍封橋：橋頭機槍後退一格後，守軍班守橋頭兩側掩體(1,2)/(3,2)警戒；
-    我軍逼近橋面(距橋面≤2)或橋頭機槍被釘死/殲滅時，西守軍班(被壓制則東守軍班)
-    上橋面(2,3)封橋警戒，正面不能再一回合速通；繞淺灘可從側後夾擊守軍。 */
- const bridgeCell={x:2,y:3};
- const bridgeFoe=t.units.find(v=>v.side==="foe"&&v.hp>0&&v.x===2&&v.y===3);
- const threatClose=t.units.some(v=>v.side==="me"&&v.hp>0&&tacDist(v,bridgeCell)<=2);
+ act(tacU("a0"),t.units.filter(u=>u.side==="foe"),tacCfg().allyGoal);
+ /* 守軍封堵：我軍逼近封堵格(距≤2)或機槍被釘死/殲滅時，封堵者衝上封堵格警戒，正面不能速通。 */
+ const cfg=tacCfg(),blockCell=cfg.blockCell;
+ const blockFoe=t.units.find(v=>v.side==="foe"&&v.hp>0&&v.x===blockCell.x&&v.y===blockCell.y);
+ const threatClose=t.units.some(v=>v.side==="me"&&v.hp>0&&tacDist(v,blockCell)<=2);
  const e0Down=tacU("e0").hp<=0||tacU("e0").sup>=80;
- let blockerId=bridgeFoe?bridgeFoe.id:null;
+ let blockerId=blockFoe?blockFoe.id:null;
  if(!blockerId&&(threatClose||e0Down)){
-  const cand=["e1","e2"].map(id=>tacU(id)).find(u=>u.hp>0&&u.sup<80);
+  const candIds=cfg.blockers||["e1"];
+  const cand=candIds.map(id=>tacU(id)).find(u=>u&&u.hp>0&&u.sup<80);
   if(cand)blockerId=cand.id;
  }
  const guard=(u,post)=>{
-  if(u.hp<=0)return;
-  if(u.sup>=80){u.ow=false;u.sup=clamp(u.sup-50,0,100);msgs.push(u.name+" 被重度壓制，釘在原地整補（警戒取消，橋頭露出空檔）。");return}
+  if(!u||u.hp<=0)return;
+  if(u.sup>=80){u.ow=false;u.sup=clamp(u.sup-50,0,100);msgs.push(u.name+" 被重度壓制，釘在原地整補（警戒取消，露出空檔）。");return}
   const isBlocker=u.id===blockerId;
-  let ap=isBlocker?2:(u.sup>=40?1:2); /* v8.7 封橋死命令：輕壓制也衝上橋面，釘死才停 */
-  const goal=isBlocker?bridgeCell:{x:post[0],y:post[1]};
+  let ap=isBlocker?2:(u.sup>=40?1:2); /* 封堵死命令：輕壓制也衝，釘死才停 */
+  const goal=isBlocker?blockCell:{x:post[0],y:post[1]};
   while(ap>0){
-   const threats=t.units.filter(v=>v.side==="me"&&v.hp>0).sort((a,b)=>tacDist(a,bridgeCell)-tacDist(b,bridgeCell));
+   const threats=t.units.filter(v=>v.side==="me"&&v.hp>0).sort((a,b)=>tacDist(a,cfg.objCell)-tacDist(b,cfg.objCell));
    const f=threats.find(v=>tacDist(u,v)<=3);
-   const urgent=threats[0]&&tacDist(threats[0],bridgeCell)<=1;
+   const urgent=threats[0]&&tacDist(threats[0],blockCell)<=1;
    if((u.x!==goal.x||u.y!==goal.y)&&!(f&&urgent&&!isBlocker)){
     const opts=[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>[u.x+dx,u.y+dy])
      .filter(([x,y])=>x>=0&&x<6&&y>=0&&y<8&&tacPass(x,y))
      .sort((a,b)=>(Math.abs(a[0]-goal.x)+Math.abs(a[1]-goal.y))-(Math.abs(b[0]-goal.x)+Math.abs(b[1]-goal.y)));
     if(!opts.length)break;
     u.x=opts[0][0];u.y=opts[0][1];u.ow=false;ap--;
-    if(u.x===2&&u.y===3){msgs.push(u.name+" 上橋面封橋，先打退它才能奪橋！（下回合起封橋警戒）")}
+    if(u.x===blockCell.x&&u.y===blockCell.y){msgs.push(u.name+" 上"+cfg.blockName+"封堵，先打退它才能推進！（下回合起封堵警戒）")}
     t.units.filter(v=>v.hp>0&&v.ow&&v.sup<80&&v.side==="me"&&tacDist(v,u)<=3).forEach(v=>{v.ow=false;msgs.push("警戒射擊！"+tacShoot(v,u))});
     if(u.hp<=0)break;
     continue;
    }
-   if(isBlocker&&u.x===2&&u.y===3){u.ow=true;msgs.push(u.name+" 守在橋面封橋警戒，阻攔奪橋（射界3格）。");ap=0;break}
-   if(f){u.ow=false;msgs.push(u.name+" 阻攔上橋，射擊最接近橋面的 "+f.name+"："+tacShoot(u,f));ap=0;break}
-   u.ow=true;msgs.push(u.name+" 守橋頭掩體警戒，阻攔上橋（射界3格）。");ap=0;
+   if(isBlocker&&u.x===blockCell.x&&u.y===blockCell.y){u.ow=true;msgs.push(u.name+" 守在"+cfg.blockName+"封堵警戒，阻攔推進（射界3格）。");ap=0;break}
+   if(f){u.ow=false;msgs.push(u.name+" 阻攔推進，射擊最接近目標的 "+f.name+"："+tacShoot(u,f));ap=0;break}
+   u.ow=true;msgs.push(u.name+" 守掩體警戒，阻攔推進（射界3格）。");ap=0;
   }
   u.sup=clamp(u.sup-15,0,100);
  };
- guard(tacU("e1"),[1,2]);guard(tacU("e2"),[3,2]);
+ const advIds=cfg.advancers||[];
+ t.units.filter(u=>u.side==="foe"&&u.id!=="e0"&&!advIds.includes(u.id)).forEach(u=>guard(u,u.post||[u.x,u.y]));
+ advIds.forEach(id=>{const u=tacU(id);if(u)act(u,t.units.filter(v=>v.side!=="foe"),[2,7])});
  t.units.filter(u=>u.side==="foe").forEach(u=>{if(u.id!=="e0")return;
   else if(u.hp>0&&u.sup<80){const f=t.units.filter(v=>v.side!=="foe"&&v.hp>0).sort((a,b)=>tacDist(u,a)-tacDist(u,b))[0];
-   if(f&&tacDist(u,f)<=3)msgs.push(tacShoot(u,f));u.sup=clamp(u.sup-15,0,100)}});
+   if(f&&tacDist(u,f)<=(u.mg?4:3))msgs.push(tacShoot(u,f));u.sup=clamp(u.sup-15,0,100)}});
  t.turn++;
  t.units.filter(u=>u.side==="me").forEach(u=>{u.ap=u.sup>=80?1:2;u.ow=false;u.sup=clamp(u.sup-10,0,100)});
- t.msg=msgs.length?("⚔️ 交火紀錄（第 "+(t.turn-1)+" 回合敵／友軍行動）：<br>• "+msgs.join("<br>• ")):"敵軍無動作。";
+ const fricMsgs=tacRollFriction(true);
+ const allMsgs=msgs.concat(fricMsgs);
+ t.msg=allMsgs.length?("⚔️ 交火紀錄（第 "+(t.turn-1)+" 回合敵／友軍行動）：<br>• "+allMsgs.join("<br>• ")):"敵軍無動作。";
  if(!tacCheckEnd()){ltSave();ltRender()}
 }
 function tacClick(x,y){
@@ -3387,6 +3568,8 @@ function tacClick(x,y){
   if(clicked&&clicked.side==="foe"){t.mode="shoot";const rg=sel.mg?4:3,d=tacDist(sel,clicked);
    t.msg="已切到射擊："+sel.name+" 射程 "+rg+" 格（曼哈頓距離），"+clicked.name+" 距 "+d+" 格"+(d<=rg?"，在紅框射程內，再點它開火。":"，射程外（灰色），先移動靠近再射。");ltSave();ltRender();return}
   if(!tacReach(sel).includes(x+","+y)){t.msg="移不到那格（距離、地形或有人）。";ltRender();return}
+  if(sel.fric==="cons"){const cfg2=tacCfg();const keyCells=[cfg2.objCell,cfg2.approachCell,cfg2.blockCell].filter(Boolean);
+   if(keyCells.some(c=>c.x===x&&c.y===y)){t.msg="🛡️ "+sel.name+" 本回合保守打折，不敢踏上勝利／封堵格。用督戰可強制到位，或換其他單位上。";ltRender();return}}
   tacPushHist();t.fx=null;sel.x=x;sel.y=y;sel.ap--;sel.ow=false;
   let m=sel.name+" 移動至"+TAC_TNAME[tacTerr(x,y)]+"。";
   t.units.filter(v=>v.hp>0&&v.side==="foe"&&v.ow&&v.sup<80&&tacDist(v,sel)<=3).forEach(v=>{v.ow=false;m+=" 警戒攔截！"+tacShoot(v,sel)});
@@ -3395,8 +3578,9 @@ function tacClick(x,y){
   if(!clicked||clicked.side!=="foe"){t.msg="點敵軍單位射擊。";ltRender();return}
   if(t.mode==="shoot"&&tacDist(sel,clicked)>(sel.mg?4:3)){t.msg="射程外："+sel.name+" 射程 "+(sel.mg?4:3)+" 格，"+clicked.name+" 距 "+tacDist(sel,clicked)+" 格（紅框才是可打目標）。";ltRender();return}
   if(t.mode==="grenade"){
-   if(tacDist(sel,clicked)>1){t.msg="擲彈只能打上下左右相鄰1格（斜向不算），"+clicked.name+" 距 "+tacDist(sel,clicked)+" 格。";ltRender();return}
-   if(t.grenades<=0){t.msg="手榴彈用完了。";ltRender();return}
+   if(sel.fric==="cons"){t.msg="🛡️ "+sel.name+" 本回合保守打折，只敢掩體後射擊，不能"+tacGrenName()+"。用督戰可強制到位。";ltRender();return}
+   if(tacDist(sel,clicked)>1){t.msg=tacGrenName()+"只能打上下左右相鄰1格（斜向不算），"+clicked.name+" 距 "+tacDist(sel,clicked)+" 格。";ltRender();return}
+   if(t.grenades<=0){t.msg=tacGrenName()+"彈藥用完了。";ltRender();return}
    tacPushHist();t.grenades--;
    let m=tacShoot(sel,clicked,{grenade:true});
    if(clicked.hp>0&&clicked.sup<40)m+=" 敵未被壓制，反擊！"+tacShoot(clicked,sel);
@@ -3407,139 +3591,96 @@ function tacClick(x,y){
  if(!tacCheckEnd()){ltSave();ltRender()}
 }
 function ltTacDetail(st,rk,next){
- if(!L.tac)tacNew();
- const t=L.tac,box=$("detail"),sel=tacU(t.sel);
- const _ally=tacU("a0");if(_ally&&_ally.name==="友軍連")_ally.name="友軍班"; tacU("e1").name="西守軍班";tacU("e2").name="東守軍班";
- if(!t.v){t.v=2;const _e0m=tacU("e0"),_e1m=tacU("e1"),_e2m=tacU("e2");
+ if(!L.tac||(typeof L.tac.stage==="number"?L.tac.stage:0)!==L.stage)tacNew(); /* v8.9 換關重建戰局，舊存檔不清檔 */
+ const t=L.tac,box=$("detail"),sel=tacU(t.sel),cfg=tacCfg();
+ if(t.supervise==null)t.supervise=2;
+ t.units.forEach(u=>{if(u.side==="me"&&!u.fric){u.fric="ok";u.fricRate=tacOrderRate(u)}});
+ if(L.stage===0){const _ally=tacU("a0");if(_ally&&_ally.name==="友軍連")_ally.name="友軍班"; const _e1=tacU("e1"),_e2=tacU("e2");if(_e1)_e1.name="西守軍班";if(_e2)_e2.name="東守軍班";
+ if(!t.v){t.v=3;const _e0m=tacU("e0"),_e1m=tacU("e1"),_e2m=tacU("e2");
   if(_e0m.x===2&&_e0m.y===2){_e0m.x=2;_e0m.y=1}
   if(_e1m.x===1&&_e1m.y===1){_e1m.x=1;_e1m.y=2;_e1m.ow=true}
   if(_e2m.x===4&&_e2m.y===2){_e2m.x=3;_e2m.y=2;_e2m.ow=true}
-  t.msg="（v8.7 佈局更新：橋頭機槍後退一格進北岸碉堡，守軍班守橋頭掩體、逼近時上橋封橋。）"+t.msg}
+  t.msg="（v8.7 佈局更新：橋頭機槍後退一格進北岸碉堡，守軍班守橋頭掩體、逼近時上橋封橋。）"+t.msg}}
  const reach=sel&&sel.ap>0&&t.mode==="move"?tacReach(sel):[];
- let html="<h2>汀泗橋 · 格子兵推原型</h2><div class='muted'>"+st.date+" · 你是少尉排長，管 4 個單位（"+tacScale()+"）。<br>主命令：<b style='color:var(--gold)'>7 回合內奪橋</b>，現第 "+Math.min(t.turn,7)+" 回合。次命令：左翼友軍班不潰散、傷亡&lt;30%。<br><b>正面打法</b>：橋頭機槍退在北岸碉堡，第一回合射程搆不到，先推進到射程內（移動會吃守軍警戒攔截）；壓制守軍與橋頭機槍（≥80釘死、警戒取消），我軍逼近橋面時西守軍班會上橋封橋，要先集火／擲彈打退它，再走上金框「🌉橋面 ★勝利格」。繞東側淺灘可從側後夾擊東守軍、分散橋頭火力。</div>";
- const _e0=tacU("e0");
- html+="<div class='ltobj'>🎯 <b>勝利條件</b>：任一我軍單位站上金框「🌉橋面 ★勝利格」（河中央）——但橋頭機槍未被壓制≥80／殲滅前站上去不算奪橋，且封橋守軍占著橋面時要先打退它；或站上金框「北岸碉堡 ★勝利格」；或敵軍全滅。<br>目前：橋頭機槍 血 "+Math.max(0,_e0.hp)+"/"+_e0.max+"、壓制 "+Math.round(_e0.sup)+(_e0.hp<=0?"（已殲滅，可上橋面）":_e0.sup>=80?"（已釘死、警戒取消，可上橋面）":"（未釘死，先射它疊壓制）")+"；期限剩 "+Math.max(0,8-t.turn)+" 回合（含本回合）。走錯按「↩ 回復上一步」。</div>";
- html+="<div class='ltobj'>📖 <b>機制說明</b>：每單位每回合 <b>2 AP</b>（被釘死只剩 1 AP）。<b>壓制</b>0–100：≥40 命中大降；≥80 釘死（只剩1 AP、警戒取消）；每回合結束自然降（我軍-10）。<b>警戒</b>：架槍後敵軍在3格射界內移動會被自動攔截射擊，只打敵軍、不打友軍，移動或被釘死即取消。<b>射程</b>：步兵3格、輕機槍4格（曼哈頓距離，斜向也算格數）；按「射擊」後橘框=射程內格子、紅框敵軍=可打（標距離）、灰色敵軍=射程外。擲彈只能打上下左右相鄰1格（斜向不算），按「擲彈」後紅框=可擲目標。<b>地形</b>：掩體減傷減壓制、高地命中+10、碉堡普通射擊減傷（擲彈無視掩體）、河不可過、淺灘可過、道路無掩護。血條=兵力、黃條=壓制。</div>";
- html+="<div class='guide"+(t.fx?" fx":"")+"'>"+t.msg+"</div><div class='ltgrid'>";
+ const _e0=tacU("e0"),_ally2=tacU("a0");
+ const scope=TAC_SCOPE[clamp(L.rank,0,8)];
+ let doc="<h2>"+cfg.title+"</h2><div class='muted'>"+st.date+" · 長官 <b style='color:var(--gold)'>"+st.boss+"</b> · 敵將 <b style='color:#ffb0a6'>"+st.enemy+"</b> · 你是"+rk.r+rk.post+"，管 4 個單位（"+tacScale()+"），負責<b>"+scope+"</b>。沒升階就以原規模打這一關，任務地段隨軍階放大、引擎不變。<br>主命令：<b style='color:var(--gold)'>"+cfg.main+"</b>，現第 "+Math.min(t.turn,cfg.turnLimit)+" 回合。次命令："+_ally2.name+"不潰散、傷亡&lt;30%"+(cfg.sub3?"、"+cfg.sub3:"")+"。<br>"+cfg.guide+"</div>";
+ doc+="<div class='ltobj'>🎯 <b>勝利條件</b>："+cfg.winDesc+
+  "<br>目前："+_e0.name+" 血 "+Math.max(0,_e0.hp)+"/"+_e0.max+"、壓制 "+Math.round(_e0.sup)+(_e0.hp<=0?"（已殲滅）":_e0.sup>=80?"（已釘死、警戒取消）":"（未釘死，先射它疊壓制）")+(cfg.sub3?"；次命令「"+cfg.sub3+"」"+(t.subDone?"已達成 ✓":"未達成"):"")+"；期限剩 "+Math.max(0,cfg.turnLimit+1-t.turn)+" 回合（含本回合）。走錯可按「↩ 回復上一步」（開火或結束回合後不能退）。</div>";
+ doc+="<div class='ltobj'>📡 <b>指令到位率</b>：1926 年沒無線電、靠傳令兵。官越大規模越大、越指揮不動——你現為"+rk.r+rk.post+"，基礎到位率 <b>"+TAC_ORDER_BASE[clamp(L.rank,0,8)]+"%</b>（少尉100→上將55）。★本部是傳令中樞：離本部1格+18、2格+10、3格+3、5格以上-12；軍紀/素質越高越聽令（現軍紀"+Math.round(L.discipline)+"、素質"+Math.round(L.quality)+"），單位被壓制、離道路越遠越難傳令。每回合開始先判定並標在棋子上：<b>🐌延遲</b>只剩1 AP、<b>🛡️保守</b>不能"+tacGrenName()+"／不能踏勝利格、<b>🔥冒進</b>自行前進一格搶功。把★本部壓前可拉高到位率，但本部被殲滅可能陣亡；躲後方安全、前線常延遲。每場 <b>督戰／急令 2 次</b>（剩 "+t.supervise+" 次），指定單位本回合強制到位。</div>";
+ doc+="<div class='ltobj'>📖 <b>機制說明</b>：每單位每回合 <b>2 AP</b>（被釘死或傳令延遲只剩 1 AP）。<b>壓制</b>0–100：≥40 命中大降；≥80 釘死（只剩1 AP、警戒取消）；每回合結束自然降（我軍-10）。<b>警戒</b>：架槍後敵軍在3格射界內移動會被自動攔截射擊，只打敵軍、不打友軍，移動或被釘死即取消；守軍逼近時會上封堵格阻攔推進。<b>射程</b>：步兵3格、機槍／砲兵4格（曼哈頓距離，斜向也算格數）；按「射擊」後橘框=射程內格子、紅框敵軍=可打（標距離）、灰色敵軍=射程外。"+tacGrenName()+"只能打上下左右相鄰1格（斜向不算），無視掩體，敵未被壓制會反擊；素質&lt;30 無法使用。<b>地形</b>：掩體減傷減壓制、高地命中+10、碉堡工事普通射擊減傷、河不可過、淺灘可過、道路無掩護但傳令+5"+(cfg.supplyCell?"、佔領金框補給目標後敵全體壓制+40":"")+"。血條=兵力、黃條=壓制。★本部被殲滅可能陣亡。</div>";
+ doc+="<div class='guide'>🔎 "+st.hint+"</div>";
+ let html="<h2>"+cfg.title+"</h2><div class='ltobj'>🎯 <b>"+cfg.main+"</b>（第 "+Math.min(t.turn,cfg.turnLimit)+" / "+cfg.turnLimit+" 回合）<br>"+_e0.name+" 血 "+Math.max(0,_e0.hp)+"/"+_e0.max+"・壓制 "+Math.round(_e0.sup)+(_e0.hp<=0?"（已殲滅）":_e0.sup>=80?"（已釘死）":"（未釘死）")+(cfg.sub3?"・"+cfg.sub3+(t.subDone?" ✓":" ✗"):"")+"</div>";
+ if(t.msg)html+="<div class='guide"+(t.fx?" fx":"")+"' style='margin-top:8px'>"+t.msg+"</div>";
+ if(sel&&sel.side==="me")html+="<div class='muted' style='margin-top:8px'>已選 <b style='color:var(--gold)'>"+sel.name+"</b>：血 "+Math.max(0,sel.hp)+"/"+sel.max+"、壓制 "+Math.round(sel.sup)+"、AP "+sel.ap+"、"+tacGrenName()+"剩 "+t.grenades+"、指令 "+tacFricLabel(sel)+"（到位率 "+(sel.id==="p0"?100:tacOrderRate(sel))+"%"+(sel.id==="p0"?"，親自帶隊":"，距★本部 "+tacDist(sel,tacU("p0"))+" 格")+"）。點綠框移動、點敵軍射擊。</div>";
+ /* 棋盤 6x8 */
+ html+="<div class='ltgrid' id='lt-grid'>";
  for(let y=0;y<8;y++)for(let x=0;x<6;x++){
-  const terr=tacTerr(x,y),u=tacAt(x,y);
-  const cls=terr==="="?"road":terr==="T"?"cover":terr==="^"?"high":terr==="~"||terr==="f"?"river":terr==="#"?"bunker":"";
-  const fxCls=u&&t.fx?(u.id===t.fx.d?" fxhit":u.id===t.fx.a?" fxshot":""):"";
-  const hpPct=u?clamp(Math.max(0,u.hp)/u.max*100,0,100):0;
-  const cellName=(x===2&&y===3)?"🌉橋面 ★勝利格":(x===2&&y===1)?"北岸碉堡 ★勝利格":TAC_TNAME[terr];
-  let rngCls="",rngLab="";
-  if(sel&&sel.ap>0&&(t.mode==="shoot"||t.mode==="grenade")){
-   const rg=t.mode==="grenade"?1:(sel.mg?4:3),dd=Math.abs(sel.x-x)+Math.abs(sel.y-y);
-   if(dd<=rg&&!(sel.x===x&&sel.y===y))rngCls=" rng";
-   if(u&&u.side==="foe"){
-    if(dd<=rg){rngCls=" rnghit";rngLab="<span class='ltrangelab ok'>"+(t.mode==="grenade"?"💣可擲":"🎯可打")+" · 距"+dd+"格</span>"}
-    else{rngCls=" rngout";rngLab="<span class='ltrangelab'>射程外 · 距"+dd+"格</span>"}
-   }
+  const terr=cfg.terrain[y][x],u=tacAt(x,y),key=x+","+y;
+  const cls={".":"","=":"road","T":"cover","^":"high","~":"river","f":"river","#":"bunker","D":"depot"}[terr]||"";
+  const isObj=(cfg.objCells||[]).includes(key);
+  let cellCls="ltcell "+cls+(isObj?" win":"")+(sel&&u&&u.id===sel.id?" sel":"")+(reach.includes(key)?" reach":"")+(u&&u.side==="me"&&u.fric&&u.fric!=="ok"?" fric-"+u.fric:"");
+  let rangeLab="";
+  if(sel&&(t.mode==="shoot"||t.mode==="grenade")&&sel.ap>0){
+   const rg=t.mode==="grenade"?1:(sel.mg?4:3),d=tacDist(sel,{x:x,y:y});
+   if(d<=rg)cellCls+=" rng";
+   if(u&&u.side==="foe"){cellCls+=d<=rg?" rnghit":" rngout";
+    rangeLab="<span class='ltrangelab"+(d<=rg?" ok":"")+"'>"+(t.mode==="grenade"?(d<=rg?"💣可擲":"擲程外"):(d<=rg?"🎯可打":"射程外"))+" · 距"+d+"格</span>";}
   }
-  html+="<button class='ltcell "+cls+((x===2&&(y===1||y===3))?" obj win":"")+(sel&&sel.x===x&&sel.y===y?" sel":"")+(reach.includes(x+","+y)?" reach":"")+rngCls+fxCls+"' data-tx='"+x+"' data-ty='"+y+"'>"+cellName+rngLab+
-   (u?"<span class='ltunit "+u.side+(u.mg?" mg":"")+"'><span class='lticon'>"+tacIcon(u)+"</span><span class='ltuname'>"+(t.fx&&u.id===t.fx.d?"💥":t.fx&&u.id===t.fx.a?"🔫":"")+u.name+"</span>"+(u.ow?"<span class='ltow'>🎯 警戒</span>":"")+"</span>"+
-   "<span class='ltbarlab'>血 "+Math.max(0,u.hp)+"/"+u.max+"人"+(u.side==="me"?" · AP"+u.ap:"")+"</span><span class='lthp'><i class='"+(hpPct<=35?"low":"")+"' style='width:"+hpPct+"%'></i></span>"+
-   "<span class='ltbarlab'>壓制 "+Math.round(u.sup)+(u.sup>=80?" 釘死":u.sup>=40?" 輕壓":"")+"</span><span class='ltsup'><i style='width:"+clamp(u.sup,0,100)+"%'></i></span>":"")+"</button>";
+  if(t.fx&&u&&u.id===t.fx.d)cellCls+=" fxhit";
+  if(t.fx&&u&&u.id===t.fx.a)cellCls+=" fxshot";
+  html+="<button class='"+cellCls+"' data-x='"+x+"' data-y='"+y+"'>";
+  html+="<span>"+(cfg.labels&&cfg.labels[key]?cfg.labels[key]:TAC_TNAME[terr])+"</span>";
+  if(u&&u.side==="me"&&u.fric&&u.fric!=="ok")html+="<span class='ltpop "+u.fric+"'>"+({delay:"🐌延遲",cons:"🛡️保守",rush:"🔥冒進"}[u.fric])+"</span>";
+  if(u){
+   const hpPct=clamp(u.hp/u.max*100,0,100);
+   html+="<span class='ltunit "+u.side+"'><span class='lticon'>"+tacIcon(u)+"</span><span class='ltuname'>"+u.name+"</span>"+
+    (u.ow?"<span class='ltow'>警戒</span>":"")+
+    (u.side==="me"?"<span class='ltow'>"+tacFricLabel(u)+" "+(u.id==="p0"?100:tacOrderRate(u))+"%</span>":"")+
+    (u.side==="me"&&L.discipline<25?"<span class='ltwarnbadge'>⚠軍紀低</span>":"")+
+    (u.side==="me"&&L.wounded&&u.id==="p0"?"<span class='ltwarnbadge'>🩹負傷</span>":"")+
+    "<span class='ltbarlab'><span class='full'>血 </span>"+Math.max(0,u.hp)+"/"+u.max+"<span class='full'> 人 · AP "+u.ap+"</span></span>"+
+    "<span class='lthp'><i class='"+(hpPct<=35?"low":"")+"' style='width:"+hpPct+"%'></i></span>"+
+    "<span class='ltbarlab'>壓制 "+Math.round(u.sup)+(u.sup>=80?"（釘死）":u.sup>=40?"（輕壓）":"")+"</span>"+
+    "<span class='ltsup'><i style='width:"+clamp(u.sup,0,100)+"%'></i></span></span>";
+  }
+  html+=rangeLab+"</button>";
  }
  html+="</div>";
- if(sel)html+="<div class='muted'>已選 <b style='color:var(--gold)'>"+sel.name+"</b>：血 "+sel.hp+"/"+sel.max+"人，壓制 "+Math.round(sel.sup)+"，AP "+sel.ap+"，射程 "+(sel.mg?4:3)+" 格，手榴彈剩 "+t.grenades+"。綠條=血、黃條=壓制。移動模式點綠框移動、點敵軍自動切射擊並顯示射程。</div>";
- html+="<div class='ltactions' id='tac-actions'></div>";
+ html+="<div id='lt-act'></div>";
+ doc+="<div class='muted' style='margin-top:10px'>你現為 <b style='color:var(--gold)'>"+rk.r+" "+rk.post+"</b>，戰功 "+L.merit+"，蔣中正關係 "+L.rel["蔣中正"]+
+  (next?"，距升"+next.r+"還差 "+Math.max(0,next.need-L.merit)+" 戰功。":"，已至軍階頂點。")+"</div>";
+ doc+=ltRelHTML();
+ html+="<details id='lt-doc'"+(L.docOpen?" open":"")+"><summary>📖 任務說明・規則・長官關係</summary>"+doc+"</details>";
  box.innerHTML=html;
- box.querySelectorAll(".ltcell").forEach(c=>c.onclick=()=>tacClick(+c.dataset.tx,+c.dataset.ty));
- const acts=[["move","🚶 移動<small>耗1 AP · 走2格 · 河不可過 · 綠框可達</small>"],["shoot","🔫 射擊<small>耗1 AP並結束 · "+(sel?sel.name+"射程"+(sel.mg?4:3)+"格":"步兵3格／機槍4格")+" · 紅框可打</small>"],["grenade","💣 擲彈<small>耗1 AP並結束 · 上下左右相鄰1格（斜向不算）· 剩"+t.grenades+"枚</small>"]];
- const ab=$("tac-actions");
- acts.forEach(([id,name])=>{const b=document.createElement("button");b.innerHTML=name;if(t.mode===id)b.className="on";
-  if(id==="grenade"&&t.grenades<=0)b.disabled=true;
-  b.onclick=()=>{t.mode=id;ltSave();ltRender()};ab.appendChild(b)});
- const ow=document.createElement("button");ow.innerHTML="🎯 架槍警戒<small>耗全部AP · 射界3格 · 敵軍移動自動攔截（不打友軍）</small>";
- ow.disabled=!(sel&&sel.ap>0&&sel.sup<80);
- ow.onclick=()=>{if(sel&&sel.ap>0&&sel.sup<80){tacPushHist();t.fx=null;sel.ow=true;sel.ap=0;t.msg=sel.name+" 架槍警戒：敵軍進入3格射界移動時自動攔截射擊（只打敵軍）。";ltSave();ltRender()}else{t.msg="被釘死（壓制≥80）或 AP 已用完，不能架槍警戒。";ltRender()}};ab.appendChild(ow);
- const rg=document.createElement("button");rg.innerHTML="🩹 整補<small>耗1 AP · 壓制-50 · 無壓制時不可用</small>";
- rg.disabled=!(sel&&sel.ap>=1&&sel.sup>0);
- rg.onclick=()=>{if(sel&&sel.ap>=1&&sel.sup>0){tacPushHist();t.fx=null;sel.sup=clamp(sel.sup-50,0,100);sel.ap--;t.msg=sel.name+" 整補（耗1 AP），壓制降至 "+Math.round(sel.sup)+"，剩 AP "+sel.ap+"。";ltSave();ltRender()}else{t.msg=sel&&sel.sup<=0?"該單位無壓制（滿狀態），整補無效。":"整補須 1 AP。";ltRender()}};ab.appendChild(rg);
- const undo=document.createElement("button");undo.innerHTML="↩ 回復上一步<small>不耗AP · 退回上個動作</small>";
- undo.disabled=!(t.hist&&t.hist.length);undo.onclick=()=>tacUndo();ab.appendChild(undo);
- const end=document.createElement("button");end.innerHTML="⏭ 結束回合<small>友軍與敵軍依序行動</small>";end.className="primary";
- end.onclick=()=>{if(tacCheckEnd())return;tacPushHist();tacEnemyTurn()};ab.appendChild(end);
+ box.querySelectorAll("#lt-grid .ltcell").forEach(c=>{c.onclick=()=>tacClick(+c.dataset.x,+c.dataset.y)});
+ const bb=document.createElement("div");bb.className="ltactions";$("lt-act").appendChild(bb);
+ $("lt-doc").ontoggle=e=>{L.docOpen=e.target.open};
+ const rg=sel?(sel.mg?4:3):3;
+ const acts=[
+  {id:"move",t:"🚶 移動",d:"耗1 AP · 走2格 · 河不可過",dis:!sel||sel.ap<=0},
+  {id:"shoot",t:"🔫 射擊",d:"耗1 AP並結束 · 射程"+rg+"格 · 傷敵＋疊壓制",dis:!sel||sel.ap<=0},
+  {id:"grenade",t:"💣 "+tacGrenName(),d:L.quality<30?"素質不足30，無法執行":(sel&&sel.fric==="cons")?"保守打折，不敢衝":t.grenades<=0?"彈藥用完":"耗1 AP並結束 · 相鄰1格 · 無視掩體 · 剩"+t.grenades+"枚",dis:!sel||sel.ap<=0||t.grenades<=0||L.quality<30||(sel&&sel.fric==="cons")},
+  {id:"ow",t:"🎯 架槍警戒",d:(sel&&sel.sup>=80)?"已被釘死，無法架槍":"耗全部AP · 射界3格 · 只打敵軍",dis:!sel||sel.ap<=0||(sel&&sel.sup>=80)},
+  {id:"regroup",t:"🧰 整補",d:(sel&&sel.sup<=0)?"無壓制，不必整補":"耗1 AP · 壓制-50 · 不回血",dis:!sel||sel.ap<=0||(sel&&sel.sup<=0)},
+  {id:"supervise",t:"📣 督戰／急令",d:t.supervise<=0?"額度用完":(!sel||sel.id==="p0")?"本部親自帶隊，不必督戰":sel.fric==="ok"?"已到位，不必督戰":"不耗AP · 本回合強制到位 · 剩"+t.supervise+"次",dis:!sel||sel.id==="p0"||t.supervise<=0||!sel||sel.fric==="ok"},
+  {id:"undo",t:"↩ 回復上一步",d:"只能退回沒開火的移動",dis:!t.hist||!t.hist.length},
+  {id:"end",t:"⏭️ 結束回合",d:"敵／友軍行動，判定下回合指令",dis:false}
+ ];
+ acts.forEach(a=>{
+  const btn=document.createElement("button");
+  if(t.mode===a.id)btn.className="on";
+  btn.innerHTML=a.t+"<small>"+a.d+"</small>";
+  btn.disabled=!!a.dis;
+  btn.onclick=()=>tacAction(a.id);
+  bb.appendChild(btn);
+ });
 }
-
-function ltFight(t){
- if(L.over)return;
- const st=STAGES[L.stage],rk=RANKS[L.rank];
- const bossName=ltBossKey(st),bossRel=bossName?L.rel[bossName]:50;
- const ratio=L.troops/rk.troops;
- let mutinyMsg="",mutinyPen=0;
- if(L.discipline<25){
-  const fled=Math.round(L.troops*0.15);
-  L.troops=Math.max(1,L.troops-fled);
-  if(bossName)L.rel[bossName]=clamp(L.rel[bossName]-12,0,100);
-  L.discipline=28;mutinyPen=8;
-  mutinyMsg="開戰前軍紀崩壞，"+fled.toLocaleString()+" 人陣前逃散，你槍斃逃兵才穩住部隊。";
- }
- const scoutBonus=L.scout&&L.scout.ok?3:0,alertPen=L.scout&&L.scout.alert?4:0;
- const power=56+L.rank*3.5+(bossRel-50)*0.2+t.mod+(t.id===st.weak?11:t.id===st.bad?-8:0)
-  +(L.quality-50)*0.35+(L.discipline-50)*0.2+(ratio-1)*18+(L.volunteer?3:0)
-  +scoutBonus-alertPen-mutinyPen-(L.wounded?8:0)+rnd(-7,7);
- const win=power>=st.power+(L.stageMods[L.stage]||0)-6+rnd(-5,5);
- let casRate=t.cas*rnd(0.7,win?1.3:1.6)*(L.discipline>=65?0.8:L.discipline<35?1.25:1)
-  *(L.volunteer?1.35:1)*(L.quality<35?1.2:1);
- casRate=Math.min(casRate,0.45);
- const cas=Math.min(L.troops,Math.round(L.troops*casRate));
- const realRate=L.troops?cas/L.troops:0;
- L.troops-=cas;L.totalCas+=cas;
- let msg=mutinyMsg,cls="",gain=0;
- const weakNote=t.id===st.weak?"（正中敵軍弱點）":t.id===st.bad?"（正撞敵軍強項）":"";
- if(win){
-  L.wins++;
-  gain=Math.max(0,Math.round(t.merit*rnd(0.85,1.2)*(L.volunteer?1.6:1)-realRate*15));
-  L.merit+=gain;cls="good";
-  msg+=st.name+"：你以「"+t.name.replace(/^\S+\s/,"")+"」"+weakNote+"擊敗"+st.enemy+"，"+st.boss.split("（")[0]+"通令嘉獎。傷亡 "+cas.toLocaleString()+" 人（現有兵力 "+L.troops.toLocaleString()+"），戰功 +"+gain+"。";
- }else{
-  L.losses++;
-  gain=Math.max(0,Math.round(t.merit*0.15-realRate*10));
-  L.merit+=gain;cls="bad";
-  msg+=st.name+"："+st.enemy+"火力太猛，你以「"+t.name.replace(/^\S+\s/,"")+"」"+weakNote+"仍被擊退，傷亡 "+cas.toLocaleString()+" 人（現有兵力 "+L.troops.toLocaleString()+"）。"+st.boss.split("（")[0]+"：「打得勇敢，但要學會用腦。」戰功 +"+gain+"。";
- }
- /* 陣亡判定：單場傷亡率≥40%，或累計負傷≥3次又請纓/正面強攻戰敗 */
- const deathRisk=(realRate>=0.40&&Math.random()<0.5)||
-  (L.wounds>=3&&(t.id==="frontal"||L.volunteer)&&!win&&Math.random()<0.35);
- if(deathRisk){
-  L.dead=true;L.over=true;
-  msg+=" 你身先士卒，身中數彈，倒在"+st.name+"的陣地上，再也沒有起來。";
-  if(bossName)L.rel[bossName]=clamp(L.rel[bossName]+(win?10:-4),0,100);
-  log(msg,"bad",st.date);
-  modal("🕯️ 殉國 · "+st.name,msg,[{t:"看結算",primary:true,fn:()=>ltFinal()}]);
-  ltSave();ltRender();return;
- }
- /* 負傷：敗仗或高傷亡勝仗可能負傷，下一戰戰力下降、升遷順延 */
- let newWound=false;
- if((!win&&Math.random()<0.25)||(win&&(t.id==="frontal"||L.volunteer)&&realRate>0.18&&Math.random()<0.2)){
-  L.wounds++;L.wounded=true;newWound=true;
-  msg+=" 你負傷送醫，下一戰帶傷指揮、升遷順延。";
- }else if(L.wounded&&Math.random()<0.6){L.wounded=false;msg+=" 你的舊傷在這一仗後痊癒了。"}
- if(bossName)L.rel[bossName]=clamp(L.rel[bossName]+(win?10:-4),0,100);
- if(!win&&L.losses>=3&&L.rank>0&&Math.random()<0.5){
-  L.rank--;L.merit=Math.min(L.merit,RANKS[L.rank+1].need-8);
-  L.troops=Math.min(L.troops,RANKS[L.rank].troops);
-  msg+=" 屢戰不利，降為"+RANKS[L.rank].r+" "+RANKS[L.rank].post+"。";
- }
- const promoMsg=ltPromote(st,bossName,newWound);
- if(promoMsg)msg+=promoMsg;
- L.promoDelay=newWound;
- log(msg,cls,st.date);
- modal((win?"🏆 大捷 · ":"💥 失利 · ")+st.name,msg,[{t:"繼續",primary:true}]);
- aiBossTalk(st,win,gain,RANKS[L.rank].r+" "+RANKS[L.rank].post);
- L.quality=clamp(L.quality-rnd(2,4)-(realRate>0.15?3:0),0,100);
- if(realRate>0.20)L.discipline=clamp(L.discipline-5,0,100);
- ltAdvance(st);
-}
-/* ===== 東北易幟談判（外交多段，吃軍階/戰功/關係） ===== */
 function ltNegDetail(st,rk,next){
  const box=$("detail");
- let html="<h2>"+st.name+"</h2><div class='muted'>"+st.date+" · "+prov[st.prov].name+"<br>長官：<b style='color:var(--gold)'>"+st.boss+"</b><br>對手：<b style='color:#ffb0a6'>"+st.enemy+"</b><br><br>"+st.desc+"</div>";
+ let html="<h2>"+st.name+"</h2><div class='muted'>"+st.date+" · 長官 <b style='color:var(--gold)'>"+st.boss+"</b> · 對手 <b style='color:#ffb0a6'>"+st.enemy+"</b> · 你是"+rk.r+rk.post+"（負責"+TAC_SCOPE[clamp(L.rank,0,8)]+"的使團分量）。<br>"+st.desc+"</div>";
  html+="<div class='guide'>🔎 "+st.hint+"</div>";
- html+="<div class='muted' style='margin-top:10px'>你現為 <b style='color:var(--gold)'>"+rk.r+" "+rk.post+"</b>，戰功 "+L.merit+"，蔣中正關係 "+L.rel["蔣中正"]+
-  (next?"，距升"+next.r+"還差 "+Math.max(0,next.need-L.merit)+" 戰功。":"，已至軍階頂點。")+"</div>";
+ html+="<div class='muted' style='margin-top:10px'>你現為 <b style='color:var(--gold)'>"+rk.r+" "+rk.post+"</b>，戰功 "+L.merit+"，蔣中正關係 "+L.rel["蔣中正"]+(next?"，距升"+next.r+"還差 "+Math.max(0,next.need-L.merit)+" 戰功。":"，已至軍階頂點。")+"</div>";
  html+=ltRelHTML();
  box.innerHTML=html;
  const bb=document.createElement("div");bb.className="btns";box.appendChild(bb);
@@ -3578,6 +3719,7 @@ function ltNegDetail(st,rk,next){
    bb.appendChild(btn);
   });
  }
+
 }
 function ltNegotiate1(id){
  const st=STAGES[L.stage];
@@ -3639,7 +3781,7 @@ function ltPurge(){
 }
 function ltTitle(){
  const rk=RANKS[L.rank];
- if(L.dead)return "【殉國】"+rk.r+" "+rk.post+"——你倒在北伐的路上。部隊為你立了碑，名字刻在汀泗橋畔。";
+ if(L.dead)return "【殉國】"+rk.r+" "+rk.post+"——你倒在北伐的路上。部隊為你立了碑，名字刻在"+STAGES[Math.min(L.stage,STAGES.length-1)].name+"的陣亡名錄上。";
  if(L.rank>=8)return "【北伐名將】上將軍長——從少尉排長到軍長，你的名字寫進了北伐戰史。這是極少數人走完的路。";
  if(L.rank>=6)return "【"+rk.r+" "+rk.post+"】獨當一面的將領，黃埔同學中出類拔萃。";
  if(L.rank>=4)return "【"+rk.r+" "+rk.post+"】中堅軍官，北伐的功勞簿上有你一筆。";
@@ -3670,7 +3812,7 @@ function startLt(fresh){
  const isNewLt=fresh||!ltLoad();
  if(isNewLt){ltNew();ltSave()}
  if(isNewLt)modal("新手引導 · 少尉的第一戰",
-  "排長，這樣打：\n\n1️⃣ 每場戰役先看戰場線索，可派尖兵偵查確認敵軍弱點，再選戰術克制。打錯戰術、正撞強項，傷亡會很慘。\n2️⃣ 傷亡真的扣兵，不自動補滿；營區日常可招募補員，但抓壯丁拉低素質與軍紀。軍紀太低會逃兵，素質太低打不了夜襲與包抄。\n3️⃣ 請纓戰功高，但傷亡、負傷、殉國風險都大。負傷下一戰戰力下降、升遷順延。\n4️⃣ 升階要戰功＋長官關係（≥40），上將是極少數人走完的路。最後一關東北易幟是談判，吃軍階與關係。",
+  "排長，這樣打：\n\n1️⃣ 九場戰役全是格子兵推：你管 4 個單位，每回合 2 AP，移動、射擊疊壓制、擲彈、架槍警戒；按鍵上寫明消耗與射程，機制說明在戰場上方，走錯可回復上一步。升階後棋子代表的規模變大（班→排→營→團），數量不變；沒升階就以原規模打下一關。\n2️⃣ 傷亡真的扣兵，不自動補滿；營區日常可招募補員，但抓壯丁拉低素質與軍紀。軍紀低於25開戰會逃兵，素質低於30無法擲彈／砲擊。\n3️⃣ 請纓戰功高，但傷亡、負傷、殉國風險都大。負傷下一戰戰力下降、升遷順延。\n4️⃣ 升階要戰功＋長官關係（≥40），上將是極少數人走完的路。最後一關東北易幟是談判，吃軍階與關係。",
   [{t:"知道了，打汀泗橋！",primary:true}]);
  ltRender();
  const st=STAGES[Math.min(L.stage,STAGES.length-1)],c=LABEL_OFF[st.prov]||CENT[st.prov];
