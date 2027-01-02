@@ -46,8 +46,8 @@ button.primary{background:linear-gradient(180deg,#b98a2e,#8f671c);border-color:#
 .btns{display:grid;gap:8px;margin-top:10px}
 .odds{height:10px;background:#060d1a;border-radius:99px;overflow:hidden;margin:8px 0 4px}
 .odds i{display:block;height:100%;background:linear-gradient(90deg,#3f9e5f,#ecbd55);transition:width .5s}
-#log{max-height:300px;overflow:auto;font-size:13px;line-height:1.65}
-#log div{padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.08)}
+main>*{min-width:0}#side{min-width:0}#log{max-height:300px;overflow-y:auto;overflow-x:hidden;font-size:13px;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+#log div{padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.08);white-space:pre-line;overflow-wrap:anywhere}
 #log b{color:var(--gold)}#log .good{color:#9fe6b0}#log .bad{color:#ffb0a6}
 #dock{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:8px;align-items:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(8,16,32,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
 #dock .orders{font-size:12px;color:var(--muted);white-space:nowrap}#dock .orders b{display:block;color:var(--gold);font-size:16px}
@@ -202,7 +202,7 @@ body.lt main{max-width:1420px}
 <div class="muted" style="margin-top:8px">進度自動存在這個瀏覽器。地圖為真實省份邊界，依 1926 年省制標示（直隸、綏遠、察哈爾、熱河）。</div></section>
 </div>
 </main>
-<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v9.4 參謀制 · 少尉格子戰場（九場戰役全格子兵推＋東北易幟談判／抽象比例尺／指令到位率摩擦） · 30 回合</footer>
+<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v9.5 參謀制 · 少尉格子戰場（九場戰役全格子兵推＋東北易幟談判／抽象比例尺／指令到位率摩擦） · 30 回合</footer>
 <nav id="dock"></nav>
 <div id="toast"></div>
 <div class="overlay" id="modal"><div class="sheet"><h2 id="m-title"></h2><p id="m-body"></p><div class="btns" id="m-btns"></div></div></div>
@@ -259,7 +259,7 @@ body.lt main{max-width:1420px}
 <h3>⭐ 少尉從軍模式</h3>
 <ul>
 <li>你是黃埔軍官，從少尉排長打 9 場歷史戰役＋1 場東北易幟談判。九場戰役全是 6×8 格子兵推（汀泗橋→京津）：你親手管 4 個單位移動、射擊疊壓制、擲彈／迫擊砲／砲火覆蓋、架槍警戒，聽長官主／次命令打；升階只放大比例尺（班→排→營→團），棋子數不變，沒升階就以原規模打下一關。按鍵上寫明 AP 消耗、射程與效果，走錯可回復上一步。官越大指令到位率越低（少尉100%→上將55%，★本部距離、軍紀、壓制都會影響），失敗分延遲／保守／冒進，督戰額度隨軍階（少尉0、中尉至少校1、中校至少將2、中將以上3）強制到位；到位判定回合開始鎖定，回復上一步不能重擲。最後一關東北易幟是談判。</li>
-<li>傷亡真的扣兵、不自動補滿，升階也只補六成編制差額；營區日常可招募補員，但抓壯丁拉低素質與軍紀。軍紀&lt;25 開戰會陣前逃兵，素質&lt;30 無法擲彈／迫擊砲／砲火覆蓋。營區日常另有訓練／整肅軍紀／休整養傷／同袍競爭／主動請纓（戰功×1.6，但傷亡、負傷、殉國風險大增）。</li>
+<li>傷亡真的扣兵、不自動補滿，升階也只補六成編制差額；營區日常可招募補員，但抓壯丁拉低素質與軍紀。軍紀&lt;25 開戰會陣前逃兵，素質&lt;30 擲彈／迫擊砲／砲火覆蓋命中大降。營區日常另有訓練／整肅軍紀／休整養傷／同袍競爭／主動請纓（戰功×1.6，但傷亡、負傷、殉國風險大增）。</li>
 <li>負傷下一戰戰力下降、升遷順延；單場傷亡率≥40% 或累計負傷≥3次又請纓／正面強攻戰敗，可能殉國。升階要戰功＋該關長官關係≥40，關係不夠只記功不升階；正常通關多落在上校～少將，上將是隱藏結局。最後東北易幟是兩段談判，吃軍階、戰功與蔣中正關係，資格不夠元老不理你。</li>
 </ul>
 <h3>🤖 AI 層（選用，玩家自備 Key）</h3>
@@ -3048,7 +3048,7 @@ function ltMaxTroops(){return RANKS[L.rank].troops}
 function ltNew(){
  L={stage:0,merit:0,rank:0,wounds:0,wins:0,losses:0,over:false,purgeDone:false,phase:"fight",
     quality:50,discipline:50,rival:Math.round(rnd(35,65)),purgeChoice:"",
-    troops:RANKS[0].troops,totalCas:0,wounded:false,promoDelay:false,dead:false,
+    troops:RANKS[0].troops,totalCas:0,battleCas:0,totalFled:0,wounded:false,promoDelay:false,dead:false,
     negStep:0,negScore:0,negChoice:"",negResult:"",
     stageMods:STAGES.map(()=>Math.round(rnd(-7,8))),
     rel:{"何應欽":50,"白崇禧":50,"李宗仁":50,"葉挺":60,"蔣中正":50,"陳銘樞":50}};
@@ -3061,7 +3061,7 @@ function ltLoad(){try{const d=JSON.parse(localStorage.getItem(LT_KEY));
  d.stage=clamp(d.stage,0,STAGES.length);d.rank=clamp(d.rank,0,RANKS.length-1);
  /* v8.2 舊存檔遷移：補現有兵力等新欄位，不清檔 */
  if(typeof d.troops!=="number")d.troops=RANKS[d.rank].troops;
- if(typeof d.totalCas!=="number")d.totalCas=0;
+ if(typeof d.totalCas!=="number")d.totalCas=0;if(typeof d.battleCas!=="number")d.battleCas=d.totalCas;if(typeof d.totalFled!=="number")d.totalFled=0;
  if(d.wounded==null)d.wounded=false;
  if(d.promoDelay==null)d.promoDelay=false;
  if(d.dead==null)d.dead=false;
@@ -3095,7 +3095,7 @@ function ltRelHTML(){return "<div class='rel'>"+Object.entries(L.rel).map(([k,v]
 function ltWarnHTML(){
  let w="";
  if(L.discipline<25)w+="<div class='muted' style='color:#ffb0a6;margin-top:8px'>⚠️ 軍紀 "+Math.round(L.discipline)+" 已低於 25：再開戰恐陣前逃兵、譁變，先整肅軍紀。</div>";
- if(L.quality<30)w+="<div class='muted' style='color:#ffb0a6;margin-top:8px'>⚠️ 部隊素質 "+Math.round(L.quality)+" 低於 30：新兵太多，擲彈／迫擊砲／砲火覆蓋無法執行，命中也下降。</div>";
+ if(L.quality<30)w+="<div class='muted' style='color:#ffb0a6;margin-top:8px'>⚠️ 部隊素質 "+Math.round(L.quality)+" 低於 30：新兵太多，擲彈／迫擊砲／砲火覆蓋命中降至約72%，一般射擊命中也下降。</div>";
  if(L.wounded)w+="<div class='muted' style='color:#ffb0a6;margin-top:8px'>🩹 你負傷未癒：下一戰戰力下降，升遷順延。營區日常可休整養傷。</div>";
  if(L.troops<ltMaxTroops()*0.5)w+="<div class='muted' style='color:#ffb0a6;margin-top:8px'>⚠️ 兵力只剩編制一半不到（"+L.troops.toLocaleString()+" / "+ltMaxTroops().toLocaleString()+"），考慮招募補員（代價是素質與軍紀）。</div>";
  return w;
@@ -3108,16 +3108,16 @@ function ltDetail(st,rk,next){
    ltWarnHTML()+ltRelHTML()+"<div class='btns' id='lt-btns'></div>";
   const bb2=$("lt-btns");
   const daily=[
-   {t:"🎯 嚴格訓練",d:"部隊素質 +9、軍紀 -2",fn:()=>{L.quality=clamp(L.quality+9,0,100);L.discipline=clamp(L.discipline-2,0,100);return "你帶部隊操練刺槍、射擊與夜間行軍，素質升至 "+Math.round(L.quality)+"。"}},
+   {t:"🎯 嚴格訓練",d:"部隊素質 +7、軍紀 +1",fn:()=>{L.quality=clamp(L.quality+7,0,100);L.discipline=clamp(L.discipline+1,0,100);return "你帶部隊操練刺槍、射擊與夜間行軍，素質升至 "+Math.round(L.quality)+"。"}},
    {t:"🧭 整肅軍紀",d:"軍紀 +10，長官印象佳",fn:()=>{L.discipline=clamp(L.discipline+10,0,100);Object.keys(L.rel).forEach(k=>L.rel[k]=clamp(L.rel[k]+2,0,100));return "整肅軍紀、清查空額，"+st.boss.split("（")[0]+"巡營時點頭稱許。軍紀 "+Math.round(L.discipline)+"。"}}
   ];
   daily.push(
-   {t:"🪖 招募補員",dis:L.troops>=ltMaxTroops()*0.98,why:"已滿編，不必招募",d:"補滿編制 "+ltMaxTroops().toLocaleString()+" 人，但抓壯丁拉低素質 -8、軍紀 -6",fn:()=>{
+   {t:"🪖 招募補員",dis:L.troops>=ltMaxTroops()*0.98,why:"已滿編，不必招募",d:"補滿編制 "+ltMaxTroops().toLocaleString()+" 人，抓壯丁代價隨補員比例：素質 -2~-8、軍紀 -3",fn:()=>{
      const add=ltMaxTroops()-L.troops;L.troops=ltMaxTroops();
-     L.quality=clamp(L.quality-8,0,100);L.discipline=clamp(L.discipline-6,0,100);
+     const qpen=Math.round(2+6*add/Math.max(1,ltMaxTroops()));L.quality=clamp(L.quality-qpen,0,100);L.discipline=clamp(L.discipline-3,0,100);
      return "招募補員 "+add.toLocaleString()+" 人，編制補滿。只是新兵多是抓來的壯丁，素質降至 "+Math.round(L.quality)+"、軍紀 "+Math.round(L.discipline)+"。"}});
   daily.push(
-   {t:"🛌 休整養傷",dis:!L.wounded,why:"未負傷，不必休整養傷",d:"傷勢痊癒，軍紀 +4、素質 +2",fn:()=>{L.wounded=false;L.discipline=clamp(L.discipline+4,0,100);L.quality=clamp(L.quality+2,0,100);return "部隊休整，你的傷也養好了。軍紀 "+Math.round(L.discipline)+"、素質 "+Math.round(L.quality)+"。"}});
+   {t:"🛌 休整養傷",d:"傷勢痊癒（未負傷也可休整），軍紀 +5、素質 +1",fn:()=>{const was=L.wounded;L.wounded=false;L.discipline=clamp(L.discipline+5,0,100);L.quality=clamp(L.quality+1,0,100);return (was?"部隊休整，你的傷也養好了。":"部隊休整整補，士氣回穩。")+"軍紀 "+Math.round(L.discipline)+"、素質 "+Math.round(L.quality)+"。"}});
   daily.push(
    {t:"🏃 與同袍競爭",d:"戰功 +2、軍紀 -3，同袍關係緊張",fn:()=>{L.merit+=2;L.rival=clamp(L.rival+8,0,100);L.discipline=clamp(L.discipline-3,0,100);return "你在軍官會議上搶先報告訓練成果，戰功 +2。同袍看你的眼神多了幾分較勁。"}},
    {t:"✋ 主動請纓",d:"請戰先鋒：打贏戰功 ×1.6，但傷亡更重、負傷與殉國風險大增",fn:()=>{L.volunteer=true;const b=ltBossKey(st);if(b)L.rel[b]=clamp(L.rel[b]+6,0,100);return "你向"+st.boss.split("（")[0]+"請纓打先鋒。長官：「好，"+st.name+"的先鋒就是你。」戰功大增，命也押上了。"}});
@@ -3150,7 +3150,7 @@ function ltPromote(st,bossName,newWound){
   if(bossRel<40){blocked=true;break}
   const oldMax=RANKS[L.rank].troops;L.rank++;promoted=true;
   L.troops+=Math.round((RANKS[L.rank].troops-oldMax)*0.6);
-  L.quality=clamp(L.quality-4,0,100);
+  L.quality=clamp(L.quality-2,0,100);
  }
  if(blocked)return " 戰功已夠升"+RANKS[L.rank+1].r+"，但"+(bossName||"長官")+"關係只有 "+bossRel+"（須≥40），只記功不升階——升遷受阻。";
  if(promoted){
@@ -3286,7 +3286,7 @@ function tacScale(){return L.rank===0?"1格≈10公尺 · 1棋=1班（約10人�
 function tacNew(){
  const hp=Math.max(10,Math.round(L.troops/3)),cfg=tacCfg(),w=tacWord(),st=STAGES[L.stage];
  let pre="";
- if(L.discipline<25){const fled=Math.round(L.troops*0.15);L.troops=Math.max(1,L.troops-fled);L.totalCas+=fled;
+ if(L.discipline<25){const fled=Math.round(L.troops*0.15);L.troops=Math.max(1,L.troops-fled);L.totalCas+=fled;L.totalFled=(L.totalFled||0)+fled;
   const b=ltBossKey(st);if(b)L.rel[b]=clamp(L.rel[b]-12,0,100);L.discipline=28;
   pre="⚠️ 開戰前軍紀崩壞，"+fled.toLocaleString()+" 人陣前逃散，你槍斃逃兵才穩住部隊（長官關係-12）。";}
  if(L.wounded)pre+="🩹 你負傷帶隊，部隊命中下降、★本部開局帶壓制。";
@@ -3424,20 +3424,22 @@ function tacShoot(att,def,opts){
  opts=opts||{};
  if(L.tac)L.tac.hist=[]; /* 擲過骰就不能回復，防止重打到中 */
  const terr=tacTerr(def.x,def.y);
- let hit=opts.grenade?92:(att.side==="foe"?63:75)-(terr==="T"?18:terr==="#"?15:0)-(att.sup>=40?25:0)+(tacTerr(att.x,att.y)==="^"?10:0)+(att.fric==="rush"?10:0)+((att.side==="me"||att.side==="ally")?(L.quality-50)*0.2-(L.wounded?8:0):0);
+ let hit=opts.grenade?(L.quality<30?72:92):(att.side==="foe"?63:75)-(terr==="T"?18:terr==="#"?15:0)-(att.sup>=40?25:0)+(tacTerr(att.x,att.y)==="^"?10:0)+(att.fric==="rush"?10:0)+((att.side==="me"||att.side==="ally")?(L.quality-50)*0.2-(L.wounded?8:0):0);
  if(Math.random()*100<hit){
   const mul=(L.tac&&L.tac.dmgMul)||1; /* 抽象比例尺：規模越大，單棋傷亡人數同倍放大 */
-  let dmg=(opts.grenade?Math.round(rnd(3,5)):Math.round(rnd(1,att.mg?3:2.4)))*mul;
+  let dmg=(opts.grenade?Math.round(rnd(2.4,3.4)):Math.round(rnd(1,att.mg?2.6:2.2)))*mul;
+  if(opts.grenade)dmg=Math.min(dmg,Math.max(mul,Math.round(def.max*0.32))); /* 迫擊砲單發上限=目標編制32%，不再一發清障 */
   if(!opts.grenade&&terr==="#")dmg=Math.max(mul,dmg-2*mul); /* 工事減傷隨比例尺放大 */
   if(!opts.grenade&&terr==="T")dmg=Math.max(0,Math.round(dmg*0.6));
   def.hp-=dmg;
-  let sup=(opts.grenade?70:att.mg?70:45)*(att.side==="foe"?0.8:1);
-  if(terr==="T")sup*=0.7;if(terr===".")sup*=1.3;
+  let sup=(opts.grenade?55:att.mg?50:32)*(att.side==="foe"?0.8:1);
+  if(terr==="T")sup*=0.7;if(terr===".")sup*=1.15;
   def.sup=clamp(def.sup+sup,0,100);if(def.sup>=80)def.ow=false; /* v8.5 釘死取消警戒 */
   const txt="💥 "+att.name+" 命中 "+def.name+"，傷亡 "+dmg+" 人（血 "+Math.max(0,def.hp)+"/"+def.max+"）、壓制 "+Math.round(def.sup)+(def.sup>=80?"（重度壓制，釘死）":def.sup>=40?"（輕度壓制）":"")+(def.hp<=0?"，該部被殲滅！":"")+"。";
   if(L.tac)L.tac.fx={a:att.id,d:def.id,txt:txt};return txt;
  }
- def.sup=clamp(def.sup+(att.mg?40:25),0,100);if(def.sup>=80)def.ow=false; /* v8.5 釘死取消警戒 */
+ let msup=(opts.grenade?20:att.mg?16:9)*(att.side==="foe"?0.8:1);if(terr==="T")msup*=0.7;if(terr===".")msup*=1.15;
+ def.sup=clamp(def.sup+msup,0,100);if(def.sup>=80)def.ow=false; /* v8.5 釘死取消警戒 */
  const txt="🔫 "+att.name+" 射擊 "+def.name+" 未命中（血 "+Math.max(0,def.hp)+"/"+def.max+"），但壓制升至 "+Math.round(def.sup)+"。";
  if(L.tac)L.tac.fx={a:att.id,d:def.id,txt:txt};return txt;
 }
@@ -3471,11 +3473,11 @@ function tacFinish(win,hqDead,reason){
  const max=mine.reduce((a,u)=>a+u.max,0),alive=mine.reduce((a,u)=>a+Math.max(0,u.hp),0);
  const cas=Math.round(L.troops*(1-alive/max)),rate=L.troops?cas/L.troops:0;
  const ally=tacU("a0"),subMax=cfg.sub3?3:2,sub=(ally.hp>0)+(rate<0.3)+(cfg.sub3&&t.subDone?1:0);
- L.troops=Math.max(0,L.troops-cas);L.totalCas+=cas;
+ L.troops=Math.max(0,L.troops-cas);L.totalCas+=cas;L.battleCas=(L.battleCas||0)+cas;
  let gain=win?Math.max(0,14+sub*(cfg.sub3?2:3)-Math.round(rate*10)):Math.max(0,3-Math.round(rate*5));
  if(L.volunteer)gain=Math.round(gain*1.6);
  L.merit+=gain;if(win)L.wins++;else L.losses++;
- let msg=(win?"✅ 勝利":"❌ 敗北")+" — 原因："+(reason||(win?"完成主命令":"主命令未達成"))+"。\n主命令（"+cfg.main+"）："+(win?"達成":"未達成")+"；次命令："+ally.name+(ally.hp>0?"存活 ✓":"潰散 ✗")+"、傷亡 "+Math.round(rate*100)+"%"+(rate<0.3?"（<30% ✓）":"（≥30% ✗）")+(cfg.sub3?"、"+cfg.sub3+(t.subDone?" ✓":" ✗"):"")+"，完成 "+sub+"/"+subMax+"。\n傷亡 "+cas.toLocaleString()+" 人，戰功 +"+gain+(win?"（主命令14＋次命令"+(sub*(cfg.sub3?2:3))+"－傷亡扣"+Math.round(rate*10)+(L.volunteer?"，請纓×1.6":"")+"）":"")+"。";
+ let msg=(win?"✅ 勝利":"❌ 敗北")+" — 原因："+(reason||(win?"完成主命令":"主命令未達成"))+"。\n主命令（"+cfg.main+"）："+(win?"達成":"未達成")+"；次命令："+ally.name+(ally.hp>0?"存活 ✓":"潰散 ✗")+"、傷亡 "+Math.round(rate*100)+"%"+(rate<0.3?"（<30% ✓）":"（≥30% ✗）")+(cfg.sub3?"、"+cfg.sub3+(t.subDone?" ✓":" ✗"):"")+"，完成 "+sub+"/"+subMax+"。\n單位血量損失 "+Math.round(max-alive).toLocaleString()+"／編制血量 "+Math.round(max).toLocaleString()+"，換算傷亡 "+cas.toLocaleString()+" 人（累計戰鬥傷亡 "+(L.battleCas||0).toLocaleString()+"＋逃散 "+(L.totalFled||0).toLocaleString()+"＝"+L.totalCas.toLocaleString()+"），戰功 +"+gain+(win?"（主命令14＋次命令"+(sub*(cfg.sub3?2:3))+"－傷亡扣"+Math.round(rate*10)+(L.volunteer?"，請纓×1.6":"")+"）":"")+"。";
  if(hqDead){
   if(Math.random()<0.35){L.dead=true;L.over=true;msg+=" ★本部被殲滅，你陣亡於"+st.name+"。";
    log(msg,"bad",st.date);modal("🕯️ 殉國 · "+st.name,msg,[{t:"看結算",primary:true,fn:()=>ltFinal()}]);ltSave();ltRender();return}
@@ -3490,8 +3492,8 @@ function tacFinish(win,hqDead,reason){
   msg+=" 屢戰不利，降為"+RANKS[L.rank].r+" "+RANKS[L.rank].post+"。";
  }
  const promo=ltPromote(st,bossName,L.wounded);if(promo)msg+=promo;
- L.quality=clamp(L.quality-rnd(2,4)-(rate>0.15?3:0),0,100);
- if(rate>0.20)L.discipline=clamp(L.discipline-5,0,100);
+ L.quality=clamp(L.quality-rnd(1,3)-(rate>0.20?2:0),0,100);
+ if(rate>0.20)L.discipline=clamp(L.discipline-3,0,100);
  log(msg,win?"good":"bad",st.date);
  modal(win?cfg.winTitle:cfg.loseTitle,msg,[{t:"繼續",primary:true}]);
  aiBossTalk(st,win,gain,RANKS[L.rank].r+" "+RANKS[L.rank].post);
@@ -3673,7 +3675,7 @@ function ltTacDetail(st,rk,next){
  const acts=[
   {id:"move",t:"🚶 移動",d:"耗1 AP · 走2格 · 河不可過",dis:!sel||sel.ap<=0},
   {id:"shoot",t:"🔫 射擊",d:"耗1 AP並結束 · 射程"+rg+"格 · 傷敵＋疊壓制",dis:!sel||sel.ap<=0},
-  {id:"grenade",t:"💣 "+tacGrenName(),d:L.quality<30?"素質不足30，無法執行":(sel&&sel.fric==="cons")?"保守打折，不敢衝":t.grenades<=0?"彈藥用完":"耗1 AP並結束 · 相鄰1格 · 無視掩體 · 剩"+t.grenades+"枚",dis:!sel||sel.ap<=0||t.grenades<=0||L.quality<30||(sel&&sel.fric==="cons")},
+  {id:"grenade",t:"💣 "+tacGrenName(),d:L.quality<30?"素質不足30，命中降至約72% · 相鄰1格 · 剩"+t.grenades+"枚":(sel&&sel.fric==="cons")?"保守打折，不敢衝":t.grenades<=0?"彈藥用完":"耗1 AP並結束 · 相鄰1格 · 無視掩體 · 剩"+t.grenades+"枚",dis:!sel||sel.ap<=0||t.grenades<=0||(sel&&sel.fric==="cons")},
   {id:"ow",t:"🎯 架槍警戒",d:(sel&&sel.sup>=80)?"已被釘死，無法架槍":"耗全部AP · 射界3格 · 只打敵軍",dis:!sel||sel.ap<=0||(sel&&sel.sup>=80)},
   {id:"regroup",t:"🧰 整補",d:(sel&&sel.sup<=0)?"無壓制，不必整補":"耗1 AP · 壓制-50 · 不回血",dis:!sel||sel.ap<=0||(sel&&sel.sup<=0)},
   {id:"supervise",t:"📣 督戰／急令",d:t.supervise<=0?"額度用完":(!sel||sel.id==="p0")?"本部親自帶隊，不必督戰":sel.fric==="ok"?"已到位，不必督戰":"不耗AP · 本回合強制到位 · 剩"+t.supervise+"次",dis:!sel||sel.id==="p0"||t.supervise<=0||!sel||sel.fric==="ok"},
@@ -3804,7 +3806,7 @@ function ltTitle(){
 function ltFinal(){
  const st=STAGES[Math.min(L.stage,STAGES.length-1)];
  const summary="你的軍旅：少尉排長 → "+RANKS[L.rank].r+" "+RANKS[L.rank].post+
-  "\n戰績 "+L.wins+" 勝 "+L.losses+" 敗，戰功 "+L.merit+"，負傷 "+L.wounds+" 次，累計傷亡 "+L.totalCas.toLocaleString()+" 人，現有兵力 "+L.troops.toLocaleString()+" / "+ltMaxTroops().toLocaleString()+
+  "\n戰績 "+L.wins+" 勝 "+L.losses+" 敗，戰功 "+L.merit+"，負傷 "+L.wounds+" 次，累計傷亡 "+L.totalCas.toLocaleString()+" 人（戰鬥傷亡 "+(L.battleCas||0).toLocaleString()+"＋陣前逃散 "+(L.totalFled||0).toLocaleString()+"），現有兵力 "+L.troops.toLocaleString()+" / "+ltMaxTroops().toLocaleString()+
   "，部隊素質 "+Math.round(L.quality)+"、軍紀 "+Math.round(L.discipline)+"。\n\n"+ltTitle()+
   (L.purgeChoice==="left"?"\n清黨那年你掩護過同志——這段往事，將在日後某個年代再次找上你。":L.purgeChoice==="qingdang"?"\n清黨之後你仕途順遂，只是偶爾想起葉挺團長。":"");
  if(L.dead){
@@ -3825,7 +3827,7 @@ function startLt(fresh){
  const isNewLt=fresh||!ltLoad();
  if(isNewLt){ltNew();ltSave()}
  if(isNewLt)modal("新手引導 · 少尉的第一戰",
-  "排長，這樣打：\n\n1️⃣ 九場戰役全是格子兵推：你管 4 個單位，每回合 2 AP，移動、射擊疊壓制、擲彈、架槍警戒；按鍵上寫明消耗與射程，機制說明在戰場上方，走錯可回復上一步。升階後棋子代表的規模變大（班→排→營→團），數量不變；沒升階就以原規模打下一關。\n2️⃣ 傷亡真的扣兵，不自動補滿；營區日常可招募補員，但抓壯丁拉低素質與軍紀。軍紀低於25開戰會逃兵，素質低於30無法擲彈／砲擊。\n3️⃣ 請纓戰功高，但傷亡、負傷、殉國風險都大。負傷下一戰戰力下降、升遷順延。\n4️⃣ 升階要戰功＋長官關係（≥40），上將是極少數人走完的路。最後一關東北易幟是談判，吃軍階與關係。",
+  "排長，這樣打：\n\n1️⃣ 九場戰役全是格子兵推：你管 4 個單位，每回合 2 AP，移動、射擊疊壓制、擲彈、架槍警戒；按鍵上寫明消耗與射程，機制說明在戰場上方，走錯可回復上一步。升階後棋子代表的規模變大（班→排→營→團），數量不變；沒升階就以原規模打下一關。\n2️⃣ 傷亡真的扣兵，不自動補滿；營區日常可招募補員，但抓壯丁拉低素質與軍紀。軍紀低於25開戰會逃兵，素質低於30擲彈／砲擊命中大降。\n3️⃣ 請纓戰功高，但傷亡、負傷、殉國風險都大。負傷下一戰戰力下降、升遷順延。\n4️⃣ 升階要戰功＋長官關係（≥40），上將是極少數人走完的路。最後一關東北易幟是談判，吃軍階與關係。",
   [{t:"知道了，打汀泗橋！",primary:true}]);
  ltRender();
  const st=STAGES[Math.min(L.stage,STAGES.length-1)],c=LABEL_OFF[st.prov]||CENT[st.prov];
