@@ -263,7 +263,7 @@ body.lt main{padding-bottom:calc(116px + env(safe-area-inset-bottom))}
 <div class="muted" style="margin-top:8px">進度自動存在這個瀏覽器。地圖為真實省份邊界，依 1926 年省制標示（直隸、綏遠、察哈爾、熱河）。</div></section>
 </div>
 </main>
-<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v11.1 參謀制 · 少尉格子戰場（九場戰役全格子兵推＋東北易幟談判／抽象比例尺／指令到位率摩擦） · 30 回合</footer>
+<footer>歷史兵推 · 1926 廣州誓師 — 1928 東北易幟 · v11.2 參謀制 · 少尉格子戰場（九場戰役全格子兵推＋東北易幟談判／抽象比例尺／指令到位率摩擦） · 30 回合</footer>
 <nav id="dock"></nav>
 <div id="toast"></div>
 <div class="promoFx" id="promoFx"></div><div class="overlay" id="modal"><div class="sheet"><h2 id="m-title"></h2><p id="m-body"></p><div class="btns" id="m-btns"></div></div></div>
@@ -3266,12 +3266,12 @@ function ltAdvance(st){
    棋子上限固定4顆，升階只改標籤/人數/武器名稱；沒升階就以原規模打下一關，不另做版本。 */
 const TAC_CFG=[
  {terrain:["..T..^",".T#..T",".T=T..","~~=~~f","..=T..",".T.=..","T..=T.","..==.."],
-  turnLimit:7,grenades:2,allyGoal:[0,2],blockCell:{x:2,y:3},objCell:{x:2,y:1},approachCell:{x:2,y:3},blockName:"橋面",blockers:["e1","e2"],
+  turnLimit:8,grenades:2,allyGoal:[0,2] /* v11.2 全程模擬400局：汀泗橋勝率68%低於次三關98-100%，第一關倒置最難且多為超時敗，回合7→8後模擬85.5% */,blockCell:{x:2,y:3},objCell:{x:2,y:1},approachCell:{x:2,y:3},blockName:"橋面",blockers:["e1","e2"],
   labels:{"2,3":"🌉橋面 ★勝利格","2,1":"北岸碉堡 ★勝利格"},objCells:["2,1","2,3"],
-  title:"汀泗橋 · 格子兵推",main:"7 回合內奪橋",winTitle:"🏆 奪下橋頭",loseTitle:"💥 汀泗橋失利",
+  title:"汀泗橋 · 格子兵推",main:"8 回合內奪橋",winTitle:"🏆 奪下橋頭",loseTitle:"💥 汀泗橋失利",
   guide:"<b>正面打法</b>：橋頭機槍退在北岸碉堡，第一回合射程搆不到，先推進到射程內（移動會吃守軍警戒攔截）；壓制守軍與橋頭機槍（≥80釘死、警戒取消），我軍逼近橋面時西守軍班會上橋封橋，要先集火／擲彈打退它，再走上金框「🌉橋面 ★勝利格」。繞東側淺灘可從側後夾擊東守軍、分散橋頭火力。",
   winDesc:"任一我軍單位站上金框「🌉橋面 ★勝利格」（河中央）——但橋頭機槍未被壓制≥80／殲滅前站上去不算奪橋，且封橋守軍占著橋面時要先打退它；或站上金框「北岸碉堡 ★勝利格」；或敵軍全滅。",
-  msg:"連長命令：7回合內奪橋。橋頭機槍退在北岸碉堡裡（第一回合射程搆不到，要先推進），橋頭兩側掩體各有一個守軍班警戒；我軍逼近橋面時，西守軍班會上橋封橋阻攔。正面打法：先推進壓制守軍與橋頭機槍（壓制≥80釘死、警戒取消），打退封橋守軍，再走上「🌉橋面 ★勝利格」。繞東側淺灘可從側後夾擊守軍。次命令：左翼友軍不潰散、我部傷亡<30%。"},
+  msg:"連長命令：8回合內奪橋。橋頭機槍退在北岸碉堡裡（第一回合射程搆不到，要先推進），橋頭兩側掩體各有一個守軍班警戒；我軍逼近橋面時，西守軍班會上橋封橋阻攔。正面打法：先推進壓制守軍與橋頭機槍（壓制≥80釘死、警戒取消），打退封橋守軍，再走上「🌉橋面 ★勝利格」。繞東側淺灘可從側後夾擊守軍。次命令：左翼友軍不潰散、我部傷亡<30%。"},
  {terrain:[".T..^T","..#T.D",".T==TT","T.==.T","..==T.",".T==..","T.==T.","..==.."],
   turnLimit:8,grenades:4,allyGoal:[1,2],blockCell:{x:2,y:2},objCell:{x:2,y:1},approachCell:{x:2,y:2},supplyCell:{x:5,y:1},sub3:"斷補給",
   blockName:"車站前路口",blockers:["e1"],
